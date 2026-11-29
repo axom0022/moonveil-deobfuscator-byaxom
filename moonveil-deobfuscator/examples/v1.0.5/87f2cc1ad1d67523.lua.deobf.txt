@@ -1,0 +1,367 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+X = {}
+script_key = 'KEY HERE'
+local v1 = loadstring(game.HttpGet(game, 'https://sdkapi-public.luarmor.net/library.lua'))()
+if game.PlaceId == 2753915549 or game.PlaceId == 4442272183 or game.PlaceId == 7449423635 then
+  v1.script_id = '68b11e9dcdef3eb103b8da28e1d839e9'
+  _G.GameBloxFruits = true
+elseif game.PlaceId == 72907489978215 or game.PlaceId == 16732694052 then
+  v1.script_id = '68b11e9dcdef3eb103b8da28e1d839e9'
+elseif game.PlaceId == 85896571713843 then
+  v1.script_id = '79d15dd7daecbde9a451298621057f9c'
+elseif not (game.PlaceId == 126884695634066) then
+  v1.script_id = '843c0b97c5040a729a774738a4441f8e'
+else
+  v1.script_id = 'b4154c552fa0dc9919cbb76bbaf1df92'
+end
+local v2, v3, v4 = loadstring(game.HttpGet(game, 'https://raw.githubusercontent.com/SaltyHB/Poggers/refs/heads/main/ids2'))(), game.GetService(game, 'UserInputService'), game.GetService(game, 'TweenService')
+local function f1(p1, p2)
+  local v5, v6, v7, v8 = nil, nil, nil, nil
+  local function f2(p3)
+    local v9 = p3.Position - v7
+    local v10 = UDim2.new(v8.X.Scale, v8.X.Offset + v9.X, v8.Y.Scale, v8.Y.Offset + v9.Y)
+    local v11 = v4.Create(v4, p2, TweenInfo.new(0.2), {['Position'] = v10})
+    v11.Play(v11)
+  end
+  p1.InputBegan.Connect(p1.InputBegan, function(p4)
+    W = {}
+    if p4.UserInputType == Enum.UserInputType.MouseButton1 or p4.UserInputType == Enum.UserInputType.Touch then
+      v5 = true
+      v7 = p4.Position
+      v8 = p2.Position
+      p4.Changed.Connect(p4.Changed, function()
+        P = {}
+        if p4.UserInputState == Enum.UserInputState.End then
+          v5 = false
+        else
+        end
+      end)
+    else
+    end
+  end)
+  p1.InputChanged.Connect(p1.InputChanged, function(p5)
+    L = {}
+    if p5.UserInputType == Enum.UserInputType.MouseMovement or p5.UserInputType == Enum.UserInputType.Touch then
+      v6 = p5
+    else
+    end
+  end)
+  v3.InputChanged.Connect(v3.InputChanged, function(p6)
+    w = {}
+    if p6 == v6 and v5 then
+      f2(p6)
+    else
+    end
+  end)
+end
+local v12 = game.CoreGui.FindFirstChild(game.CoreGui, 'KeySystem')
+if not v12 then
+else
+  v12.Destroy(v12)
+end
+local v13 = game.CoreGui.FindFirstChild(game.CoreGui, 'ScreenGui')
+if v13 then
+  v13.Destroy(v13)
+end
+local v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28 = Instance.new('ScreenGui'), Instance.new('ImageLabel'), Instance.new('UICorner'), Instance.new('ImageLabel'), Instance.new('TextLabel'), Instance.new('ImageLabel'), Instance.new('TextButton'), Instance.new('UICorner'), Instance.new('ImageLabel'), Instance.new('TextButton'), Instance.new('UICorner'), Instance.new('TextBox'), Instance.new('UICorner'), Instance.new('TextLabel'), Instance.new('TextLabel')
+v14.Name = 'KeySystem'
+v14.Parent = game.CoreGui
+v14.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+v15.Name = 'Main31'
+v15.Parent = v14
+v15.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v15.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v15.BorderSizePixel = 0
+v15.Position = UDim2.new(0.398778737, 0, 0.342835546, 0)
+v15.Size = UDim2.new(0, 396, 0, 252)
+v15.Image = 'rbxassetid://' .. v2[1]
+v16.CornerRadius = UDim.new(0, 9)
+v16.Parent = v15
+v17.Parent = v15
+v17.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v17.BackgroundTransparency = 1
+v17.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v17.BorderSizePixel = 0
+v17.Position = UDim2.new(0.427037716, 0, 0.0517872535, 0)
+v17.Size = UDim2.new(0, 50, 0, 49)
+v17.Image = 'rbxassetid://' .. v2[5]
+v18.Parent = v15
+v18.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v18.BackgroundTransparency = 1
+v18.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v18.BorderSizePixel = 0
+v18.Position = UDim2.new(0.370159715, 0, 0, 0)
+v18.Size = UDim2.new(0, 239, 0, 67)
+v18.ZIndex = 0
+v18.Font = Enum.Font.SourceSansBold
+v18.Text = 'Key System'
+v18.TextColor3 = Color3.fromRGB(207, 207, 207)
+v18.TextSize = 21
+v19.Parent = v15
+v19.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v19.BackgroundTransparency = 1
+v19.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v19.BorderSizePixel = 0
+v19.Position = UDim2.new(-0.056, 0, 0.393, 0)
+v19.Size = UDim2.new(0, 267, 0, 100)
+v19.Image = 'rbxassetid://' .. v2[2]
+v19.ImageColor3 = Color3.fromRGB(255, 85, 85)
+v20.Name = 'JoinDiscord'
+v20.Parent = v15
+v20.BackgroundColor3 = Color3.fromRGB(255, 85, 85)
+v20.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v20.BorderSizePixel = 0
+v20.Position = UDim2.new(0.0939494446, 0, 0.516190529, 0)
+v20.Size = UDim2.new(0, 150, 0, 40)
+v20.Font = Enum.Font.SourceSans
+v20.Text = 'Linkvertise'
+v20.TextColor3 = Color3.fromRGB(0, 0, 0)
+v20.TextSize = 17
+v20.MouseEnter.Connect(v20.MouseEnter, function()
+  v4.Create(v4, v20, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(150, 85, 85)}).Play(v4.Create(v4, v20, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(150, 85, 85)}))
+end)
+v20.MouseLeave.Connect(v20.MouseLeave, function()
+  v4.Create(v4, v20, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(255, 85, 85)}).Play(v4.Create(v4, v20, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(255, 85, 85)}))
+end)
+_G.CheckingRN2 = false
+v20.MouseButton1Click.Connect(v20.MouseButton1Click, function()
+  Sa = {}
+  if _G.CheckingRN2 then
+    return
+  else
+    _G.CheckingRN2 = true
+    setclipboard('https://ads.luarmor.net/get_key?for=Zenith_Hub_Linkvertise-TpklUhHEdtBj')
+    v20.Text = 'Copied!'
+    wait(1)
+    v20.Text = 'Linkvertise'
+    _G.CheckingRN2 = false
+  end
+end)
+local v29 = Instance.new('TextButton')
+v29.Name = 'JoinDiscord'
+v29.Parent = v15
+v29.BackgroundColor3 = Color3.fromRGB(255, 85, 85)
+v29.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v29.BorderSizePixel = 0
+v29.Position = UDim2.new(0.501151502, 0, 0.516190529, 0)
+v29.Size = UDim2.new(0, 150, 0, 40)
+v29.Font = Enum.Font.SourceSans
+v29.Text = 'Lootlabs'
+v29.TextColor3 = Color3.fromRGB(0, 0, 0)
+v29.TextSize = 17
+v29.MouseEnter.Connect(v29.MouseEnter, function()
+  v4.Create(v4, v29, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(150, 85, 85)}).Play(v4.Create(v4, v29, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(150, 85, 85)}))
+end)
+v29.MouseLeave.Connect(v29.MouseLeave, function()
+  v4.Create(v4, v29, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(255, 85, 85)}).Play(v4.Create(v4, v29, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(255, 85, 85)}))
+end)
+_G.CheckingRN2 = false
+v29.MouseButton1Click.Connect(v29.MouseButton1Click, function()
+  _b = {}
+  if _G.CheckingRN2 then
+    return
+  else
+    _G.CheckingRN2 = true
+    setclipboard('https://ads.luarmor.net/get_key?for=Zenith_Hub_Lootlabs-fXiovXCXeeEo')
+    v29.Text = 'Copied!'
+    wait(1)
+    v29.Text = 'Lootlabs'
+    _G.CheckingRN2 = false
+  end
+end)
+local v30 = Instance.new('UICorner')
+v30.CornerRadius = UDim.new(0, 4)
+v30.Parent = v29
+v21.CornerRadius = UDim.new(0, 4)
+v21.Parent = v20
+v22.Parent = v15
+v22.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v22.BackgroundTransparency = 1
+v22.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v22.BorderSizePixel = 0
+v22.Position = UDim2.new(0.119, 0, 0.604, 0)
+v22.Size = UDim2.new(0, 267, 0, 100)
+v22.Image = 'rbxassetid://' .. v2[2]
+v22.ZIndex = 0
+v22.ImageColor3 = Color3.fromRGB(255, 85, 85)
+v25.Name = 'KeyLogin'
+v25.Parent = v15
+v25.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+v25.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v25.BorderSizePixel = 0
+v25.Position = UDim2.new(0.0947667882, 0, 0.27501449, 0)
+v25.Size = UDim2.new(0, 311, 0, 49)
+v25.Font = Enum.Font.SourceSans
+v25.MultiLine = true
+v25.PlaceholderColor3 = Color3.fromRGB(178, 178, 178)
+v25.PlaceholderText = 'Paste your key here..'
+if not (isfile('Zenith Key.txt')) then
+  v25.Text = ''
+else
+  v25.Text = readfile('Zenith Key.txt')
+end
+v25.TextColor3 = Color3.fromRGB(208, 208, 208)
+v25.TextSize = 14
+v25.TextTruncate = Enum.TextTruncate.AtEnd
+v25.TextWrapped = true
+v25.ClearTextOnFocus = false
+local v31, v32 = game.GetService(game, 'UserInputService'), v25
+v32.Focused.Connect(v32.Focused, function()
+  local v33
+  v33 = v31.InputBegan.Connect(v31.InputBegan, function(p7, p8)
+    V = {}
+    if p7.KeyCode == Enum.KeyCode.Return then
+      v32.Text = v32.Text.gsub(v32.Text, '\n', '')
+      v32.ReleaseFocus(v32)
+      v33.Disconnect(v33)
+    else
+    end
+  end)
+end)
+LoadKey = function()
+  ib = {}
+  if isfile('Zenith Key.txt') then
+    v25.Text = readfile('Zenith Key.txt')
+  else
+  end
+end
+Check = function()
+  x = {}
+  pcall(function()
+    local v34, v35
+    hb = {}
+    if _G.CheckingRN then
+      return
+    else
+      _G.CheckingRN = true
+      v23.Text = 'Checking Key..'
+      currentkey = string.gsub(v25.Text, '%s', '')
+      script_key = currentkey
+      v34 = v1.check_key(script_key or currentkey)
+      if (v34.code == 'KEY_VALID') then
+        writefile('Zenith Key.txt', '' .. currentkey)
+        v23.Text = 'Valid Key!'
+        print('Key is valid!')
+        _G.CheckingRN = false
+        v35 = game.CoreGui.FindFirstChild(game.CoreGui, 'KeySystem')
+        if v35 then
+          v35.Destroy(v35)
+        else
+        end
+        script_key = script_key or currentkey
+        if _G.GameBloxFruits == true then
+          loadstring(game.HttpGet(game, 'https://raw.githubusercontent.com/SaltyHB/Poggers/refs/heads/main/BloxFruits'))()
+        else
+          v1.load_script()
+        end
+      else
+        if (v34.code == 'KEY_HWID_LOCKED') then
+          v25.Text = 'Key linked to a different HWID.'
+          wait(2)
+          v25.Text = currentkey
+        else
+          if (v34.code == 'KEY_INCORRECT') then
+            _G.Authenicated = false
+            v23.Text = 'Invalid Key!'
+            print('Key is invalid!')
+            wait(1)
+            v23.Text = 'Login'
+            _G.CheckingRN = false
+          else
+            _G.Authenicated = false
+            v23.Text = v34.message
+            print('Key check failed:' .. v34.message .. ' Code: ' .. v34.code)
+            wait(1)
+            v23.Text = 'Login'
+            _G.CheckingRN = false
+          end
+        end
+      end
+    end
+  end)
+end
+local v36 = Instance.new('UIStroke')
+v36.Name = 'UIStroke'
+v36.Parent = v25
+v36.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+v36.Color = Color3.fromRGB(50, 50, 50)
+v36.LineJoinMode = Enum.LineJoinMode.Round
+v36.Thickness = 1
+v36.Transparency = 0
+v26.Parent = v25
+v26.Parent = v25
+v23.Name = 'Start'
+v23.Parent = v15
+v23.BackgroundColor3 = Color3.fromRGB(255, 85, 85)
+v23.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v23.BorderSizePixel = 0
+v23.Position = UDim2.new(0.0939999968, 0, 0.712000072, 0)
+v23.Size = UDim2.new(0, 311, 0, 40)
+v23.Font = Enum.Font.SourceSans
+v23.Text = 'Login'
+v23.TextColor3 = Color3.fromRGB(0, 0, 0)
+v23.TextSize = 16
+v23.MouseEnter.Connect(v23.MouseEnter, function()
+  v4.Create(v4, v23, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(150, 85, 85)}).Play(v4.Create(v4, v23, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(150, 85, 85)}))
+end)
+v23.MouseLeave.Connect(v23.MouseLeave, function()
+  v4.Create(v4, v23, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(255, 85, 85)}).Play(v4.Create(v4, v23, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {['BackgroundColor3'] = Color3.fromRGB(255, 85, 85)}))
+end)
+_G.CheckingRN = false
+v23.MouseButton1Click.Connect(v23.MouseButton1Click, function()
+  pcall(function()
+    Check()
+  end)
+end)
+v24.CornerRadius = UDim.new(0, 4)
+v24.Parent = v23
+v27.Parent = v15
+v27.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v27.BackgroundTransparency = 1
+v27.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v27.BorderSizePixel = 0
+v27.Position = UDim2.new(0.228764847, 0, 0.813, 0)
+v27.Size = UDim2.new(0, 200, 0, 60)
+v27.Font = Enum.Font.SourceSans
+v27.Text = 'discord.gg/zenithhub'
+v27.TextColor3 = Color3.fromRGB(144, 144, 144)
+v27.TextSize = 14
+v28.Parent = v15
+v28.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v28.BackgroundTransparency = 1
+v28.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v28.BorderSizePixel = 0
+v28.Position = UDim2.new(0.0115367988, 0, 0, 0)
+v28.Size = UDim2.new(0, 239, 0, 67)
+v28.ZIndex = 0
+v28.Font = Enum.Font.SourceSansBold
+v28.Text = 'Zenith Hub'
+v28.TextColor3 = Color3.fromRGB(207, 207, 207)
+v28.TextSize = 21
+local v37 = Instance.new('ImageLabel')
+v37.Parent = v15
+v37.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+v37.BackgroundTransparency = 1
+v37.BorderColor3 = Color3.fromRGB(0, 0, 0)
+v37.BorderSizePixel = 0
+v37.Position = UDim2.new(0.352, 0, 0.392, 0)
+v37.Size = UDim2.new(0, 290, 0, 100)
+v37.ZIndex = 0
+v37.Image = 'rbxassetid://' .. v2[2]
+v37.ImageColor3 = Color3.fromRGB(255, 85, 85)
+f1(v15, v15)
+if not (isfile('Zenith Key.txt')) then
+else
+  LoadKey()
+  wait(0.1)
+  Check()
+end

@@ -1,0 +1,93 @@
+{
+  "tool_version": "0.16.0",
+  "inputs": 14,
+  "readable_payload_candidates": 14,
+  "equivalence_proven": false,
+  "scope_note": "The two blocked inputs were removed from the retained workspace, not fixed.",
+  "files": [
+    {
+      "input": "2.0.12-beta/2b82cbb0937dffba.lua",
+      "input_sha256": "0b89d00730720eced5770770f6e0eed45694715072cc8ef17fa8dc771d4c4089",
+      "output": "2.0.12-beta/2b82cbb0937dffba.lua.deobf.txt",
+      "source_sha256": "454c191900099a18bb274fa3f16984becbc322172775f1d656dd3ee5b7f78a5e"
+    },
+    {
+      "input": "2.0.26/1c063e429950c5ff.lua",
+      "input_sha256": "ec487014c862956e132df657a97d5e71677d0d1f18caa90312fde526de335a25",
+      "output": "2.0.26/1c063e429950c5ff.lua.deobf.txt",
+      "source_sha256": "e8c0446afb4a94a7489a00d776e8cf6ead77699ef8db65121702cc570827cb40"
+    },
+    {
+      "input": "2.0.26/42a33c22d3fff97e.lua",
+      "input_sha256": "76d1ddf3840949376ceecf1f3dc43628a27b92423df8222b5e33247d4cfb50bf",
+      "output": "2.0.26/42a33c22d3fff97e.lua.deobf.txt",
+      "source_sha256": "03ef903dd93477ba6b4d4e613e6d9cc75969cefe291eca3fb929c3f48de80030"
+    },
+    {
+      "input": "2.0.5-beta/d08ee75ae80afabc.lua",
+      "input_sha256": "a6a3619f5a4e08e87105268585f2050dd2334970154283fc800c83d001ec9361",
+      "output": "2.0.5-beta/d08ee75ae80afabc.lua.deobf.txt",
+      "source_sha256": "454c191900099a18bb274fa3f16984becbc322172775f1d656dd3ee5b7f78a5e"
+    },
+    {
+      "input": "v1.0.5/07f0daa43a59a8ef.lua",
+      "input_sha256": "c194936abdf042ccfefbc7ce65e929541b0fb1f4b2ec7cfb2443dd9bff536c67",
+      "output": "v1.0.5/07f0daa43a59a8ef.lua.deobf.txt",
+      "source_sha256": "623e9d5a9feb71376bdc56c22e18fb56a8d9a0aa4de5cc42a27326dc1ec4adb7"
+    },
+    {
+      "input": "v1.0.5/87f2cc1ad1d67523.lua",
+      "input_sha256": "c95d72a6a5666bce9c024a429d59f5bdc3d07a37f731ec9186aa1cd454550ebf",
+      "output": "v1.0.5/87f2cc1ad1d67523.lua.deobf.txt",
+      "source_sha256": "22d80302389546064c0a5f56812b0b42a48e689736d700f72ee01468007af05a"
+    },
+    {
+      "input": "v1.2.1/032cdd37d969cb62.lua",
+      "input_sha256": "9382a1545a47fb9a8e5be1b9bfed7d02470762c893fb359bdf783c22b0ec7da3",
+      "output": "v1.2.1/032cdd37d969cb62.lua.deobf.txt",
+      "source_sha256": "03ce6ebe1b29f56dd91adde3810570c2d8f8d9a94e334e3df2b13df3e01c54d5"
+    },
+    {
+      "input": "v1.2.1/3fd7083961c0a377.lua",
+      "input_sha256": "2ef37b410d58d5d87ae8321f885f7362c70fa10a480b3fa09a0df276fe4ce3c5",
+      "output": "v1.2.1/3fd7083961c0a377.lua.deobf.txt",
+      "source_sha256": "aaaa36958f14b9777bff3bf5fd066dec92f0dc56c974f139cd2afa0d382b7708"
+    },
+    {
+      "input": "v1.2.2/10945a984eb23c0c.lua",
+      "input_sha256": "5b071c1d5e60a6f81c56924b38bb5b8bac344fd733769115e64a263bfc32b72d",
+      "output": "v1.2.2/10945a984eb23c0c.lua.deobf.txt",
+      "source_sha256": "86531e5112dae5da77e4b4a94c1a5f2bcef9fe5513e042658f0ab673e0484de3"
+    },
+    {
+      "input": "v1.2.2/238d751cb47ce656.lua",
+      "input_sha256": "92ae9c3cc852682603fc67fa9e5ea569a75b89fc63d920e968696008bc485f54",
+      "output": "v1.2.2/238d751cb47ce656.lua.deobf.txt",
+      "source_sha256": "2e535783b7ff2cacdb8de87c3d37ad97be855df81debd3c2ef5d1afff9126d9c"
+    },
+    {
+      "input": "v1.3.0/00b69b835a007733.lua",
+      "input_sha256": "684666104e772d0dbbb32b2bc236038e79081928f699a7b54108b4dc480cd32b",
+      "output": "v1.3.0/00b69b835a007733.lua.deobf.txt",
+      "source_sha256": "a118ab318548ddb96d13fed6c76fb4a25ab52316ec68ca2e89ceab9d238a3ec7"
+    },
+    {
+      "input": "v1.4.3/35deccecb2ce4adb.lua",
+      "input_sha256": "609a2ed5247d5efe65d39bfce3966f1adb75383d2a9f712221b1b21a4eb73493",
+      "output": "v1.4.3/35deccecb2ce4adb.lua.deobf.txt",
+      "source_sha256": "454c191900099a18bb274fa3f16984becbc322172775f1d656dd3ee5b7f78a5e"
+    },
+    {
+      "input": "v1.4.5/0083bfaa6011c3ba.lua",
+      "input_sha256": "b698874e933182488a3c83637c54fed4adb26a395c27b67566aaa368f75e10e9",
+      "output": "v1.4.5/0083bfaa6011c3ba.lua.deobf.txt",
+      "source_sha256": "5ea075d4a8b05e31e520ec83c01e7b94d1a4c8ef56717a3dd77e4895132b1ed1"
+    },
+    {
+      "input": "v1.4.5/00c13de03e2a95cb.lua",
+      "input_sha256": "1e8ff623bda7516edb9f0e11da3a189f12e5132a173ed68f696af21866cac187",
+      "output": "v1.4.5/00c13de03e2a95cb.lua.deobf.txt",
+      "source_sha256": "ece9fcfa63a2188def3678d668ae81964f319d8164ca8a76ce26c2a0e49a5048"
+    }
+  ]
+}

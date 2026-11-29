@@ -1,0 +1,54 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+U = {}
+local v1 = game.Players.LocalPlayer
+local v2, v3 = v1.Backpack, v1.Character or v1.CharacterAdded.Wait(v1.CharacterAdded)
+local v4 = v3.FindFirstChildOfClass(v3, 'Tool')
+if not v4 then
+  return
+end
+local v5, v6, v7 = v4.Name, os.clock(), 30
+local function f1()
+  local v8 = v2.FindFirstChild(v2, v5)
+  if v8 and os.clock() - v6 < v7 then
+    v = {}
+    spawn(function()
+      local v9, v10
+      R = {}
+      v9, v10 = 1, 1
+      do
+        while true do
+          if not ((v10 > 1000) or false) then
+            if os.clock() - v6 >= v7 then
+              return
+            else
+              v8.Parent = v3
+              wait(0.02)
+              v8.Parent = v2
+              v10 = v10 + v9
+              if not (v10 ~= v10) then
+                continue
+              else
+                break
+              end
+            end
+          else
+            break
+          end
+        end
+      end
+    end)
+  end
+end
+while os.clock() - v6 < v7 do
+  f1()
+  wait(0.01)
+end

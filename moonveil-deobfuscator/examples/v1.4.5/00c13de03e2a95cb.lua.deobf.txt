@@ -1,0 +1,889 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+local v1, v2, v3, f1, v4, v5, v6
+v1 = getgenv and getgenv() or {}
+if not rawget(v1, 'hookfunction') then
+  rawset(v1, 'hookfunction', function(p1, p2)
+    return p2
+  end)
+end
+if not rawget(v1, 'clonefunction') then
+  rawset(v1, 'clonefunction', function(p3)
+    return p3
+  end)
+end
+if not rawget(v1, 'iscclosure') then
+  rawset(v1, 'iscclosure', function()
+    return false
+  end)
+end
+if not rawget(v1, 'checkcaller') then
+  rawset(v1, 'checkcaller', function()
+    return false
+  end)
+end
+if not rawget(v1, 'mousemoverel') then
+  rawset(v1, 'mousemoverel', function()
+  end)
+end
+if not rawget(v1, 'identifyexecutor') then
+  rawset(v1, 'identifyexecutor', function()
+    return 'Unknown', '0'
+  end)
+end
+v2 = game:GetService('Players')
+v3 = v2.LocalPlayer
+pcall(function()
+  local v7, v8
+  v7 = getrawmetatable(game)
+  setreadonly(v7, false)
+  v8 = v7.__namecall
+  v7.__namecall = newcclosure(function(p4, ...)
+    if getnamecallmethod() == 'Kick' then
+      if p4 == v3 then
+        return
+      end
+    end
+    return v8(p4, ...)
+  end)
+  setreadonly(v7, true)
+end)
+f1 = identifyexecutor
+if not f1 then
+  f1 = function()
+    return 'Unknown'
+  end
+end
+v4 = f1()
+v5 = getfenv and getfenv() or _ENV
+v5.ScriptURL = ''
+v5.ScriptName = 'WeirdGungame'
+v6 = loadstring(game:HttpGet('https://raw.githubusercontent.com/nofearscripts/nofearUI/refs/heads/main/nofearld'))()
+if not v6 then
+  return
+end
+v6(function()
+  local v9, v10, v11, v12, v13, v14, v15, v16, v17, f2, v18, v19, f3, f4, f5, f6, f7, f8, f9, f10, v20, f11, f12, f13, v21, v22, f14, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32
+  v9 = game:GetService('RunService')
+  v10 = game:GetService('UserInputService')
+  v11 = game:GetService('TweenService')
+  v12 = game:GetService('Workspace')
+  v13 = game:GetService('Lighting')
+  v14 = v12.CurrentCamera
+  v18 = loadstring(game:HttpGet('https://raw.githubusercontent.com/nofearscripts/nofearUI/refs/heads/main/bstrikeUI'))().CreateWindow({['Title'] = 'NoFear | Weird Gungame', ['ToggleKey'] = Enum.KeyCode.K})
+  v19 = Drawing.new('Circle')
+  v15 = {
+    ['Aimbot'] = false,
+    ['AimbotFOV'] = 200,
+    ['TargetPart'] = 'Head',
+    ['TeamCheck'] = false,
+    ['WallCheck'] = false,
+    ['PlayerESP'] = false,
+    ['BotESP'] = false,
+    ['HealthESP'] = false,
+    ['WeaponESP'] = false,
+    ['SkeletonESP'] = false,
+    ['TeamCheck_ESP'] = false,
+    ['NoClip'] = false,
+    ['FOVChanger'] = false,
+    ['CustomFOV'] = 90,
+    ['Speed'] = false,
+    ['SpeedValue'] = 16,
+    ['Fly'] = false,
+    ['FlySpeed'] = 50
+  }
+  v16 = {}
+  v17 = {}
+  v19.Thickness = 1
+  v19.NumSides = 60
+  v19.Radius = 200
+  v19.Filled = false
+  v19.Transparency = 1
+  v19.Color = Color3.fromRGB(255, 255, 255)
+  v19.Visible = false
+  f3 = function(p5)
+    if p5:find('_Pro') or p5:find('_P$') then
+      return 'Blue'
+    end
+    if p5:find('_Z') then
+      return 'Red'
+    end
+    return 'Unknown'
+  end
+  f4 = function(p6)
+    local v33, v34, v35, v36, v37
+    v33 = {}
+    for v38, v39 in pairs(v2:GetPlayers()) do
+      if v39 == v3 then
+        continue
+      end
+      if not v39.Character then
+        continue
+      end
+      if p6 then
+        if v15.TeamCheck then
+          if v39.Team then
+            if v3.Team then
+              if v39.Team == v3.Team then
+                continue
+              end
+            end
+          end
+        end
+      end
+      table.insert(v33, {['player'] = v39, ['isBot'] = false})
+    end
+    v34 = v12:FindFirstChild('ServerBots')
+    if v34 then
+      for v40, v41 in pairs(v34:GetChildren()) do
+        if not v41:IsA('Model') then
+          continue
+        end
+        if not v41:FindFirstChild('Humanoid') then
+          continue
+        end
+        if p6 then
+          if v15.TeamCheck then
+            if v3.Team then
+              v35 = f3(v41.Name)
+              v36 = v3.Team.TeamColor.Name
+              if v35 == 'Blue' then
+                if v36 == 'Cyan' then
+                  continue
+                end
+                if v36 == 'Electric blue' then
+                  continue
+                end
+              end
+              if v35 == 'Red' then
+                if v36 == 'Really red' then
+                  continue
+                end
+              end
+            end
+          end
+        end
+        v37 = {['player'] = v41, ['isBot'] = true}
+        v37.botTeam = f3(v41.Name)
+        table.insert(v33, v37)
+      end
+    end
+    return v33
+  end
+  f2 = function()
+    local v42, v43, v44, v45, v46
+    v42, v43 = pcall(function()
+      return rawget(getrawmetatable(game), '__index')(v10, 'IsMouseButtonPressed')(v10, Enum.UserInputType.MouseButton2)
+    end)
+    if v42 then
+      if v43 then
+        return true
+      end
+    end
+    v44, v45 = pcall(function()
+      return v10:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+    end)
+    v46 = v44
+    if v44 then
+      if v45 ~= true then
+        v46 = false
+      else
+        v46 = true
+      end
+    end
+    return v46
+  end
+  f5 = function()
+    local v47, v48, v49, v50, v51, v52, v53, v54, v55, v56
+    v47 = nil
+    v48 = v15.AimbotFOV
+    v49 = v10:GetMouseLocation()
+    for v57, v58 in pairs(f4(true)) do
+      v50 = v58.isBot and v58.player or v58.player.Character
+      if not v50 then
+        continue
+      end
+      v51 = v50:FindFirstChild('HumanoidRootPart')
+      v52 = v50:FindFirstChildOfClass('Humanoid')
+      v53 = v50:FindFirstChild(v15.TargetPart)
+      if not v51 then
+        continue
+      end
+      if not v52 then
+        continue
+      end
+      if not (0 < v52.Health) then
+        continue
+      end
+      if not v53 then
+        continue
+      end
+      if v15.WallCheck then
+        v55 = v12:FindPartOnRayWithIgnoreList(Ray.new(v14.CFrame.Position, (v53.Position - v14.CFrame.Position).Unit * 1000), {v3.Character, v14})
+        if v55 then
+          if not v50:IsAncestorOf(v55) then
+            continue
+          end
+        end
+      end
+      v54, v55 = v14:WorldToViewportPoint(v51.Position)
+      if not v55 then
+        continue
+      end
+      v56 = (Vector2.new(v54.X, v54.Y) - v49).Magnitude
+      if not (v56 < v48) then
+        continue
+      end
+      v48 = v56
+      v47 = v58
+    end
+    return v47
+  end
+  f7 = function()
+    for v59, v60 in pairs(v17) do
+      if v60.drawings then
+        for v61, v62 in pairs(v60.drawings) do
+          pcall(function()
+            v62:Remove()
+          end)
+        end
+      end
+      if not v60.connections then
+        continue
+      end
+      for v63, v64 in pairs(v60.connections) do
+        pcall(function()
+          v64:Disconnect()
+        end)
+      end
+    end
+    v17 = {}
+  end
+  f8 = function(p7, p8)
+    local v65, v66, v67, v68, v69, f15, v70, v71
+    v65 = p8 and p7 or p7.Character
+    if not v65 then
+      return
+    end
+    v66 = v65:FindFirstChild('HumanoidRootPart')
+    v67 = v65:FindFirstChildOfClass('Humanoid')
+    if not v66 or not v67 then
+      return
+    end
+    if v15.TeamCheck_ESP then
+      if p8 then
+        if v3.Team then
+          v68 = f3(p7.Name)
+          v69 = v3.Team.TeamColor.Name
+          if v68 == 'Blue' and (v69 == 'Cyan' or v69 == 'Electric blue') or v68 == 'Red' and v69 == 'Really red' then
+            do
+              return
+            end
+          end
+        end
+      else
+        if p7.Team then
+          if v3.Team then
+            if p7.Team == v3.Team then
+              return
+            end
+          end
+        end
+      end
+    end
+    v68 = {['player'] = p7, ['character'] = v65, ['drawings'] = {}, ['connections'] = {}}
+    repeat
+      if not v15.PlayerESP then
+        if not v15.BotESP then
+          break
+        end
+        if not p8 then
+          break
+        end
+      end
+      v69 = Drawing.new('Text')
+      f15 = Color3.fromRGB(255, 100, 100)
+      if p8 then
+        v70 = f3(p7.Name)
+        if v70 == 'Blue' then
+          f15 = Color3.fromRGB(100, 150, 255)
+        else
+          if v70 == 'Red' then
+            f15 = Color3.fromRGB(255, 100, 100)
+          end
+        end
+      end
+      v70 = p8 and 'BOT [' .. f3(p7.Name) .. ']' or p7.Name
+      v69.Text = v70
+      v69.Size = 14
+      v69.Center = true
+      v69.Outline = true
+      v69.Transparency = 1
+      v70 = p8 and f15 or Color3.fromRGB(255, 255, 255)
+      v69.Color = v70
+      v69.Visible = false
+      table.insert(v68.drawings, v69)
+    until true
+    if v15.HealthESP then
+      v69 = Drawing.new('Text')
+      v69.Size = 13
+      v69.Center = true
+      v69.Outline = true
+      v69.Visible = false
+      v69.Transparency = 1
+      f15 = function()
+        local v72, v73
+        if v67 then
+          v72 = math.floor(v67.Health / v67.MaxHealth * 100)
+          v69.Text = v72 .. '%'
+          v73 = v72 * 2.55
+          v69.Color = Color3.fromRGB(255, v72 * 2.55, 0)
+        end
+      end
+      f15()
+      table.insert(v68.connections, v67.HealthChanged:Connect(f15))
+      table.insert(v68.drawings, v69)
+    end
+    if v15.WeaponESP then
+      v69 = Drawing.new('Text')
+      v69.Size = 12
+      v69.Center = true
+      v69.Outline = true
+      v69.Color = Color3.fromRGB(200, 200, 200)
+      v69.Visible = false
+      v69.Transparency = 1
+      f15 = function()
+        local v74, v75, v76
+        v74 = v65:FindFirstChildOfClass('Tool')
+        v75 = v69
+        v76 = v74 and v74.Name or 'None'
+        v75.Text = v76
+      end
+      f15()
+      table.insert(v68.connections, v65.ChildAdded:Connect(f15))
+      table.insert(v68.connections, v65.ChildRemoved:Connect(f15))
+      table.insert(v68.drawings, v69)
+    end
+    if v15.SkeletonESP then
+      v69 = {}
+      f15 = function()
+        local v77, v78
+        v77 = Drawing.new('Line')
+        v77.Thickness = 1
+        v78 = p8 and Color3.fromRGB(255, 100, 100) or Color3.fromRGB(255, 255, 255)
+        v77.Color = v78
+        v77.Visible = false
+        v77.Transparency = 1
+        table.insert(v69, v77)
+        table.insert(v68.drawings, v77)
+        return v77
+      end
+      for v79 = 1, 14 do
+        f15()
+      end
+      v68.skeleton = v69
+    end
+    v69 = {}
+    for v80 = 1, 4 do
+      v80 = Drawing.new('Line')
+      v80.Thickness = 1
+      v71 = p8 and Color3.fromRGB(255, 100, 100) or Color3.fromRGB(255, 255, 255)
+      v80.Color = v71
+      v80.Visible = false
+      v80.Transparency = 1
+      table.insert(v69, v80)
+      table.insert(v68.drawings, v80)
+    end
+    v68.box = v69
+    table.insert(v17, v68)
+  end
+  f10 = function()
+    f7()
+    for v81, v82 in pairs(f4()) do
+      f8(v82.player, v82.isBot)
+    end
+  end
+  v20 = v14.FieldOfView
+  f11 = function()
+    if v15.FOVChanger then
+      v14.FieldOfView = v15.CustomFOV
+      return
+    end
+    v14.FieldOfView = v20
+  end
+  v21 = nil
+  v22 = nil
+  v23 = v18:AddTab({['Name'] = 'Combat', ['Icon'] = 'C'})
+  v24 = v18:AddTab({['Name'] = 'Visuals', ['Icon'] = 'V'})
+  v25 = v18:AddTab({['Name'] = 'Misc', ['Icon'] = 'M'})
+  v26 = v23:AddSection('Aimbot')
+  v27 = v23:AddSection('Settings', 'right')
+  v26:AddToggle({
+    ['Name'] = 'Enable Aimbot',
+    ['Default'] = false,
+    ['Callback'] = function(p9)
+      v15.Aimbot = p9
+    end
+  })
+  v26:AddToggle({
+    ['Name'] = 'Wall Check',
+    ['Default'] = false,
+    ['Callback'] = function(p10)
+      v15.WallCheck = p10
+    end
+  })
+  v26:AddToggle({
+    ['Name'] = 'Team Check',
+    ['Default'] = false,
+    ['Callback'] = function(p11)
+      v15.TeamCheck = p11
+    end
+  })
+  v27:AddSlider({
+    ['Name'] = 'FOV Size',
+    ['Min'] = 50,
+    ['Max'] = 500,
+    ['Default'] = 200,
+    ['Callback'] = function(p12)
+      v15.AimbotFOV = p12
+      v19.Radius = p12
+    end
+  })
+  v27:AddDropdown({
+    ['Name'] = 'Target Part',
+    ['Options'] = {'Head', 'HumanoidRootPart', 'UpperTorso'},
+    ['Default'] = 'Head',
+    ['Callback'] = function(p13)
+      v15.TargetPart = p13
+    end
+  })
+  v28 = v24:AddSection('ESP')
+  v29 = v24:AddSection('Filters', 'right')
+  v28:AddToggle({
+    ['Name'] = 'Player ESP',
+    ['Default'] = false,
+    ['Callback'] = function(p14)
+      v15.PlayerESP = p14
+      f10()
+    end
+  })
+  v28:AddToggle({
+    ['Name'] = 'Bot ESP',
+    ['Default'] = false,
+    ['Callback'] = function(p15)
+      v15.BotESP = p15
+      f10()
+    end
+  })
+  v28:AddToggle({
+    ['Name'] = 'Health ESP',
+    ['Default'] = false,
+    ['Callback'] = function(p16)
+      v15.HealthESP = p16
+      f10()
+    end
+  })
+  v28:AddToggle({
+    ['Name'] = 'Weapon ESP',
+    ['Default'] = false,
+    ['Callback'] = function(p17)
+      v15.WeaponESP = p17
+      f10()
+    end
+  })
+  v28:AddToggle({
+    ['Name'] = 'Skeleton ESP',
+    ['Default'] = false,
+    ['Callback'] = function(p18)
+      v15.SkeletonESP = p18
+      f10()
+    end
+  })
+  v29:AddToggle({
+    ['Name'] = 'Team Check',
+    ['Default'] = false,
+    ['Callback'] = function(p19)
+      v15.TeamCheck_ESP = p19
+      f10()
+    end
+  })
+  v30 = v25:AddSection('Movement')
+  v31 = v25:AddSection('Camera', 'right')
+  v30:AddToggle({
+    ['Name'] = 'Speed Hack',
+    ['Default'] = false,
+    ['Callback'] = function(p20)
+      v15.Speed = p20
+    end
+  })
+  v30:AddSlider({
+    ['Name'] = 'Speed Value',
+    ['Min'] = 16,
+    ['Max'] = 200,
+    ['Default'] = 16,
+    ['Callback'] = function(p21)
+      v15.SpeedValue = p21
+    end
+  })
+  v30:AddToggle({
+    ['Name'] = 'Fly (WASD + Space/Shift)',
+    ['Default'] = false,
+    ['Callback'] = function(p22)
+      v15.Fly = p22
+    end
+  })
+  v30:AddSlider({
+    ['Name'] = 'Fly Speed',
+    ['Min'] = 10,
+    ['Max'] = 200,
+    ['Default'] = 50,
+    ['Callback'] = function(p23)
+      v15.FlySpeed = p23
+    end
+  })
+  v30:AddToggle({
+    ['Name'] = 'NoClip',
+    ['Default'] = false,
+    ['Callback'] = function(p24)
+      v15.NoClip = p24
+    end
+  })
+  v31:AddToggle({
+    ['Name'] = 'FOV Changer',
+    ['Default'] = false,
+    ['Callback'] = function(p25)
+      v15.FOVChanger = p25
+      f11()
+    end
+  })
+  v31:AddSlider({
+    ['Name'] = 'FOV Value',
+    ['Min'] = 70,
+    ['Max'] = 120,
+    ['Default'] = 90,
+    ['Callback'] = function(p26)
+      v15.CustomFOV = p26
+      f11()
+    end
+  })
+  v18:Finalize()
+  f6 = function()
+    local v83, v84, v85, v86, v87, v88, v89
+    if not v15.Aimbot then
+      v19.Visible = false
+      return
+    end
+    v83 = v10:GetMouseLocation()
+    v19.Visible = true
+    v19.Position = v83
+    v19.Radius = v15.AimbotFOV
+    if not f2() then
+      return
+    end
+    v84 = f5()
+    if v84 then
+      v85 = v84.isBot and v84.player or v84.player.Character
+      v86 = v85
+      if v86 then
+        v86 = v85:FindFirstChild(v15.TargetPart)
+      end
+      if v86 then
+        v87, v88 = v14:WorldToViewportPoint(v86.Position)
+        if v88 then
+          v89 = v10:GetMouseLocation()
+          mousemoverel(v87.X - v89.X, v87.Y - v89.Y)
+        end
+      end
+    end
+  end
+  f9 = function()
+    local v90, v91, v92, v93, v94, v95, f16, v96, v97, f17
+    v90 = #v17
+    for v98 = v90, 1, -1 do
+      v98 = v17[v90]
+      v91 = v98.character
+      if not v91 or not v91.Parent or not v91:FindFirstChild('HumanoidRootPart') then
+        if v98.drawings then
+          for v99, v100 in pairs(v98.drawings) do
+            pcall(function()
+              v100:Remove()
+            end)
+          end
+        end
+        if v98.connections then
+          for v101, v102 in pairs(v98.connections) do
+            pcall(function()
+              v102:Disconnect()
+            end)
+          end
+        end
+        table.remove(v17, v90)
+        continue
+      end
+      if not v91:FindFirstChild('HumanoidRootPart') then
+        continue
+      end
+      if not v91:FindFirstChild('Head') then
+        continue
+      end
+      v92 = v91:FindFirstChild('HumanoidRootPart')
+      v93, v94 = v14:WorldToViewportPoint(v91:FindFirstChild('Head').Position)
+      if v94 then
+        v95 = 1
+        if v98.drawings[1] then
+          if v98.drawings[v95].Text ~= nil then
+            v98.drawings[v95].Position = Vector2.new(v93.X, v93.Y - 30)
+            v98.drawings[v95].Visible = true
+            v95 = v95 + 1
+          end
+        end
+        if v15.HealthESP then
+          if v98.drawings[v95] then
+            v98.drawings[v95].Position = Vector2.new(v93.X, v93.Y - 15)
+            v98.drawings[v95].Visible = true
+            v95 = v95 + 1
+          end
+        end
+        if v15.WeaponESP then
+          if v98.drawings[v95] then
+            v98.drawings[v95].Position = Vector2.new(v93.X, v93.Y)
+            v98.drawings[v95].Visible = true
+            v95 = v95 + 1
+          end
+        end
+        if v15.SkeletonESP then
+          if v98.skeleton then
+            f16 = function(p27)
+              local v103, v104
+              v103 = v91:FindFirstChild(p27)
+              if v103 then
+                v104 = v14:WorldToViewportPoint(v103.Position)
+                return Vector2.new(v104.X, v104.Y)
+              end
+              return nil
+            end
+            v96 = v98.skeleton
+            v97 = 1
+            f17 = function(p28, p29)
+              local v105, v106
+              v105 = f16(p28)
+              v106 = f16(p29)
+              if v105 then
+                if v106 then
+                  if v96[v97] then
+                    v96[v97].From = v105
+                    v96[v97].To = v106
+                    v96[v97].Visible = true
+                    v97 = v97 + 1
+                  end
+                end
+              end
+            end
+            f17('Head', 'UpperTorso')
+            f17('UpperTorso', 'LowerTorso')
+            f17('UpperTorso', 'LeftUpperArm')
+            f17('UpperTorso', 'RightUpperArm')
+            f17('LowerTorso', 'LeftUpperLeg')
+            f17('LowerTorso', 'RightUpperLeg')
+            f17('LeftUpperArm', 'LeftLowerArm')
+            f17('RightUpperArm', 'RightLowerArm')
+            f17('LeftLowerArm', 'LeftHand')
+            f17('RightLowerArm', 'RightHand')
+            f17('LeftUpperLeg', 'LeftLowerLeg')
+            f17('RightUpperLeg', 'RightLowerLeg')
+            f17('LeftLowerLeg', 'LeftFoot')
+            f17('RightLowerLeg', 'RightFoot')
+          end
+        end
+        if not v98.box then
+          continue
+        end
+        f16 = v14:WorldToViewportPoint((v92.CFrame * CFrame.new(-2, 3, 0)).Position)
+        v96 = v14:WorldToViewportPoint((v92.CFrame * CFrame.new(2, 3, 0)).Position)
+        v97 = v14:WorldToViewportPoint((v92.CFrame * CFrame.new(-2, -3, 0)).Position)
+        f17 = v14:WorldToViewportPoint((v92.CFrame * CFrame.new(2, -3, 0)).Position)
+        v98.box[1].From = Vector2.new(f16.X, f16.Y)
+        v98.box[1].To = Vector2.new(v96.X, v96.Y)
+        v98.box[2].From = Vector2.new(v96.X, v96.Y)
+        v98.box[2].To = Vector2.new(f17.X, f17.Y)
+        v98.box[3].From = Vector2.new(f17.X, f17.Y)
+        v98.box[3].To = Vector2.new(v97.X, v97.Y)
+        v98.box[4].From = Vector2.new(v97.X, v97.Y)
+        v98.box[4].To = Vector2.new(f16.X, f16.Y)
+        for v107, v108 in pairs(v98.box) do
+          v108.Visible = true
+        end
+      else
+        for v109, v110 in pairs(v98.drawings) do
+          v110.Visible = false
+        end
+      end
+    end
+  end
+  f12 = function()
+    if v3.Character then
+      for v111, v112 in pairs(v3.Character:GetDescendants()) do
+        if not v112:IsA('BasePart') then
+          continue
+        end
+        v112.CanCollide = not v15.NoClip
+      end
+    end
+  end
+  f13 = function()
+    local v113, v114
+    if v3.Character then
+      if v3.Character:FindFirstChild('Humanoid') then
+        v113 = v3.Character.Humanoid
+        v114 = v15.Speed and v15.SpeedValue or 16
+        v113.WalkSpeed = v114
+      end
+    end
+  end
+  f14 = function()
+    local v115, v116
+    if not v15.Fly then
+      if v21 then
+        v21:Destroy()
+        v21 = nil
+      end
+      if v22 then
+        v22:Destroy()
+        v22 = nil
+      end
+      return
+    end
+    if v3.Character then
+      if v3.Character:FindFirstChild('HumanoidRootPart') then
+        v115 = v3.Character.HumanoidRootPart
+        if not v21 then
+          v21 = Instance.new('BodyVelocity')
+          v21.MaxForce = Vector3.new(9000000000, 9000000000, 9000000000)
+          v21.Velocity = Vector3.new(0, 0, 0)
+          v21.Parent = v115
+        end
+        if not v22 then
+          v22 = Instance.new('BodyGyro')
+          v22.MaxTorque = Vector3.new(9000000000, 9000000000, 9000000000)
+          v22.P = 90000
+          v22.Parent = v115
+        end
+        v116 = Vector3.new(0, 0, 0)
+        if v10:IsKeyDown(Enum.KeyCode.W) then
+          v116 = v116 + v14.CFrame.LookVector * v15.FlySpeed
+        end
+        if v10:IsKeyDown(Enum.KeyCode.S) then
+          v116 = v116 - v14.CFrame.LookVector * v15.FlySpeed
+        end
+        if v10:IsKeyDown(Enum.KeyCode.A) then
+          v116 = v116 - v14.CFrame.RightVector * v15.FlySpeed
+        end
+        if v10:IsKeyDown(Enum.KeyCode.D) then
+          v116 = v116 + v14.CFrame.RightVector * v15.FlySpeed
+        end
+        if v10:IsKeyDown(Enum.KeyCode.Space) then
+          v116 = v116 + Vector3.new(0, v15.FlySpeed, 0)
+        end
+        if v10:IsKeyDown(Enum.KeyCode.LeftShift) then
+          v116 = v116 - Vector3.new(0, v15.FlySpeed, 0)
+        end
+        v21.Velocity = v116
+        v22.CFrame = v14.CFrame
+      end
+    end
+  end
+  table.insert(v16, v9.RenderStepped:Connect(function()
+    task.spawn(f6)
+    task.spawn(f9)
+    if v15.NoClip then
+      task.spawn(f12)
+    end
+    if v15.Speed then
+      task.spawn(f13)
+    end
+    if v15.Fly then
+      task.spawn(f14)
+    end
+  end))
+  v32 = 0
+  table.insert(v16, v9.Heartbeat:Connect(function()
+    v32 = v32 + 1
+    if 120 <= v32 then
+      v32 = 0
+      if v15.PlayerESP or v15.BotESP or v15.HealthESP or v15.WeaponESP or v15.SkeletonESP then
+        task.spawn(f10)
+      end
+    end
+  end))
+  table.insert(v16, v2.PlayerAdded:Connect(function()
+    task.wait(1)
+    task.spawn(f10)
+  end))
+  table.insert(v16, v2.PlayerRemoving:Connect(function()
+    task.spawn(f10)
+  end))(function(p30, p31)
+    pcall(function()
+      local v117, v118, v119, v120, v121, v122
+      v117 = v3:WaitForChild('PlayerGui')
+      v118 = v117:FindFirstChild('NoFearNotifs')
+      if not v118 then
+        v118 = Instance.new('ScreenGui')
+      end
+      v118.Name = 'NoFearNotifs'
+      v118.ResetOnSpawn = false
+      if not v118.Parent then
+        v118.Parent = v117
+      end
+      v119 = Instance.new('Frame', v118)
+      v119.Size = UDim2.new(0, 320, 0, 52)
+      v119.Position = UDim2.new(0.5, -160, 0, -60)
+      v119.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+      v119.BorderSizePixel = 0
+      v119.ZIndex = 200
+      v120 = Instance.new('UICorner', v119)
+      v120.CornerRadius = UDim.new(0, 6)
+      v120 = Instance.new('UIStroke', v119)
+      v120.Color = Color3.fromRGB(255, 107, 157)
+      v120.Thickness = 1.5
+      v120.Transparency = 0.2
+      v121 = Instance.new('Frame', v119)
+      v121.Size = UDim2.new(0, 3, 1, 0)
+      v121.BackgroundColor3 = Color3.fromRGB(255, 107, 157)
+      v121.BorderSizePixel = 0
+      v121.ZIndex = 201
+      v122 = Instance.new('UICorner', v121)
+      v122.CornerRadius = UDim.new(0, 3)
+      v122 = Instance.new('TextLabel', v119)
+      v122.Size = UDim2.new(1, -14, 1, 0)
+      v122.Position = UDim2.new(0, 10, 0, 0)
+      v122.BackgroundTransparency = 1
+      v122.Text = p30
+      v122.TextColor3 = Color3.fromRGB(220, 220, 220)
+      v122.TextSize = 13
+      v122.Font = Enum.Font.GothamSemibold
+      v122.TextWrapped = true
+      v122.TextXAlignment = Enum.TextXAlignment.Left
+      v122.ZIndex = 202
+      v119:TweenPosition(UDim2.new(0.5, -160, 0, 16), Enum.EasingDirection.Out, Enum.EasingStyle.Back, 0.4, true)
+      task.delay(p31 or 3, function()
+        if v119 then
+          if v119.Parent then
+            v119:TweenPosition(UDim2.new(0.5, -160, 0, -60), Enum.EasingDirection.In, Enum.EasingStyle.Back, 0.4, true, function()
+              if v119 then
+                v119:Destroy()
+              end
+            end)
+          end
+        end
+      end)
+    end)
+  end)('NoFear WeirdGungame Loaded!', 4)
+end)

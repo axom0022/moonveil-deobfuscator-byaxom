@@ -1,0 +1,843 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+local v1, v2, v3, v4 = pairs, type, getmetatable, table.unpack
+local v5, v6, v7, v8, v9, v10, v11, v12
+v9 = (getfenv())
+v10, v8, v7 = (string.char), (string.byte), (bit32.bxor)
+v11, v5, v6 = select, (table.create), (table.move)
+v12 = (function(...)
+  local v13 = v11('#', ...)
+  local v14 = v5(v13, nil)
+  v6({...}, 1, v13, 1, v14)
+  return {[1] = v14, [2] = v13}
+end)
+local v15 = {}
+do
+  local v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31 = v9.tostring, v9.pairs, v9.type, v9.setmetatable, v9.next, v9.string.sub, v9.string.byte, v9.string.char, v9.string.gmatch, v9.string.match, v9.string.gsub, v9.string.find, v9.string.format, v9.math.floor, {
+    ['"'] = '\\"',
+    ['\\'] = '\\\\',
+    ['/'] = '\\/',
+    ['\008'] = '\\b',
+    ['\012'] = '\\f',
+    ['\n'] = '\\n',
+    ['\r'] = '\\r',
+    ['\t'] = '\\t'
+  }, {
+    ['"'] = '"',
+    ['\\'] = '\\',
+    ['/'] = '/',
+    ['b'] = '\008',
+    ['f'] = '\012',
+    ['n'] = '\n',
+    ['r'] = '\r',
+    ['t'] = '\t'
+  }
+  local function f1(p1)
+    local v32
+    v32 = v30[p1]
+    return v32
+  end
+  local function f2(p2)
+    local v33, v34, v35, v36, v37, v38, v39, v40
+    v36 = -1440324553
+    v34 = 0
+    v37 = v12(v17(p2))
+    v33, v40, v35 = v4(v37[1], 1, v37[2])
+    if v2(v33) ~= 'function' then
+      v37 = v12(v3(v33))
+      v39 = v4(v37[1], 1, v37[2])
+      if v39 ~= nil and v39.__iter ~= nil then
+        v37 = v39.__iter
+        v33, v40, v35 = v37(v33)
+      else
+        if v2(v33) == 'table' then
+          v33, v40, v35 = v1(v33)
+        else
+        end
+      end
+    else
+    end
+    while true do
+      v38 = v33(v40, v35)
+      v35 = v38
+      if v38 == nil then
+        return true
+      else
+        v37 = -4.708611612691647e-10
+        v36 = -2123768283
+        v37 = v34 + 1
+        v34 = v37
+        if p2[v37] == nil then
+          return false
+        else
+          continue
+        end
+      end
+    end
+  end
+  v15.encode = function(p3)
+    local v41 = {}
+    local f3
+    f3 = function(p4)
+      local v42, v43, v44, v45, v46, v47, v48, v49, v50, v51, v52, v53, v54, v55, v56, v57, v58, v59
+      v48 = v12(v18(p4))
+      v43 = v4(v48[1], 1, v48[2])
+      if not (v43 == 'nil') then
+        if v43 == 'number' then
+          if p4 ~= p4 then
+            return 'null'
+          else
+            if p4 == v9.math.huge then
+              return 'null'
+            else
+              if not (p4 == -v9.math.huge) then
+                return v16(p4)
+              else
+                return 'null'
+              end
+            end
+          end
+        else
+          if v43 == 'boolean' then
+            v48 = p4 and 'true'
+            if v48 then
+            else
+              v48 = 'false'
+            end
+            v48 = v48
+            return v48
+          else
+            if not (v43 == 'string') then
+              if v43 == 'table' then
+                if v41[p4] then
+                  v48 = v9.error
+                  v48 = v48('circular reference')
+                else
+                end
+                v41[p4] = true
+                if not (f2(p4)) then
+                  v48 = {}
+                  v42 = v48
+                  v48 = v12(v17(p4))
+                  v52, v56, v59 = v4(v48[1], 1, v48[2])
+                  if v2(v52) ~= 'function' then
+                    v48 = v12(v3(v52))
+                    v50 = v4(v48[1], 1, v48[2])
+                    if v50 ~= nil and v50.__iter ~= nil then
+                      v48 = v50.__iter
+                      v52, v56, v59 = v48(v52)
+                    else
+                      if v2(v52) == 'table' then
+                        v52, v56, v59 = v1(v52)
+                      else
+                      end
+                    end
+                  else
+                  end
+                  while true do
+                    v46, v53 = v52(v56, v59)
+                    v59 = v46
+                    if v59 == nil then
+                      break
+                    else
+                      v58 = f3(v46)
+                      v54 = v12(f3(v53))
+                      v48 = v12(v28('%s:%s', v58, v4(v54[1], 1, v54[2])))
+                      v42[#v42 + 1] = v4(v48[1], 1, v48[2])
+                      continue
+                    end
+                  end
+                  v41[p4] = nil
+                  v58 = v9.table
+                  v54 = v12('concat')
+                  v58 = v58[v4(v54[1], 1, v54[2])]
+                  v58 = v12(v58(v42, ','))
+                  return v28('{%s}', v4(v58[1], 1, v58[2]))
+                else
+                  v48 = {}
+                  v47 = v48
+                  v48 = v12(v17(p4))
+                  v55, v57, v45 = v4(v48[1], 1, v48[2])
+                  if v2(v55) ~= 'function' then
+                    v48 = v12(v3(v55))
+                    v44 = v4(v48[1], 1, v48[2])
+                    if v44 ~= nil and v44.__iter ~= nil then
+                      v48 = v44.__iter
+                      v55, v57, v45 = v48(v55)
+                    else
+                      if v2(v55) == 'table' then
+                        v55, v57, v45 = v1(v55)
+                      else
+                      end
+                    end
+                  else
+                  end
+                  while true do
+                    v51, v49 = v55(v57, v45)
+                    v45 = v51
+                    if v45 == nil then
+                      break
+                    else
+                      v48 = v12(f3(v49))
+                      v47[#v47 + 1] = v4(v48[1], 1, v48[2])
+                      continue
+                    end
+                  end
+                  v41[p4] = nil
+                  v58 = v9.table
+                  v54 = v12('concat')
+                  v58 = v58[v4(v54[1], 1, v54[2])]
+                  v58 = v12(v58(v47, ','))
+                  return v28('[%s]', v4(v58[1], 1, v58[2]))
+                end
+              else
+                v48 = v9.error
+                v58 = 'unsupported type: ' .. v43
+                v48 = v48(v58)
+              end
+            else
+              v58 = v12(v26(p4, '[%z\001-\031"\\\008\012\n\r\t/]', f1))
+              return v28('"%s"', v4(v58[1], 1, v58[2]))
+            end
+          end
+        end
+      else
+        return 'null'
+      end
+    end
+    return f3(p3)
+  end
+  local v60
+  local v61
+  local v62
+  local f4
+  local function f5()
+    local v63, v64, v65
+    while true do
+      if v60 <= v62 then
+        v63 = v12(v21(v61, v60, v60))
+        v65 = v4(v63[1], 1, v63[2])
+        if v65 ~= ' ' and v65 ~= '\t' and v65 ~= '\r' and v65 ~= '\n' then
+          break
+        else
+          v63 = -1048851203
+          v64 = -1048851203
+          v63 = v60 + 1
+          v60 = v63
+          continue
+        end
+      else
+        break
+      end
+    end
+  end
+  local function f6(p5)
+    local v66
+    if v21(v61, v60, v60 + #p5 - 1) == p5 then
+      v66 = #p5
+      v66 = v60 + v66
+      v60 = v66
+      return true
+    else
+    end
+  end
+  local function f7()
+    local v67, v68, v69, v70, v71, v72, v73, v74, v75, v76
+    v69 = ''
+    v71 = f6('"')
+    while true do
+      if v60 <= v62 then
+        v71 = v12(v21(v61, v60, v60))
+        v70 = v4(v71[1], 1, v71[2])
+        if v70 == '\\' then
+          v71 = -300199007
+          v72 = -300199008
+          v71 = v60 + 1
+          v72 = v60 + 1
+          v71 = v12(v21(v61, v71, v72))
+          v67 = v4(v71[1], 1, v71[2])
+          if not (v67 == 'u') then
+            v71 = v31[v67]
+            v71 = v69 .. v71
+            v69 = v71
+            v71 = v60 + 2
+            v60 = v71
+          else
+            v71 = v60 + 2
+            v72 = -978118912
+            v76 = -978118917
+            v72 = v60 + 5
+            v71 = v12(v21(v61, v71, v72))
+            v74 = v4(v71[1], 1, v71[2])
+            v71 = v9.tonumber
+            v72 = -32116746112
+            v76 = -2007296632
+            v71 = v12(v71(v74, 16))
+            v75 = v4(v71[1], 1, v71[2])
+            if not (v75 < 128) then
+              if v75 < 2048 then
+                v71 = -1.7024110747969094e-07
+                v72 = -1127812212
+                v76 = -1242348457
+                v72 = v75 / 64
+                v72 = v12(v29(v72))
+                v71 = 192 + v4(v72[1], 1, v72[2])
+                v71 = v12(v23(v71))
+                v76 = -2061535100
+                v76 = v75 % 64
+                v72 = 128 + v76
+                v72 = v12(v23(v72))
+                v71 = v4(v71[1], 1, v71[2]) .. v4(v72[1], 1, v72[2])
+                v71 = v69 .. v71
+                v69 = v71
+              else
+                v72 = -1001385377
+                v72 = -2306357997568
+                v76 = -563075683
+                v72 = v75 / 4096
+                v72 = v12(v29(v72))
+                v71 = 224 + v4(v72[1], 1, v72[2])
+                v71 = v12(v23(v71))
+                v76 = -1547652935680
+                v68 = -377844955
+                v76 = v75 % 4096
+                v76 = v76 / 64
+                v76 = v12(v29(v76))
+                v72 = 128 + v4(v76[1], 1, v76[2])
+                v72 = v12(v23(v72))
+                v68 = -681116429
+                v73 = -345902097
+                v68 = v75 % 64
+                v76 = 128 + v68
+                v76 = v12(v23(v76))
+                v72 = v4(v72[1], 1, v72[2]) .. v4(v76[1], 1, v76[2])
+                v71 = v4(v71[1], 1, v71[2]) .. v72
+                v71 = v69 .. v71
+                v69 = v71
+              end
+            else
+              v71 = v12(v23(v75))
+              v71 = v69 .. v4(v71[1], 1, v71[2])
+              v69 = v71
+            end
+            v71 = v60 + 6
+            v60 = v71
+          end
+          continue
+        else
+          if v70 == '"' then
+            v71 = -966508457
+            v72 = -966508457
+            v71 = v60 + 1
+            v60 = v71
+            return v69
+          else
+            v71 = v69 .. v70
+            v69 = v71
+            v71 = -206705637
+            v72 = -206705637
+            v71 = v60 + 1
+            v60 = v71
+            continue
+          end
+        end
+      else
+        break
+      end
+    end
+    v71 = f4('expected end of string')
+  end
+  local function f8()
+    local v77, v78, v79, v80, v81, v82, v83, v84, v85, v86, v87
+    v78 = f5()
+    v78 = v12(v21(v61, v60, v60))
+    v82 = v4(v78[1], 1, v78[2])
+    if v82 == '{' then
+      v78 = v60 + 1
+      v60 = v78
+      v78 = f5()
+      v78 = {}
+      v77 = v78
+      if v21(v61, v60, v60) == '}' then
+        v78 = -6.50627256074409e-10
+        v80 = -1536978340
+        v78 = v60 + 1
+        v60 = v78
+        return v77
+      else
+        while true do
+          do
+            v78 = f5()
+            v78 = v12(f7())
+            v84 = v4(v78[1], 1, v78[2])
+            v78 = f5()
+            if not f6(':') then
+              v78 = f4('expected \':\'')
+            else
+            end
+            v78 = f5()
+            v78 = v12(f8())
+            v86 = v4(v78[1], 1, v78[2])
+            v77[v84] = v86
+            v78 = f5()
+            v78 = v12(v21(v61, v60, v60))
+            v81 = v4(v78[1], 1, v78[2])
+            if v81 == '}' then
+              v78 = v60 + 1
+              v60 = v78
+              return v77
+            else
+              if v81 == ',' then
+                v78 = v60 + 1
+                v60 = v78
+              else
+                v78 = f4('expected \'}\' or \',\'')
+              end
+              continue
+            end
+          end
+        end
+      end
+    else
+      if v82 == '[' then
+        v80 = -821524670
+        v78 = v60 + 1
+        v60 = v78
+        v78 = f5()
+        v78 = {}
+        v87 = v78
+        if not (v21(v61, v60, v60) == ']') then
+          while true do
+            do
+              v78 = f5()
+              v78 = v12(f8())
+              v83 = v4(v78[1], 1, v78[2])
+              v87[#v87 + 1] = v83
+              v78 = f5()
+              v78 = v12(v21(v61, v60, v60))
+              v79 = v4(v78[1], 1, v78[2])
+              if v79 == ']' then
+                v78 = -1151500124
+                v78 = v60 + 1
+                v60 = v78
+                return v87
+              else
+                if v79 == ',' then
+                  v78 = -553133603
+                  v80 = -553133603
+                  v78 = v60 + 1
+                  v60 = v78
+                else
+                  v78 = f4('expected \']\' or \',\'')
+                end
+                continue
+              end
+            end
+          end
+        else
+          v78 = v60 + 1
+          v60 = v78
+          return v87
+        end
+      else
+        if not (v82 == '"') then
+          if v82 == '-' or v27('0123456789', v82) then
+            v78 = v12(v25(v61, '^-?%d+%.?%d*[eE]?[+-]?%d*', v60))
+            v85 = v4(v78[1], 1, v78[2])
+            v78 = #v85
+            v78 = v60 + v78
+            v60 = v78
+            v78 = v9.tonumber
+            return v78(v85)
+          else
+            if not (f6('true')) then
+              if f6('false') then
+                return false
+              else
+                if f6('null') then
+                  return nil
+                else
+                  v78 = 'unexpected character: ' .. v82
+                  v78 = f4(v78)
+                end
+              end
+            else
+              return true
+            end
+          end
+        else
+          return f7()
+        end
+      end
+    end
+  end
+  v15.decode = function(p6)
+    local v88
+    v61 = p6
+    v60 = 1
+    v88 = #p6
+    v62 = v88
+    f4 = function(p7)
+      v9.error(v28('%s at position %d', p7, v60))
+    end
+    return f8()
+  end
+end
+local v89, v90, v91 = {}, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~', {}
+for v92 = 1, 66 do
+  v91[v9.sub(v90, v92, v92)] = true
+end
+v89.encode = function(p8)
+  local v93, v94, v95, v96, v97, v98, v99, v100
+  v96 = {}
+  v93 = v96
+  v95, v100, v97 = 1, 1, #p8
+  v98 = 1
+  if v97 ~= v97 then
+  else
+    while true do
+      if (v95 > v97) or false then
+        break
+      else
+        v96 = v9.sub
+        v96 = v12(v96(p8, v98, v98))
+        v99 = v4(v96[1], 1, v96[2])
+        if v91[v99] then
+          v93[#v93 + 1] = v99
+        else
+          v96 = v9.format
+          v94 = v9.byte
+          v94 = v12(v94(v99))
+          v96 = v12(v96('%%%02X', v4(v94[1], 1, v94[2])))
+          v93[#v93 + 1] = v4(v96[1], 1, v96[2])
+        end
+        v95 = v95 + v100
+        v98 = v95
+        if v95 ~= v95 then
+          break
+        else
+          continue
+        end
+      end
+    end
+  end
+  v96 = v9.table
+  v96 = v96.concat
+  return v96(v93)
+end
+v89.decode = function(p9)
+  local v101, v102, v103, v104, v105, v106, v107, v108
+  v102 = {}
+  v108, v107 = v102, 1
+  while true do
+    if v107 <= #p9 then
+      v102 = v9.sub
+      v102 = v12(v102(p9, v107, v107))
+      v105 = v4(v102[1], 1, v102[2])
+      if v105 == '%' then
+        v102 = v9.sub
+        v101 = -309270318
+        v106 = v107 + 1
+        v101 = v107 + 2
+        v102 = v12(v102(p9, v106, v101))
+        v103 = v4(v102[1], 1, v102[2])
+        v102 = v9.tonumber
+        v101 = -92623591
+        v102 = v12(v102(v103, 16))
+        v104 = v4(v102[1], 1, v102[2])
+        v102 = v9.char
+        v102 = v12(v102(v104))
+        v108[#v108 + 1] = v4(v102[1], 1, v102[2])
+        v102 = -6.950365302975725e-09
+        v106 = -431631989
+        v102 = v107 + 3
+        v107 = v102
+      else
+        if not (v105 == '+') then
+          v108[#v108 + 1] = v105
+          v102 = -2105036199
+          v102 = v107 + 1
+          v107 = v102
+        else
+          v102 = v12(' ')
+          v108[#v108 + 1] = v4(v102[1], 1, v102[2])
+          v102 = v107 + 1
+          v107 = v102
+        end
+      end
+      continue
+    else
+      break
+    end
+  end
+  v102 = v9.table
+  v102 = v102.concat
+  return v102(v108)
+end
+local v109 = v9.game:GetService('HttpService')
+local f9, f10, v110, v111, v112, v113, v114, v115, v116, f11, f12 = function(p10)
+  local v117, v118, v119, v120
+  v120 = v109
+  v117 = v120.Hash
+  v119 = v9.Enum
+  v118 = v12('HashType')
+  v119 = v119[v4(v118[1], 1, v118[2])]
+  v119 = v119.SHA256
+  return v117(v120, p10, v119)
+end, function(p11)
+  local v121, v122, v123, v124, v125, v126, v127, v128, v129
+  v125 = ''
+  v123, v126 = p11, 1
+  if v123 ~= v123 then
+  else
+    while true do
+      if (v126 > v123) or false then
+        break
+      else
+        v128 = ('abcdefghijklmnopqrstuvwxyz0123456789').sub
+        v124 = v9.math
+        v124 = v124.random
+        v127 = -981447084
+        v124 = v124(1, 36)
+        v129 = v9.math
+        v127 = v12('random')
+        v129 = v129[v4(v127[1], 1, v127[2])]
+        v127 = -646003629
+        v121 = -646003630
+        v129 = v12(v129(1, 36))
+        v124 = v12(v128('abcdefghijklmnopqrstuvwxyz0123456789', v124, v4(v129[1], 1, v129[2])))
+        v122 = v125 .. v4(v124[1], 1, v124[2])
+        v125 = v122
+        v126 = v126 + 1
+        if v126 ~= v126 then
+          break
+        else
+          continue
+        end
+      end
+    end
+  end
+  return v125
+end, v89.encode, v89.decode, v15.encode, v15.decode, '', 0, '', function(p12)
+  local v130, v131
+  v130 = v9.warn
+  v131 = 'onMessage not set: ' .. p12
+  v130 = v130(v131)
+end, function()
+  local v132, v133, v134
+  v132 = v9.game
+  v134 = v12('Players')
+  v132 = v132[v4(v134[1], 1, v134[2])]
+  v134 = v12('LocalPlayer')
+  v132 = v132[v4(v134[1], 1, v134[2])]
+  v132 = v132.UserId
+  v133 = v132
+  v132 = v9.tostring
+  return v132(v133)
+end
+local f13, f14, f15, v135, f16, f17
+f13, f15, f17, f14 = function()
+  local v136, v137, v138, v139, v140, v141, v142, v143, v144
+  v137 = f12()
+  v141 = v12(f10(16))
+  v144 = v4(v141[1], 1, v141[2])
+  v137 = {['service'] = v115, ['identifier'] = v137, ['nonce'] = v144}
+  v138 = v137
+  v137 = v109
+  v141 = v137.Post
+  v143 = v114 .. '/public/start'
+  v140 = v112(v138)
+  v139 = v9.Enum
+  v139 = v139.HttpContentType
+  v139 = v139.ApplicationJson
+  v136 = v141(v137, v143, v140, v139, false)
+  v137 = v12(v113(v136))
+  v142 = v4(v137[1], 1, v137[2])
+  if not (v142.success) then
+    v137 = v12('CheckKey Failed: ')
+    v141 = v142.message
+    v137 = v4(v137[1], 1, v137[2]) .. v141
+    v137 = f11(v137)
+    return nil
+  else
+    v137 = 'CheckKey Success: ' .. v142.data.url
+    if v137 then
+    else
+      v141 = v142.message
+      v137 = v141
+    end
+    v137 = v137
+    v137 = f11(v137)
+    v137 = v142.data
+    return v137
+  end
+end, function(p13)
+  local v145, v146, v147, v148, v149, v150, v151, v152, v153, v154
+  v145 = f12()
+  v152 = v12(f10(16))
+  v154 = v4(v152[1], 1, v152[2])
+  v145 = {['identifier'] = v145, ['key'] = p13, ['nonce'] = v154}
+  v153 = v145
+  v145 = v109
+  v152 = v145.Post
+  v146 = '/public/redeem/' .. v115
+  v146 = v114 .. v146
+  v148 = v112(v153)
+  v151 = v9.Enum
+  v151 = v151.HttpContentType
+  v151 = v151.ApplicationJson
+  v147 = v152(v145, v146, v148, v151, false)
+  v145 = v12(v113(v147))
+  v149 = v4(v145[1], 1, v145[2])
+  if not (v149.success) then
+    v145 = v12('Error al canjear clave: ')
+    v152 = v149.message
+    v145 = v4(v145[1], 1, v145[2]) .. v152
+    v145 = f11(v145)
+    return false
+  else
+    v145 = v12('true-')
+    v152 = '-' .. v116
+    v152 = v154 .. v152
+    v145 = v4(v145[1], 1, v145[2]) .. v152
+    v145 = v12(f9(v145))
+    v150 = v4(v145[1], 1, v145[2])
+    if v149.data.hash == v150 then
+      v145 = f11('Clave canjeada y verificada. Acceso concedido!')
+      return true
+    else
+      v145 = f11('ERROR: Verificación de hash fallida. Posible manipulación.')
+      return false
+    end
+  end
+end, function(p14)
+  local v155, v156, v157, v158, v159, v160, v161, v162, v163, v164, v165, v166
+  v163 = f12()
+  v156 = v12(f10(16))
+  v159, v155 = v163, v4(v156[1], 1, v156[2])
+  v163 = v12('/public/whitelist/')
+  v156 = v12('?identifier=')
+  v161 = v12(v110(v159))
+  v165 = v12('&key=')
+  v166 = v12(v110(p14))
+  v162 = '&nonce=' .. v155
+  v166 = v4(v166[1], 1, v166[2]) .. v162
+  v165 = v4(v165[1], 1, v165[2]) .. v166
+  v161 = v4(v161[1], 1, v161[2]) .. v165
+  v156 = v4(v156[1], 1, v156[2]) .. v161
+  v156 = v115 .. v156
+  v163 = v4(v163[1], 1, v163[2]) .. v156
+  v163 = v114 .. v163
+  v164 = v163
+  v163 = v109
+  v156 = v163.Get
+  v158 = v156(v163, v164)
+  v163 = v12(v113(v158))
+  v157 = v4(v163[1], 1, v163[2])
+  if not (v157.success) then
+    v163 = v12('Error al verificar clave: ')
+    v156 = v157.message
+    v163 = v4(v163[1], 1, v163[2]) .. v156
+    v163 = f11(v163)
+    return false
+  else
+    v163 = v12('true-')
+    v156 = '-' .. v116
+    v156 = v155 .. v156
+    v163 = v4(v163[1], 1, v163[2]) .. v156
+    v163 = v12(f9(v163))
+    v160 = v4(v163[1], 1, v163[2])
+    if v157.data.hash == v160 then
+      v163 = f11('Verificación de hash exitosa. Clave Válida!')
+      return true
+    else
+      v163 = f11('ERROR: Verificación de hash fallida. Posible manipulación.')
+      return false
+    end
+  end
+end, function(p15)
+  local v167, v168, v169, v170, v171, v172, v173, v174, v175, v176, v177
+  v176 = v12(f10(16))
+  v167 = v4(v176[1], 1, v176[2])
+  v176 = v12('/public/flag/')
+  v175 = v12('?name=')
+  v173 = v12(v110(p15))
+  v177 = '&nonce=' .. v167
+  v173 = v4(v173[1], 1, v173[2]) .. v177
+  v175 = v4(v175[1], 1, v175[2]) .. v173
+  v175 = v115 .. v175
+  v176 = v4(v176[1], 1, v176[2]) .. v175
+  v176 = v114 .. v176
+  v168 = v176
+  v176 = v109
+  v175 = v176.Get
+  v173 = v12(v175(v176, v168))
+  v171 = v4(v173[1], 1, v173[2])
+  v176 = v12(v113(v171))
+  v170 = v4(v176[1], 1, v176[2])
+  if not (v170.success) then
+    v176 = v12('Error al obtener flag \'')
+    v175 = v12('\': ')
+    v173 = v170.message
+    v175 = v4(v175[1], 1, v175[2]) .. v173
+    v175 = p15 .. v175
+    v176 = v4(v176[1], 1, v176[2]) .. v175
+    v176 = f11(v176)
+    return nil
+  else
+    v176 = v9.tostring(v170.data.value)
+    v175 = v176.lower
+    v173 = v12(v175(v176))
+    v177 = v12('-')
+    v174 = '-' .. v116
+    v174 = v167 .. v174
+    v177 = v4(v177[1], 1, v177[2]) .. v174
+    v176 = v4(v173[1], 1, v173[2]) .. v177
+    v169 = v176
+    v176 = v12(f9(v169))
+    v172 = v4(v176[1], 1, v176[2])
+    if not (v170.data.hash == v172) then
+      v176 = v12('ERROR: Verificación de hash fallida para flag \'')
+      v175 = p15 .. '\'.'
+      v176 = v4(v176[1], 1, v176[2]) .. v175
+      v176 = f11(v176)
+      return nil
+    else
+      v176 = v12('Flag \'')
+      v175 = v12('\' obtenida y verificada: ')
+      v173 = v9.tostring
+      v177 = v170.data
+      v177 = v177.value
+      v173 = v12(v173(v177))
+      v175 = v4(v175[1], 1, v175[2]) .. v4(v173[1], 1, v173[2])
+      v175 = p15 .. v175
+      v176 = v4(v176[1], 1, v176[2]) .. v175
+      v176 = f11(v176)
+      v176 = v170.data
+      v176 = v176.value
+      return v176
+    end
+  end
+end
+f16 = function(p16, p17, p18, p19)
+  v114 = p16
+  v115 = p17
+  v116 = p18
+  f11 = p19
+end
+v135 = {
+  ['setupAPI'] = f16,
+  ['checkKey'] = f13,
+  ['redeemKey'] = f15,
+  ['verifyKey'] = f17,
+  ['getFlag'] = f14
+}
+return v135

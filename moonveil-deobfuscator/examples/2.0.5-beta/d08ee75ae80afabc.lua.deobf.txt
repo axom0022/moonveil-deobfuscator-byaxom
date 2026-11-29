@@ -1,0 +1,17 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+for v1 = 1, 10 do
+  print(v1)
+end
+for v2, v3 in pairs({'h', 'e', 'l', 'l', 'o'}) do
+  print(v2, v3)
+end
+print('hello world!')

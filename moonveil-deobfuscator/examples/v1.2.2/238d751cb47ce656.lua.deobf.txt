@@ -1,0 +1,651 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+local v1, v2, v3, v4 = pairs, type, table.unpack, getmetatable
+local v5, v6, v7, v8, v9, v10, v11, v12
+v9 = (getfenv())
+v5, v12, v8 = (string.char), (string.byte), (bit32.bxor)
+v11, v10, v6 = select, (table.create), (table.move)
+v7 = (function(...)
+  local v13 = v11('#', ...)
+  local v14 = v10(v13, nil)
+  v6({...}, 1, v13, 1, v14)
+  return {[1] = v14, [2] = v13}
+end)
+local v15, v16, v17 = v9.game:GetService('Players'), v9.game:GetService('UserInputService'), v9.game:GetService('TweenService')
+local v18 = v15.LocalPlayer
+local v19, v20, v21, v22 = v18, 'soulshubforsaken', false, 'forsaken.txt'
+local function f1(p1)
+  local v23
+  v23 = v9.writefile
+  v23 = v23(v22, p1)
+end
+local function f2()
+  local v24
+  if not (v9.isfile(v22)) then
+    return nil
+  else
+    v24 = v9.readfile
+    return v24(v22)
+  end
+end
+local v25 = v9.Instance.new('ScreenGui')
+v25.Name = 'LoadingGui'
+v25.Parent = v19.PlayerGui
+v25.Enabled = false
+local v26 = v9.Instance.new('Frame')
+v26.Size = v9.UDim2.new(0, 200, 0, 200)
+v26.Position = v9.UDim2.new(0.5, -100, 0.5, -100)
+v26.BackgroundColor3 = v9.Color3.fromRGB(20, 20, 20)
+v26.BackgroundTransparency = 0.2
+v26.Parent = v25
+local v27 = v9.Instance.new('UICorner')
+v27.CornerRadius = v9.UDim.new(0, 15)
+v27.Parent = v26
+local v28 = v9.Instance.new('Frame')
+v28.Size = v9.UDim2.new(0, 80, 0, 80)
+v28.Position = v9.UDim2.new(0.5, -40, 0.5, -60)
+v28.BackgroundColor3 = v9.Color3.fromRGB(255, 0, 0)
+v28.Parent = v26
+local v29 = v9.Instance.new('UICorner')
+v29.CornerRadius = v9.UDim.new(1, 0)
+v29.Parent = v28
+local v30 = v9.Instance.new('Frame')
+v30.Size = v9.UDim2.new(0, 40, 0, 40)
+v30.Position = v9.UDim2.new(0.5, -20, 0.5, -20)
+v30.BackgroundColor3 = v9.Color3.fromRGB(255, 255, 0)
+v30.Parent = v28
+local v31 = v9.Instance.new('UICorner')
+v31.CornerRadius = v9.UDim.new(1, 0)
+v31.Parent = v30
+local v32 = v9.Instance.new('TextLabel')
+v32.Size = v9.UDim2.new(1, 0, 0, 30)
+v32.Position = v9.UDim2.new(0, 0, 1, -40)
+v32.Text = 'Loading...'
+v32.TextColor3 = v9.Color3.fromRGB(255, 0, 0)
+v32.BackgroundTransparency = 1
+v32.Font = v9.Enum.Font.GothamBold
+v32.TextSize = 24
+v32.Parent = v26
+local v33, v34 = v17:Create(v28, v9.TweenInfo.new(1.5, v9.Enum.EasingStyle.Linear, v9.Enum.EasingDirection.InOut, -1), {['Rotation'] = 360}), v17:Create(v30, v9.TweenInfo.new(1, v9.Enum.EasingStyle.Linear, v9.Enum.EasingDirection.InOut, -1), {['Rotation'] = -360})
+local function f3()
+  local v35, v36, v37, v38
+  v38 = 0
+  while true do
+    if v25.Enabled then
+      v37 = v7('Loading')
+      v36 = v9.string
+      v35 = v7('rep')
+      v36 = v36[v3(v35[1], 1, v35[2])]
+      v36 = v7(v36('.', v38))
+      v37 = v3(v37[1], 1, v37[2]) .. v3(v36[1], 1, v36[2])
+      v32.Text = v37
+      v37 = -3.877452869414968e-09
+      v36 = -257901265
+      v37 = v38 + 1
+      v37 = v37 % 4
+      v38 = v37
+      v37 = v9.task
+      v37 = v37.wait
+      v37 = v37(0.5)
+      continue
+    else
+      break
+    end
+  end
+end
+local v39 = v9.Instance.new('ScreenGui')
+v39.Parent = v19.PlayerGui
+v39.IgnoreGuiInset = true
+local v40 = v9.Instance.new('Frame')
+v40.Size = v9.UDim2.new(0, 300, 0, 230)
+v40.Position = v9.UDim2.new(0.5, -150, 0.5, -115)
+v40.BackgroundColor3 = v9.Color3.fromRGB(20, 20, 20)
+v40.BackgroundTransparency = 0.05
+v40.BorderSizePixel = 0
+v40.Parent = v39
+local v41 = v9.Instance.new('UIGradient')
+v41.Color = v9.ColorSequence.new({
+  v9.ColorSequenceKeypoint.new(0, v9.Color3.fromRGB(20, 20, 20)),
+  v9.ColorSequenceKeypoint.new(1, v9.Color3.fromRGB(50, 50, 50))
+})
+v41.Rotation = 45
+v41.Parent = v40
+local v42 = v9.Instance.new('UICorner')
+v42.CornerRadius = v9.UDim.new(0, 15)
+v42.Parent = v40
+local v43 = v9.Instance.new('UIStroke')
+v43.Thickness = 2
+v43.Color = v9.Color3.fromRGB(255, 0, 0)
+v43.Transparency = 0.3
+v43.Parent = v40
+local v44 = v9.Instance.new('TextLabel')
+v44.Size = v9.UDim2.new(1, 0, 0, 30)
+v44.Position = v9.UDim2.new(0, 0, 0, 40)
+v44.Text = 'Rin System'
+v44.TextColor3 = v9.Color3.fromRGB(255, 0, 0)
+v44.BackgroundTransparency = 1
+v44.Font = v9.Enum.Font.GothamBlack
+v44.TextSize = 24
+v44.TextStrokeTransparency = 0.7
+v44.Parent = v40
+local v45 = v9.Instance.new('TextLabel')
+v45.Size = v9.UDim2.new(1, 0, 0, 20)
+v45.Position = v9.UDim2.new(0, 0, 0, 70)
+v45.Text = 'Enter the key to unlock script'
+v45.TextColor3 = v9.Color3.fromRGB(255, 0, 0)
+v45.BackgroundTransparency = 1
+v45.Font = v9.Enum.Font.Gotham
+v45.TextSize = 14
+v45.Parent = v40
+local v46 = v9.Instance.new('TextBox')
+v46.Size = v9.UDim2.new(0.85, 0, 0, 40)
+v46.Position = v9.UDim2.new(0.075, 0, 0, 110)
+v46.PlaceholderText = 'Enter Key Here'
+v46.Text = f2() or ''
+v46.TextColor3 = v9.Color3.fromRGB(255, 255, 255)
+v46.BackgroundColor3 = v9.Color3.fromRGB(40, 40, 40)
+v46.Font = v9.Enum.Font.GothamSemibold
+v46.TextSize = 16
+v46.Parent = v40
+local v47 = v9.Instance.new('UICorner')
+v47.CornerRadius = v9.UDim.new(0, 10)
+v47.Parent = v46
+local v48 = v9.Instance.new('UIStroke')
+v48.Thickness = 1
+v48.Color = v9.Color3.fromRGB(255, 0, 0)
+v48.Parent = v46
+local v49 = v9.Instance.new('TextLabel')
+v49.Size = v9.UDim2.new(0.85, 0, 0, 20)
+v49.Position = v9.UDim2.new(0.075, 0, 0, 150)
+v49.Text = ''
+v49.TextColor3 = v9.Color3.fromRGB(255, 0, 0)
+v49.BackgroundTransparency = 1
+v49.Font = v9.Enum.Font.Gotham
+v49.TextSize = 12
+v49.Parent = v40
+v49.Visible = false
+local v50 = v9.Instance.new('TextButton')
+v50.Size = v9.UDim2.new(0.4, 0, 0, 30)
+v50.Position = v9.UDim2.new(0.075, 0, 0, 180)
+v50.Text = 'Verify Key'
+v50.TextColor3 = v9.Color3.fromRGB(255, 255, 255)
+v50.BackgroundColor3 = v9.Color3.fromRGB(0, 255, 0)
+v50.Font = v9.Enum.Font.GothamBold
+v50.TextSize = 14
+v50.Parent = v40
+local v51 = v9.Instance.new('UICorner')
+v51.CornerRadius = v9.UDim.new(0, 8)
+v51.Parent = v50
+local v52 = v9.Instance.new('TextButton')
+v52.Size = v9.UDim2.new(0.4, 0, 0, 30)
+v52.Position = v9.UDim2.new(0.525, 0, 0, 180)
+v52.Text = 'Get Key'
+v52.TextColor3 = v9.Color3.fromRGB(255, 255, 255)
+v52.BackgroundColor3 = v9.Color3.fromRGB(128, 0, 128)
+v52.Font = v9.Enum.Font.GothamBold
+v52.TextSize = 14
+v52.Parent = v40
+local v53 = v9.Instance.new('UICorner')
+v53.CornerRadius = v9.UDim.new(0, 8)
+v53.Parent = v52
+local v54 = v9.Instance.new('TextButton')
+v54.Size = v9.UDim2.new(0, 120, 0, 30)
+v54.Position = v9.UDim2.new(0.5, -60, 0, 5)
+v54.Text = 'Need Support?'
+v54.TextColor3 = v9.Color3.fromRGB(255, 255, 255)
+v54.BackgroundColor3 = v9.Color3.fromRGB(0, 0, 255)
+v54.Font = v9.Enum.Font.GothamBold
+v54.TextSize = 14
+v54.Parent = v40
+local v55 = v9.Instance.new('UICorner')
+v55.CornerRadius = v9.UDim.new(0, 5)
+v55.Parent = v54
+local v56 = v9.Instance.new('UIStroke')
+v56.Thickness = 2
+v56.Color = v9.Color3.fromRGB(255, 0, 0)
+v56.Transparency = 0.5
+v56.Parent = v54
+local v57 = v9.Instance.new('TextButton')
+v57.Size = v9.UDim2.new(0, 35, 0, 35)
+v57.Position = v9.UDim2.new(1, -45, 0, 10)
+v57.Text = 'X'
+v57.TextColor3 = v9.Color3.fromRGB(255, 255, 255)
+v57.BackgroundColor3 = v9.Color3.fromRGB(255, 50, 50)
+v57.Font = v9.Enum.Font.GothamBold
+v57.TextSize = 18
+v57.Parent = v40
+local v58 = v9.Instance.new('UICorner')
+v58.CornerRadius = v9.UDim.new(0, 10)
+v58.Parent = v57
+local function f4(p2)
+  local v59, v60, v61, v62
+  local function f5(p3)
+    local v63 = p3.Position - v61
+    local v64, v65 = v9.UDim2.new(v62.X.Scale, v62.X.Offset + v63.X, v62.Y.Scale, v62.Y.Offset + v63.Y), v9.TweenInfo.new(0.1, v9.Enum.EasingStyle.Quad, v9.Enum.EasingDirection.Out)
+    v17:Create(p2, v65, {['Position'] = v64}):Play()
+  end
+  local v66, v67, v68
+  v68 = p2.InputBegan
+  v66 = v68.Connect
+  v67 = v66(v68, function(p4)
+    local v69, v70, v71
+    if p4.UserInputType == v9.Enum.UserInputType.MouseButton1 or p4.UserInputType == v9.Enum.UserInputType.Touch then
+      v59 = true
+      v69 = p4.Position
+      v61 = v69
+      v69 = p2.Position
+      v62 = v69
+      v69 = p4.Changed
+      v70 = v69.Connect
+      v71 = v70(v69, function()
+        if p4.UserInputState == v9.Enum.UserInputState.End then
+          v59 = false
+        else
+        end
+      end)
+    else
+    end
+  end)
+  v68 = p2.InputChanged
+  v66 = v68.Connect
+  v67 = v66(v68, function(p5)
+    if not (p5.UserInputType == v9.Enum.UserInputType.MouseMovement or p5.UserInputType == v9.Enum.UserInputType.Touch) then
+    else
+      v60 = p5
+    end
+  end)
+  v68 = v16.InputChanged
+  v66 = v68.Connect
+  v67 = v66(v68, function(p6)
+    local v72
+    if not (p6 == v60 and v59) then
+    else
+      v72 = f5(p6)
+    end
+  end)
+end
+local function f6(p7)
+  local v73, v74 = p7.Size, p7.BackgroundColor3
+  local v75, v76, v77
+  v76 = p7.MouseEnter
+  v75 = v76.Connect
+  v77 = v75(v76, function()
+    v17:Create(p7, v9.TweenInfo.new(0.2), {
+      ['BackgroundColor3'] = v9.Color3.fromRGB(255, 255, 0),
+      ['Size'] = v73 + v9.UDim2.new(0, 10, 0, 10)
+    }):Play()
+  end)
+  v76 = p7.MouseLeave
+  v75 = v76.Connect
+  v77 = v75(v76, function()
+    v17:Create(p7, v9.TweenInfo.new(0.2), {['BackgroundColor3'] = v74, ['Size'] = v73}):Play()
+  end)
+end
+local v78 = {
+  {['element'] = v44, ['property'] = 'TextColor3'},
+  {['element'] = v45, ['property'] = 'TextColor3'},
+  {['element'] = v49, ['property'] = 'TextColor3'},
+  {['element'] = v43, ['property'] = 'Color'},
+  {['element'] = v48, ['property'] = 'Color'},
+  {['element'] = v50, ['property'] = 'BackgroundColor3'},
+  {['element'] = v52, ['property'] = 'BackgroundColor3'},
+  {['element'] = v54, ['property'] = 'BackgroundColor3'},
+  {['element'] = v57, ['property'] = 'BackgroundColor3'},
+  {['element'] = v56, ['property'] = 'Color'}
+}
+v9.task.spawn(function()
+  local v79, v80, v81, v82, v83, v84, v85, v86, v87, v88, v89, v90, v91
+  while true do
+    if v39.Parent then
+      v87 = v9.Color3
+      v87 = v87.fromHSV
+      v90 = v9.math
+      v90 = v90.random
+      v90 = v90()
+      v80 = v9.math
+      v80 = v80.random
+      v80 = v80()
+      v85 = v9.math
+      v88 = v7('random')
+      v85 = v85[v3(v88[1], 1, v88[2])]
+      v85 = v7(v85())
+      v87 = v87(v90, v80, v3(v85[1], 1, v85[2]))
+      v90 = v9.TweenInfo
+      v80 = v7('new')
+      v90 = v90[v3(v80[1], 1, v80[2])]
+      v85 = v9.Enum
+      v88 = v7('EasingStyle')
+      v85 = v85[v3(v88[1], 1, v88[2])]
+      v85 = v85.Linear
+      v90 = v7(v90(1, v85))
+      v89, v82 = v87, v3(v90[1], 1, v90[2])
+      v87 = v9.ipairs
+      v87 = v7(v87(v78))
+      v79, v84, v86 = v3(v87[1], 1, v87[2])
+      if v2(v79) ~= 'function' then
+        v87 = v7(v4(v79))
+        v91 = v3(v87[1], 1, v87[2])
+        if v91 ~= nil and v91.__iter ~= nil then
+          v87 = v91.__iter
+          v79, v84, v86 = v87(v79)
+        else
+          if v2(v79) == 'table' then
+            v79, v84, v86 = v1(v79)
+          else
+          end
+        end
+      else
+      end
+      while true do
+        v83, v81 = v79(v84, v86)
+        v86 = v83
+        if v86 == nil then
+          break
+        else
+          if v81.element and v81.element.Parent then
+            v87 = v17:Create(v81.element, v82, {[v81.property] = v89})
+            v90 = v87.Play
+            v80 = v90(v87)
+          else
+          end
+          continue
+        end
+      end
+      v87 = v9.task
+      v87 = v87.wait
+      v90 = -4997806430
+      v80 = -999561286
+      v87 = v87(5)
+      continue
+    else
+      break
+    end
+  end
+end)
+local v92, v93, v94
+v94 = f4(v40)
+v94 = f6(v50)
+v94 = f6(v52)
+v94 = f6(v57)
+v94 = v54.MouseEnter
+v92 = v94.Connect
+v93 = v92(v94, function()
+  local v95, v96, v97
+  v96 = v17:Create(v54, v9.TweenInfo.new(0.2), {['BackgroundColor3'] = v9.Color3.fromRGB(255, 255, 0), ['Size'] = v9.UDim2.new(0, 130, 0, 35)})
+  v95 = v96.Play
+  v97 = v95(v96)
+  v96 = v17:Create(v56, v9.TweenInfo.new(0.2), {['Transparency'] = 0})
+  v95 = v96.Play
+  v97 = v95(v96)
+end)
+v94 = v54.MouseLeave
+v92 = v94.Connect
+v93 = v92(v94, function()
+  local v98, v99, v100
+  v98 = v17:Create(v54, v9.TweenInfo.new(0.2), {['Size'] = v9.UDim2.new(0, 120, 0, 30)})
+  v100 = v98.Play
+  v99 = v100(v98)
+  v98 = v17:Create(v56, v9.TweenInfo.new(0.2), {['Transparency'] = 0.5})
+  v100 = v98.Play
+  v99 = v100(v98)
+end)
+v94 = v50.MouseButton1Click
+v92 = v94.Connect
+v93 = v92(v94, function()
+  local v101, v102, v103, v104, v105, v106, v107, v108, v109, v110, v111, v112, v113, v114
+  if v46.Text == v20 then
+    v101 = v46.Text
+    v101 = f1(v101)
+    v21 = true
+    v25.Enabled = true
+    v101 = v33
+    v106 = v101.Play
+    v109 = v106(v101)
+    v101 = v34
+    v106 = v101.Play
+    v109 = v106(v101)
+    v101 = v9.task
+    v101 = v101.spawn
+    v101 = v101(f3)
+    v101 = v9.task
+    v101 = v101.delay
+    v101 = v101(4, function()
+      v25:Destroy()
+      v9.pcall(function()
+        v9.loadstring(v9.game:HttpGet('https://raw.githubusercontent.com/stylemakeritosh/Gaggs/refs/heads/main/Forsakensor'))()
+      end)
+    end)
+    v101 = v9.TweenInfo
+    v106 = v7('new')
+    v101 = v101[v3(v106[1], 1, v106[2])]
+    v106 = -630369715.5
+    v109 = v9.Enum
+    v109 = v109.EasingStyle
+    v109 = v109.Quad
+    v105 = v9.Enum
+    v111 = v7('EasingDirection')
+    v105 = v105[v3(v111[1], 1, v111[2])]
+    v111 = v7('In')
+    v105 = v105[v3(v111[1], 1, v111[2])]
+    v101 = v7(v101(0.5, v109, v105))
+    v114 = v3(v101[1], 1, v101[2])
+    v101 = v17
+    v106 = v101.Create
+    v105 = -109427734
+    v111 = -109427734
+    v109 = {['BackgroundTransparency'] = 1}
+    v109 = v7(v106(v101, v40, v114, v109))
+    v113 = v3(v109[1], 1, v109[2])
+    v101 = v9.ipairs
+    v106 = v40
+    v109 = v106.GetChildren
+    v105 = v7(v109(v106))
+    v101 = v7(v101(v3(v105[1], 1, v105[2])))
+    v104, v107, v103 = v3(v101[1], 1, v101[2])
+    if v2(v104) ~= 'function' then
+      v101 = v7(v4(v104))
+      v102 = v3(v101[1], 1, v101[2])
+      if v102 ~= nil and v102.__iter ~= nil then
+        v101 = v102.__iter
+        v104, v107, v103 = v101(v104)
+      else
+        if v2(v104) == 'table' then
+          v104, v107, v103 = v1(v104)
+        else
+        end
+      end
+    else
+    end
+    while true do
+      v110, v112 = v104(v107, v103)
+      v103 = v110
+      if v103 == nil then
+        break
+      else
+        if not (v112:IsA('GuiObject')) then
+        else
+          v101 = v17:Create(v112, v114, {['BackgroundTransparency'] = 1, ['TextTransparency'] = 1})
+          v106 = v101.Play
+          v109 = v106(v101)
+        end
+        continue
+      end
+    end
+    v101 = v113
+    v106 = v113.Play
+    v109 = v106(v101)
+    v101 = v113.Completed
+    v106 = v101.Connect
+    v109 = v106(v101, function()
+      v39:Destroy()
+    end)
+  else
+    v101 = v7('Incorrect key. Please get the latest key.')
+    v49.Text = v3(v101[1], 1, v101[2])
+    v49.Visible = true
+    v101 = v9.task
+    v101 = v101.delay
+    v106 = -1.1342604596849124e-08
+    v109 = -440815860
+    v101 = v101(5, function()
+      v49.Visible = false
+    end)
+    v101 = v9.game.StarterGui
+    v106 = v101.SetCore
+    v105 = {['Title'] = 'Invalid Key', ['Text'] = 'Please enter the correct key!', ['Duration'] = 3}
+    v109 = v106(v101, 'SendNotification', v105)
+    v101 = v9.TweenInfo
+    v106 = v7('new')
+    v101 = v101[v3(v106[1], 1, v106[2])]
+    v109 = v9.Enum
+    v109 = v109.EasingStyle
+    v109 = v109.Quad
+    v105 = v9.Enum
+    v105 = v105.EasingDirection
+    v105 = v105.InOut
+    v101 = v7(v101(0.1, v109, v105, 2, true))
+    v108 = v3(v101[1], 1, v101[2])
+    v101 = v17:Create(v40, v108, {['Position'] = v40.Position + v9.UDim2.new(0, 10, 0, 0)})
+    v106 = v101.Play
+    v109 = v106(v101)
+  end
+end)
+v94 = v52.MouseButton1Click
+v92 = v94.Connect
+v93 = v92(v94, function()
+  local v115, v116, v117, v118
+  v118 = v9.setclipboard
+  v115 = v7('https://discord.gg/QG5PHd7mVD')
+  v118 = v118(v3(v115[1], 1, v115[2]))
+  v118 = v9.game:GetService('StarterGui')
+  v115 = v118.SetCore
+  v117 = {
+    ['Title'] = 'pst! READ ME',
+    ['Text'] = 'Link For The Key Is Copied, Please Get It',
+    ['Button1'] = 'Thanks',
+    ['Button2'] = 'ok',
+    ['Duration'] = 5
+  }
+  v116 = v115(v118, 'SendNotification', v117)
+end)
+v94 = v54.MouseButton1Click
+v92 = v94.Connect
+v93 = v92(v94, function()
+  local v119, v120, v121, v122
+  v121 = v9.setclipboard
+  v120 = v7('https://discord.gg/QG5PHd7mVD')
+  v121 = v121(v3(v120[1], 1, v120[2]))
+  v121 = v9.game.StarterGui
+  v120 = v121.SetCore
+  v122 = {['Title'] = 'Support Link', ['Text'] = 'Discord support link copied!', ['Duration'] = 3}
+  v119 = v120(v121, 'SendNotification', v122)
+end)
+v94 = v57.MouseButton1Click
+v92 = v94.Connect
+v93 = v92(v94, function()
+  local v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135
+  v129 = v9.TweenInfo
+  v124 = v7('new')
+  v129 = v129[v3(v124[1], 1, v124[2])]
+  v128 = v9.Enum
+  v128 = v128.EasingStyle
+  v128 = v128.Quad
+  v133 = v9.Enum
+  v130 = v7('EasingDirection')
+  v133 = v133[v3(v130[1], 1, v130[2])]
+  v133 = v133.In
+  v129 = v7(v129(0.5, v128, v133))
+  v123 = v3(v129[1], 1, v129[2])
+  v129 = v17
+  v124 = v129.Create
+  v128 = {['BackgroundTransparency'] = 1}
+  v128 = v7(v124(v129, v40, v123, v128))
+  v131 = v3(v128[1], 1, v128[2])
+  v129 = v9.ipairs
+  v124 = v40
+  v128 = v124.GetChildren
+  v133 = v7(v128(v124))
+  v129 = v7(v129(v3(v133[1], 1, v133[2])))
+  v135, v132, v127 = v3(v129[1], 1, v129[2])
+  if v2(v135) ~= 'function' then
+    v129 = v7(v4(v135))
+    v126 = v3(v129[1], 1, v129[2])
+    if v126 ~= nil and v126.__iter ~= nil then
+      v129 = v126.__iter
+      v135, v132, v127 = v129(v135)
+    else
+      if v2(v135) == 'table' then
+        v135, v132, v127 = v1(v135)
+      else
+      end
+    end
+  else
+  end
+  while true do
+    v125, v134 = v135(v132, v127)
+    v127 = v125
+    if v127 == nil then
+      break
+    else
+      if not (v134:IsA('GuiObject')) then
+      else
+        v129 = v17:Create(v134, v123, {['BackgroundTransparency'] = 1, ['TextTransparency'] = 1})
+        v124 = v129.Play
+        v128 = v124(v129)
+      end
+      continue
+    end
+  end
+  v129 = v131
+  v124 = v131.Play
+  v128 = v124(v129)
+  v129 = v131.Completed
+  v124 = v129.Connect
+  v128 = v124(v129, function()
+    v39:Destroy()
+  end)
+end)
+while true do
+  if not v21 then
+    v94 = v9.task
+    v94 = v94.wait
+    v94 = v94()
+    continue
+  else
+    break
+  end
+end
+if not v25.Enabled then
+  v25.Enabled = true
+  v94 = v33
+  v92 = v94.Play
+  v93 = v92(v94)
+  v94 = v34
+  v92 = v94.Play
+  v93 = v92(v94)
+  v94 = v9.task
+  v94 = v94.spawn
+  v94 = v94(f3)
+  v94 = v9.task
+  v94 = v94.delay
+  v92 = -344949825
+  v94 = v94(4, function()
+    local v136, v137, v138
+    v138 = v25
+    v136 = v138.Destroy
+    v137 = v136(v138)
+    v138 = v9.pcall
+    v138 = v138(function()
+      v9.loadstring(v9.game:HttpGet('https://raw.githubusercontent.com/stylemakeritosh/Gaggs/refs/heads/main/Forsakensor'))()
+    end)
+  end)
+else
+end

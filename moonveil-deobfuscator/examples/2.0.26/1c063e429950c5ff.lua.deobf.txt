@@ -1,0 +1,12 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+print('hi, this is skid vm no antitamper/safeEnv')
+print('~ brought to you by discord.gg/25ms ~')

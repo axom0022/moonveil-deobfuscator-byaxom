@@ -1,0 +1,322 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+local v1, v2, v3, v4 = type, getmetatable, table.unpack, pairs
+local v5, v6, v7, v8, v9, v10, v11, v12
+v8 = (getfenv())
+v7, v9, v5 = (string.char), (string.byte), (bit32.bxor)
+v6, v12, v10 = select, (table.create), (table.move)
+v11 = (function(...)
+  local v13 = v6('#', ...)
+  local v14 = v12(v13, nil)
+  v10({...}, 1, v13, 1, v14)
+  return {[1] = v14, [2] = v13}
+end)
+local v15, v16, v17, v18 = v8.game:GetService('CoreGui'), v8.game:GetService('HttpService'), 'Stellarium_Image_Library.json', v8.Color3.fromRGB(15, 15, 15)
+local function f1()
+  local v19, v20, v21
+  if not (v8.isfile and v8.isfile(v17)) then
+    v20 = {}
+    return v20
+  else
+    v20 = v16
+    v21 = v20.JSONDecode
+    v19 = v8.readfile
+    v19 = v11(v19(v17))
+    return v21(v20, v3(v19[1], 1, v19[2]))
+  end
+end
+local function f2(p1)
+  local v22, v23, v24, v25
+  if not (v8.writefile) then
+  else
+    v22 = v8.writefile
+    v23 = v16
+    v25 = v23.JSONEncode
+    v24 = v11(v25(v23, p1))
+    v22 = v22(v17, v3(v24[1], 1, v24[2]))
+  end
+end
+local v26, v27 = f1(), v8.Instance.new('ScreenGui', v15)
+v27.Name = 'StellariumImageUI'
+v27.ZIndexBehavior = v8.Enum.ZIndexBehavior.Sibling
+local v28 = v8.Instance.new('Frame', v27)
+v28.Size = v8.UDim2.new(0, 100, 0, 300)
+v28.Position = v8.UDim2.new(0.5, -300, 0.5, -150)
+v28.BackgroundColor3 = v18
+v28.BorderSizePixel = 0
+v8.Instance.new('UICorner', v28).CornerRadius = v8.UDim.new(0, 12)
+local v29 = v8.Instance.new('ScrollingFrame', v28)
+v29.Size = v8.UDim2.new(1, 0, 1, 0)
+v29.CanvasSize = v8.UDim2.new(0, 0, 0, 0)
+v29.BackgroundTransparency = 1
+v29.BorderSizePixel = 0
+v29.ScrollBarThickness = 4
+local v30 = v8.Instance.new('UIListLayout', v29)
+v30.Padding = v8.UDim.new(0, 8)
+v30.HorizontalAlignment = v8.Enum.HorizontalAlignment.Center
+v30.SortOrder = v8.Enum.SortOrder.LayoutOrder
+local v31 = v8.Instance.new('UIPadding', v29)
+v31.PaddingTop = v8.UDim.new(0, 6)
+v31.PaddingBottom = v8.UDim.new(0, 6)
+v31.PaddingLeft = v8.UDim.new(0, 4)
+v31.PaddingRight = v8.UDim.new(0, 4)
+local v32 = v8.Instance.new('Frame', v27)
+v32.Size = v8.UDim2.new(0, 400, 0, 300)
+v32.Position = v8.UDim2.new(0.5, -200, 0.5, -150)
+v32.BackgroundColor3 = v18
+v32.Active = true
+v32.Draggable = true
+v8.Instance.new('UICorner', v32).CornerRadius = v8.UDim.new(0, 10)
+local v33 = v8.Instance.new('ImageLabel', v32)
+v33.AnchorPoint = v8.Vector2.new(0.5, 0.5)
+v33.Position = v8.UDim2.new(0.5, 2, 0.5, 2)
+v33.Size = v8.UDim2.new(1, 14, 1, 14)
+v33.BackgroundTransparency = 1
+v33.Image = 'rbxassetid://1316045217'
+v33.ImageColor3 = v18
+v33.ImageTransparency = 0.5
+v33.ScaleType = v8.Enum.ScaleType.Slice
+v33.SliceCenter = v8.Rect.new(10, 10, 118, 118)
+v33.ZIndex = 0
+local v34 = v8.Instance.new('TextLabel', v32)
+v34.Size = v8.UDim2.new(1, -40, 0, 30)
+v34.Position = v8.UDim2.new(0, 20, 0, 10)
+v34.Text = 'Stellarium ✦'
+v34.Font = v8.Enum.Font.Code
+v34.TextSize = 16
+v34.TextXAlignment = v8.Enum.TextXAlignment.Left
+v34.TextColor3 = v8.Color3.new(1, 1, 1)
+v34.BackgroundTransparency = 1
+v34.ZIndex = 3
+local v35 = v8.Instance.new('TextLabel', v32)
+v35.Size = v8.UDim2.new(1, -40, 0, 20)
+v35.Position = v8.UDim2.new(0, 20, 0, 35)
+v35.Text = 'Image Viewer | v1.2'
+v35.Font = v8.Enum.Font.Code
+v35.TextSize = 13
+v35.TextXAlignment = v8.Enum.TextXAlignment.Left
+v35.TextColor3 = v8.Color3.new(1, 1, 1)
+v35.BackgroundTransparency = 1
+v35.ZIndex = 3
+local v36 = v8.Instance.new('Frame', v32)
+v36.Size = v8.UDim2.new(1, -40, 0, 1)
+v36.Position = v8.UDim2.new(0, 20, 0, 60)
+v36.BackgroundColor3 = v8.Color3.fromRGB(50, 50, 50)
+v36.BorderSizePixel = 0
+v36.ZIndex = 3
+local v37 = v8.Instance.new('TextButton', v32)
+v37.Size = v8.UDim2.new(0, 25, 0, 25)
+v37.Position = v8.UDim2.new(1, -25, 0, 0)
+v37.Text = 'X'
+v37.Font = v8.Enum.Font.Code
+v37.TextSize = 14
+v37.BackgroundColor3 = v8.Color3.fromRGB(35, 35, 35)
+v37.TextColor3 = v8.Color3.new(1, 1, 1)
+v8.Instance.new('UICorner', v37).CornerRadius = v8.UDim.new(0, 10)
+v37.ZIndex = 3
+v37.MouseButton1Click:Connect(function()
+  local v38, v39, v40
+  v39 = v27
+  v38 = v39.Destroy
+  v40 = v38(v39)
+end)
+local v41 = v8.Instance.new('TextButton', v32)
+v41.Size = v8.UDim2.new(0, 25, 0, 25)
+v41.Position = v8.UDim2.new(1, -55, 0, 0)
+v41.Text = '⛶'
+v41.Font = v8.Enum.Font.Code
+v41.TextSize = 14
+v41.BackgroundColor3 = v8.Color3.fromRGB(35, 35, 35)
+v41.TextColor3 = v8.Color3.new(1, 1, 1)
+v8.Instance.new('UICorner', v41).CornerRadius = v8.UDim.new(0, 10)
+v41.ZIndex = 3
+local v42 = v8.Instance.new('ImageLabel', v32)
+v42.Size = v8.UDim2.new(0.65, 0, 0.65, 0)
+v42.Position = v8.UDim2.new(0.175, 0, 0.225, 0)
+v42.BackgroundTransparency = 1
+v42.Image = ''
+v42.Visible = false
+v42.ZIndex = 2
+v8.Instance.new('UICorner', v42).CornerRadius = v8.UDim.new(0, 12)
+local v43 = v8.Instance.new('TextBox', v32)
+v43.PlaceholderText = 'Paste Image ID or rbxassetid://ID'
+v43.Size = v8.UDim2.new(1, -40, 0, 30)
+v43.Position = v8.UDim2.new(0, 20, 1, -40)
+v43.Font = v8.Enum.Font.Code
+v43.TextSize = 14
+v43.TextColor3 = v8.Color3.new(1, 1, 1)
+v43.BackgroundColor3 = v18
+v43.TextXAlignment = v8.Enum.TextXAlignment.Left
+v8.Instance.new('UICorner', v43).CornerRadius = v8.UDim.new(0, 6)
+v43.ZIndex = 3
+local v44, v45, v46 = v32.Size, v32.Position, false
+v41.MouseButton1Click:Connect(function()
+  local v47, v48, v49, v50, v51, v52
+  v47 = not v46
+  v46 = v47
+  if not v46 then
+    v32.Size = v44
+    v32.Position = v45
+    v34.Visible = true
+    v35.Visible = true
+    v43.Visible = true
+    v36.Visible = true
+    v47 = v8.UDim2
+    v48 = v11('new')
+    v47 = v47[v3(v48[1], 1, v48[2])]
+    v48 = -955308510.65
+    v49 = -1469705401
+    v52 = -1557328700
+    v47 = v11(v47(0.65, 0, 0.65, 0))
+    v42.Size = v3(v47[1], 1, v47[2])
+    v47 = v8.UDim2
+    v47 = v47.new
+    v50 = -1611940686
+    v47 = v11(v47(0.175, 0, 0.225, 0))
+    v42.Position = v3(v47[1], 1, v47[2])
+  else
+    v47 = v8.UDim2
+    v48 = v11('new')
+    v47 = v47[v3(v48[1], 1, v48[2])]
+    v49 = -1365693658
+    v50 = -1365693678
+    v49 = -20
+    v50 = -1882934592
+    v52 = -108710769
+    v51 = -20
+    v47 = v11(v47(1, -20, 1, -20))
+    v32.Size = v3(v47[1], 1, v47[2])
+    v47 = v8.UDim2
+    v48 = v11('new')
+    v47 = v47[v3(v48[1], 1, v48[2])]
+    v49 = -105796988
+    v50 = -2043861810
+    v47 = v11(v47(0, 10, 0, 10))
+    v32.Position = v3(v47[1], 1, v47[2])
+    v34.Visible = false
+    v35.Visible = false
+    v43.Visible = false
+    v36.Visible = false
+    v47 = v8.UDim2
+    v48 = v11('new')
+    v47 = v47[v3(v48[1], 1, v48[2])]
+    v49 = -40
+    v51 = -465307044
+    v51 = -40
+    v47 = v11(v47(1, -40, 1, -40))
+    v42.Size = v3(v47[1], 1, v47[2])
+    v47 = v8.UDim2
+    v48 = v11('new')
+    v47 = v47[v3(v48[1], 1, v48[2])]
+    v48 = -1890986621
+    v51 = -684934734
+    v52 = -1242302586
+    v47 = v11(v47(0, 20, 0, 20))
+    v42.Position = v3(v47[1], 1, v47[2])
+  end
+end)
+local function f3(p2)
+  local v53, v54, v55
+  v55 = p2
+  v53 = p2.match
+  v54 = v53(v55, '%d+')
+  v55 = v54
+  if not v54 then
+  else
+    v53 = 'rbxassetid://' .. v54
+    v55 = v53
+  end
+  v55 = v55
+  return v55
+end
+local function f4(p3)
+  local v56, v57, v58, v59
+  v57 = v8.Instance
+  v56 = v11('new')
+  v57 = v57[v3(v56[1], 1, v56[2])]
+  v57 = v11(v57('ImageButton', v29))
+  v58 = v3(v57[1], 1, v57[2])
+  v57 = v8.UDim2
+  v56 = v11('new')
+  v57 = v57[v3(v56[1], 1, v56[2])]
+  v57 = v11(v57(0.9, 0, 0, 70))
+  v58.Size = v3(v57[1], 1, v57[2])
+  v57 = v8.Color3
+  v56 = v11('fromRGB')
+  v57 = v57[v3(v56[1], 1, v56[2])]
+  v57 = v11(v57(30, 30, 30))
+  v58.BackgroundColor3 = v3(v57[1], 1, v57[2])
+  v58.Image = p3
+  v58.BorderSizePixel = 0
+  v58.BackgroundTransparency = 0
+  v58.ZIndex = 2
+  v57 = v8.UDim
+  v56 = v11('new')
+  v57 = v57[v3(v56[1], 1, v56[2])]
+  v57 = v11(v57(0, 10))
+  v8.Instance.new('UICorner', v58).CornerRadius = v3(v57[1], 1, v57[2])
+  v57 = v58.MouseButton1Click
+  v56 = v57.Connect
+  v59 = v56(v57, function()
+    v42.Image = p3
+    v42.Visible = true
+  end)
+end
+local v60, v61, v62, v63, v64, v65, v66, v67, v68
+v64 = v8.ipairs
+v64 = v11(v64(v26))
+v65, v68, v61 = v3(v64[1], 1, v64[2])
+if v1(v65) ~= 'function' then
+  v64 = v11(v2(v65))
+  v66 = v3(v64[1], 1, v64[2])
+  if v66 ~= nil and v66.__iter ~= nil then
+    v64 = v66.__iter
+    v65, v68, v61 = v64(v65)
+  else
+    if v1(v65) == 'table' then
+      v65, v68, v61 = v4(v65)
+    else
+    end
+  end
+else
+end
+while true do
+  v63, v60 = v65(v68, v61)
+  v61 = v63
+  if v61 == nil then
+    break
+  else
+    v64 = f4(v60)
+    continue
+  end
+end
+v64 = v43.FocusLost
+v67 = v64.Connect
+v62 = v67(v64, function()
+  local v69, v70
+  v69 = v43.Text
+  v69 = v11(f3(v69))
+  v70 = v3(v69[1], 1, v69[2])
+  if not v70 then
+    return
+  else
+    v42.Image = v70
+    v42.Visible = true
+    if not (not v8.table.find(v26, v70)) then
+    else
+      v69 = v8.table
+      v69 = v69.insert
+      v69 = v69(v26, v70)
+      v69 = f2(v26)
+      v69 = f4(v70)
+    end
+  end
+end)

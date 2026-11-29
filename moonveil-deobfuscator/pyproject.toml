@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moonveil-deobfuscator"
+version = "0.16.0"
+description = "Bounded, partial static analysis and recovery for MoonVeil Lua samples"
+requires-python = ">=3.10"
+dependencies = ["luaparser==4.2.0", "tree-sitter==0.27.0", "tree-sitter-luau==1.2.0"]
+
+[project.scripts]
+moonveil-deobfuscator = "moonveil.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["moonveil*"]
+
+[tool.setuptools.package-data]
+"moonveil.vendor.moonveil_vm" = ["LICENSE", "THIRD_PARTY.md"]

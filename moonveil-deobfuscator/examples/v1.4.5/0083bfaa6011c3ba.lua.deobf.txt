@@ -1,0 +1,236 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+local v1, f1, v2, f2, v3, v4, v5, v6, v7, v8
+v1 = game:GetService('Players').LocalPlayer
+_G.CanOpenScriptArchHubGlobalValueWhyAreYouPeeking = false
+_G.GlobalKeyWTFFFFF = ''
+f1 = function()
+  local v9, v10, v11, v12, v13, v14, v15, v16, v17
+  task.wait(0.5)
+  v9, v10 = pcall(game.HttpGet, game, 'https://archhub.online/getgame?id=' .. game.PlaceId, true)
+  if not v9 then
+    warn('Błąd pobierania z getgame:', v10)
+    return v1:Kick('Błąd połączenia z Arch Hub')
+  end
+  v10 = v10:match('^%s*(.-)%s*$')
+  if v10 == '404' or v10:find('^404') or #v10 < 10 then
+    return v1:Kick('Gra nie jest wspierana przez Arch Hub')
+  end
+  v11 = v10:match('^(https?://[^\r\n]+)')
+  if not v11 or not v11:match('^https?://') then
+    warn('Nie znaleziono poprawnego URL-a w odpowiedzi:', v10)
+    return v1:Kick('Błędna odpowiedź serwera')
+  end
+  v12, v13 = pcall(game.HttpGet, game, v11, true)
+  if not v12 then
+    warn('Błąd pobierania skryptu:', v13)
+    return v1:Kick('Nie udało się pobrać skryptu huba')
+  end
+  if #v13 < 100 then
+    warn('Pobrany kod za krótki:', #v13)
+    return v1:Kick('Uszkodzony / pusty skrypt')
+  end
+  _G.CanOpenScriptArchHubGlobalValueWhyAreYouPeeking = true
+  v14, v15 = loadstring(v13)
+  if not v14 then
+    warn('loadstring failed:', v15)
+    return
+  end
+  v16, v17 = pcall(v14)
+  if not v16 then
+    warn('Błąd podczas wykonywania huba:', v17)
+  end
+end
+v2 = nil
+if isfile then
+  if isfile('archhub_key.txt') then
+    pcall(function()
+      local v18
+      v18 = readfile('archhub_key.txt')
+      v18 = v18:gsub('%s+', '')
+      v2 = v18:upper()
+    end)
+  end
+end
+f2 = function(p1)
+  local v19, v20, v21, v22, v23, v24
+  if not p1 or #p1 ~= 8 then
+    return false
+  end
+  v20 = p1:upper()
+  v19 = v20:gsub('[^0-9A-F]', '')
+  if #v19 ~= 8 then
+    return false
+  end
+  v20 = 'http://archhub.online/check?nickname=' .. v19
+  v21, v22 = pcall(function()
+    local v25, v26, v27, v28, v29
+    v26 = request
+    v27 = syn
+    v25 = {}
+    if v27 then
+      v27 = syn.request
+    end
+    v25[1] = v26
+    v25[2] = v27
+    v25[3] = http_request
+    v25[4] = game.HttpGet
+    for v30, v31 in v25 do
+      if not v31 then
+        continue
+      end
+      v28 = nil
+      if v31 == game.HttpGet then
+        v29 = {}
+        v29.Body = v31(game, v20, true)
+        v29.StatusCode = 200
+        return v29
+      end
+      return v31({['Url'] = v20, ['Method'] = 'GET'})
+    end
+    error('No HTTP function available')
+  end)
+  if not v21 then
+    return false
+  end
+  v24 = tostring(v22.Body or '')
+  v23 = v24:lower()
+  v24 = false
+  if (v22.StatusCode or 0) == 200 then
+    v24 = v23:find('true')
+    if not v24 then
+      v24 = v23:find('valid')
+      if not v24 then
+        v24 = v23:find('success')
+        if not v24 then
+          v24 = v23:find('ok')
+          if not v24 then
+            v24 = v23:find('authorized')
+          end
+        end
+      end
+    end
+  end
+  return v24
+end
+repeat
+  if v2 then
+    if f2(v2) then
+      _G.GlobalKeyWTFFFFF = v2
+      task.spawn(f1)
+      break
+    end
+  end
+  v3 = loadstring(game:HttpGet('https://github.com/Footagesus/WindUI/releases/latest/download/main.lua'))()
+  v6 = {
+    ['Title'] = 'Access | Arch Hub',
+    ['Icon'] = 'drafting-compass',
+    ['Author'] = '@pewnie',
+    ['Folder'] = 'ArchHub',
+    ['Theme'] = 'Crimson',
+    ['Resizable'] = false,
+    ['SideBarWidth'] = 60
+  }
+  v6.Size = UDim2.fromOffset(400, 300)
+  v4 = v3:CreateWindow(v6)
+  v4:SetToggleKey(Enum.KeyCode.PageDown)
+  v7 = {['Title'] = 'Open Arch Hub', ['Icon'] = 'drafting-compass'}
+  v7.CornerRadius = UDim.new(0, 16)
+  v7.StrokeThickness = 2
+  v8 = Color3.fromHex('FF0F7B')
+  v7.Color = ColorSequence.new(v8, Color3.fromHex('F89B29'))
+  v7.OnlyMobile = true
+  v7.Enabled = true
+  v7.Draggable = true
+  v4:EditOpenButton(v7)
+  v5 = v4:Tab({['Title'] = ' ', ['Icon'] = 'accessibility', ['Locked'] = false})
+  v4:SelectTab(1)
+  v6 = ''
+  v5:Input({
+    ['Title'] = 'Key',
+    ['Desc'] = 'Enter your access key',
+    ['Type'] = 'Input',
+    ['Placeholder'] = 'e.g. A1B2C3D4',
+    ['Callback'] = function(p2)
+      v6 = p2
+    end
+  })
+  v5:Button({
+    ['Title'] = 'Verify Key / Login',
+    ['Desc'] = 'Check your Arch Hub key',
+    ['Locked'] = false,
+    ['Callback'] = function()
+      local v32, v33
+      if not v6 or v6:match('^%s*$') then
+        v3:Notify({
+          ['Title'] = 'Error',
+          ['Content'] = 'Please enter a key!',
+          ['Duration'] = 4,
+          ['Icon'] = 'triangle-alert'
+        })
+        return
+      end
+      v33 = v6:gsub('%s+', '')
+      v33 = v33:gsub('[^0-9A-Fa-f]', '')
+      v32 = v33:upper()
+      if #v32 ~= 8 then
+        v3:Notify({
+          ['Title'] = 'Error',
+          ['Content'] = 'Key must be 8 hexadecimal characters',
+          ['Duration'] = 5,
+          ['Icon'] = 'triangle-alert'
+        })
+        return
+      end
+      if f2(v32) then
+        v3:Notify({
+          ['Title'] = 'Success',
+          ['Content'] = 'Key accepted! Loading...',
+          ['Duration'] = 5,
+          ['Icon'] = 'check'
+        })
+        if writefile then
+          pcall(function()
+            writefile('archhub_key.txt', v32)
+          end)
+        end
+        _G.GlobalKeyWTFFFFF = v32
+        v4:Close()
+        task.spawn(function()
+          task.wait(1.2)
+          f1()
+        end)
+        return
+      end
+      v3:Notify({
+        ['Title'] = 'Access Denied',
+        ['Content'] = 'Invalid or expired key',
+        ['Duration'] = 6,
+        ['Icon'] = 'x'
+      })
+    end
+  })
+  v5:Button({
+    ['Title'] = 'Get Key',
+    ['Desc'] = 'Join our Discord to get your key',
+    ['Locked'] = false,
+    ['Callback'] = function()
+      setclipboard('https://discord.gg/uGKS99rvwS')
+      loadstring(game:HttpGet('https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Discord%20Inviter/Source.lua'))().Join('https://discord.com/invite/uGKS99rvwS')
+      v3:Notify({
+        ['Title'] = 'Discord Link Copied',
+        ['Content'] = 'The invite link has been copied to your clipboard.\nJoin our server to get your key!',
+        ['Duration'] = 6,
+        ['Icon'] = 'link'
+      })
+    end
+  })
+until true

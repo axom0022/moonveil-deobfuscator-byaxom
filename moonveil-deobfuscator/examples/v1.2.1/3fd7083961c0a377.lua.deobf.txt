@@ -1,0 +1,732 @@
+--[[
+
+deobfuscated by Axomic moonveil deobfuscator
+
+our yt channel : https://youtube.com/@axos0022
+
+our discord server : https://discord.gg/Sps39CydcZ
+
+]]
+
+local f1, f2, f3, f4, f5, f6
+f1 = function(p1, p2)
+  return function()
+    local v1, v2, v3, v4
+    v1 = p1[1]
+    v4 = p2[1]
+    local v5 = math
+    v3 = ((v5 or nil)).floor
+    local v6 = table.pack(v3(v4))
+    v3 = v6[1]
+    local v7 = tostring
+    v2 = (v7 or nil)
+    local v8 = table.pack(v2(v3))
+    v2 = v8[1]
+    v1.Text = v2
+    return
+  end
+end
+f2 = function(p3, p4, p5, p6)
+  return function()
+    local v9, v10, v11, v12, v13, v14, v15, v16, v17
+    v11 = p3[1]
+    v10 = v11.AbsolutePosition
+    v9 = v10.X
+    v12 = p3[1]
+    v11 = v12.AbsoluteSize
+    v10 = v11.X
+    v14 = p4[1]
+    v13 = v14.AbsolutePosition
+    v12 = v13.X
+    v16 = p4[1]
+    v15 = v16.AbsoluteSize
+    v14 = v15.X
+    v13 = (v14 / 2)
+    v11 = (v12 + v13)
+    v15 = (v9 + v10)
+    v13 = v11
+    v14 = v9
+    local v18 = math
+    v12 = ((v18 or nil)).clamp
+    local v19 = table.pack(v12(v13, v14, v15))
+    v12 = v19[1]
+    v14 = (v12 - v9)
+    v13 = (v14 / v10)
+    v16 = (v13 * 150)
+    v14 = (20 + v16)
+    p5[1] = v14
+    v14 = p6[1]
+    v17 = p5[1]
+    local v20 = math
+    v16 = ((v20 or nil)).floor
+    local v21 = table.pack(v16(v17))
+    v16 = v21[1]
+    local v22 = tostring
+    v15 = (v22 or nil)
+    local v23 = table.pack(v15(v16))
+    v15 = v23[1]
+    v14.Text = v15
+    return
+  end
+end
+f3 = function(p7, p8, p9, p10, p11, p12)
+  return function()
+    local v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40
+    v24 = p7[1]
+    local v41 = v24
+    if (not (not v41)) then
+      v26 = p8[1]
+      v25 = v26.AbsolutePosition
+      v24 = v25.X
+      v27 = p8[1]
+      v26 = v27.AbsoluteSize
+      v25 = v26.X
+      v29 = p9[1]
+      v28 = v29.Size
+      v27 = v28.X
+      v26 = v27.Offset
+      v30 = p9[1]
+      v29 = v30.AbsolutePosition
+      v28 = v29.X
+      v29 = (v26 / 2)
+      v27 = (v28 + v29)
+      v29 = (v26 / 2)
+      v28 = (v24 + v29)
+      v30 = (v24 + v25)
+      v31 = (v26 / 2)
+      v29 = (v30 - v31)
+      v31 = v27
+      v32 = v28
+      v33 = v29
+      local v42 = math
+      v30 = ((v42 or nil)).clamp
+      local v43 = table.pack(v30(v31, v32, v33))
+      v30 = v43[1]
+      v32 = (v30 - v24)
+      v33 = (v26 / 2)
+      v31 = (v32 - v33)
+      v32 = p9[1]
+      local v44 = UDim2
+      v33 = ((v44 or nil)).new
+      v34 = 0
+      v35 = v31
+      v37 = p10[1]
+      v36 = v37.Scale
+      v38 = p10[1]
+      v37 = v38.Offset
+      local v45 = table.pack(v33(0, v35, v36, v37))
+      v33 = v45[1]
+      v32.Position = v33
+      v34 = p8[1]
+      v33 = v34.AbsolutePosition
+      v32 = v33.X
+      v35 = p8[1]
+      v34 = v35.AbsoluteSize
+      v33 = v34.X
+      v37 = p9[1]
+      v36 = v37.AbsolutePosition
+      v35 = v36.X
+      v39 = p9[1]
+      v38 = v39.AbsoluteSize
+      v37 = v38.X
+      v36 = (v37 / 2)
+      v34 = (v35 + v36)
+      v38 = (v32 + v33)
+      v36 = v34
+      v37 = v32
+      local v46 = math
+      v35 = ((v46 or nil)).clamp
+      local v47 = table.pack(v35(v36, v37, v38))
+      v35 = v47[1]
+      v37 = (v35 - v32)
+      v36 = (v37 / v33)
+      v38 = 20
+      v39 = (v36 * 150)
+      v37 = (20 + v39)
+      p11[1] = v37
+      v37 = p12[1]
+      v40 = p11[1]
+      local v48 = math
+      v39 = ((v48 or nil)).floor
+      local v49 = table.pack(v39(v40))
+      v39 = v49[1]
+      local v50 = tostring
+      v38 = (v50 or nil)
+      local v51 = table.pack(v38(v39))
+      v38 = v51[1]
+      v37.Text = v38
+    else
+    end
+    return
+  end
+end
+f4 = function(p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23)
+  return function()
+    local v52, v53, v54, v55, v56, v57, v58, v59, v60
+    v53 = p13[1]
+    v52 = (not v53)
+    p13[1] = v52
+    v52 = p14[1]
+    v54 = 'Control\n'
+    v57 = p13[1]
+    if (not (not v57)) then
+      v55 = '(ON)'
+    else
+      v55 = '(OFF)'
+    end
+    v57 = p15[1]
+    if (not (not v57)) then
+      v56 = ' (F)'
+    else
+      v56 = ''
+    end
+    local v61 = table.pack(pcall(table.concat, {[2] = v54, [3] = v55, [4] = v56}, '', 2, 4))
+    if (not v61[1]) then
+      v53 = ((v54 .. v55) .. v56)
+    else
+      v53 = v61[2]
+    end
+    v52.Text = v53
+    v52 = p16[1]
+    v53 = p13[1]
+    v52.Visible = v53
+    v52 = p17[1]
+    v55 = p18[1]
+    local v62 = math
+    v54 = ((v62 or nil)).floor
+    local v63 = table.pack(v54(v55))
+    v54 = v63[1]
+    local v64 = tostring
+    v53 = (v64 or nil)
+    local v65 = table.pack(v53(v54))
+    v53 = v65[1]
+    v52.Text = v53
+    v54 = p19[1]
+    v53 = v54.AbsolutePosition
+    v52 = v53.X
+    v55 = p19[1]
+    v54 = v55.AbsoluteSize
+    v53 = v54.X
+    v57 = p20[1]
+    v56 = v57.AbsolutePosition
+    v55 = v56.X
+    v59 = p20[1]
+    v58 = v59.AbsoluteSize
+    v57 = v58.X
+    v56 = (v57 / 2)
+    v54 = (v55 + v56)
+    v58 = (v52 + v53)
+    v56 = v54
+    v57 = v52
+    local v66 = math
+    v55 = ((v66 or nil)).clamp
+    local v67 = table.pack(v55(v56, v57, v58))
+    v55 = v67[1]
+    v57 = (v55 - v52)
+    v56 = (v57 / v53)
+    v59 = (v56 * 150)
+    v57 = (20 + v59)
+    p18[1] = v57
+    v57 = p17[1]
+    v60 = p18[1]
+    local v68 = math
+    v59 = ((v68 or nil)).floor
+    local v69 = table.pack(v59(v60))
+    v59 = v69[1]
+    local v70 = tostring
+    v58 = (v70 or nil)
+    local v71 = table.pack(v58(v59))
+    v58 = v71[1]
+    v57.Text = v58
+    v52 = p13[1]
+    local v72 = v52
+    if (not (not v72)) then
+      v52 = p21[1]
+      local v73 = v52
+      if (not (not v73)) then
+        v52 = p21[1]
+        local v74 = workspace
+        v54 = (v74 or nil)
+        v53 = v52
+        v52 = v52.IsDescendantOf
+        local v75 = table.pack(v52(v53, v54))
+        v52 = v75[1]
+        local v76 = v52
+        if (not (not v76)) then
+          v52 = p22[1]
+          local v77 = Enum
+          local v78 = ((v77 or nil)).CameraType
+          v53 = v78.Scriptable
+          v52.CameraType = v53
+          v52 = p22[1]
+          local v79 = CFrame
+          v53 = ((v79 or nil)).new
+          v56 = p21[1]
+          v55 = v56.Position
+          local v80 = Vector3
+          v56 = ((v80 or nil)).new
+          v57 = 0
+          v58 = 5
+          v59 = -10
+          local v81 = table.pack(v56(0, 5, -10))
+          v56 = v81[1]
+          v54 = (v55 + v56)
+          v56 = p21[1]
+          v55 = v56.Position
+          local v82 = table.pack(v53(v54, v55))
+          v53 = v82[1]
+          v52.CFrame = v53
+          local v83 = task
+          v52 = ((v83 or nil)).wait
+          v52()
+          v52 = p22[1]
+          v53 = p21[1]
+          v52.CameraSubject = v53
+          v52 = p22[1]
+          local v84 = Enum
+          local v85 = ((v84 or nil)).CameraType
+          v53 = v85.Custom
+          v52.CameraType = v53
+          return
+        else
+          return
+        end
+      else
+        return
+      end
+    else
+      v53 = p23[1]
+      v52 = v53.Character
+      local v86 = v52
+      if (not (not v86)) then
+        v53 = p23[1]
+        v52 = v53.Character
+        v54 = 'Humanoid'
+        v53 = v52
+        v52 = v52.FindFirstChild
+        local v87 = table.pack(v52(v53, 'Humanoid'))
+        v52 = v87[1]
+        if (not (not v52)) then
+          v52 = p22[1]
+          v55 = p23[1]
+          v54 = v55.Character
+          v53 = v54.Humanoid
+          v52.CameraSubject = v53
+          v52 = p22[1]
+          local v88 = Enum
+          local v89 = ((v88 or nil)).CameraType
+          v53 = v89.Custom
+          v52.CameraType = v53
+        else
+        end
+      else
+      end
+      return
+    end
+  end
+end
+f5 = function(p24)
+  return function(p25, p26)
+    local v90, v91, v92
+    v90 = p25
+    local v93 = p26
+    if (not (not v93)) then
+      return
+    else
+      v91 = v90.UserInputType
+      local v94 = Enum
+      local v95 = ((v94 or nil)).UserInputType
+      v92 = v95.Keyboard
+      local v96 = v91
+      local v97 = v92
+      if (not (v96 == v97)) then
+      else
+        v91 = v90.KeyCode
+        local v98 = Enum
+        local v99 = ((v98 or nil)).KeyCode
+        v92 = v99.F
+        local v100 = v91
+        local v101 = v92
+        if (not (v100 == v101)) then
+        else
+          v91 = p24[1]
+          v91()
+        end
+      end
+      return
+    end
+  end
+end
+f6 = function(p27, p28, p29, p30)
+  return function()
+    local v102, v103, v104, v105, v106
+    v102 = p27[1]
+    if (not (not v102)) then
+      v102 = p28[1]
+      v106 = p29[1]
+      v105 = v106.CFrame
+      v104 = v105.LookVector
+      v105 = p30[1]
+      v103 = (v104 * v105)
+      v102.AssemblyLinearVelocity = v103
+    else
+    end
+    return
+  end
+end
+local v107, v108, v109, v110, v111, v112, v113, v114, v115, v116, v117, v118, v119, v120, v121, v122, v123, v124, v125, v126, v127
+local v128 = {}
+local v129 = {}
+local v130 = game
+v107 = (v130 or nil)
+v108 = v107
+v107 = v107.GetService
+local v131 = table.pack(v107(v108, 'Players'))
+v107 = v131[1]
+local v132 = game
+v108 = (v132 or nil)
+v109 = v108
+v108 = v108.GetService
+local v133 = table.pack(v108(v109, 'UserInputService'))
+v108 = v133[1]
+local v134 = game
+v109 = (v134 or nil)
+v110 = v109
+v109 = v109.GetService
+local v135 = table.pack(v109(v110, 'RunService'))
+v109 = v135[1]
+v110 = v107.LocalPlayer
+local v136 = workspace
+v111 = ((v136 or nil)).CurrentCamera
+local v137 = workspace
+v112 = (v137 or nil)
+v129[1] = 'Football'
+v128[1] = v112
+v112 = v112.WaitForChild
+local v138 = v128[1]
+local v139 = v129[1]
+local v140 = table.pack(v112(v138, v139))
+v112 = v140[1]
+v128[1] = false
+v129[1] = 70
+v113 = v108.KeyboardEnabled
+v118 = v110
+v117 = v110.WaitForChild
+local v141 = table.pack(v117(v118, 'PlayerGui'))
+v117 = v141[1]
+v116 = v117.InGameUI
+v115 = v116.Bottom
+v114 = v115.Abilities
+local v142 = Instance
+v115 = ((v142 or nil)).new
+local v143 = table.pack(v115('ImageButton'))
+v115 = v143[1]
+v115.Name = 'ControlAb'
+local v144 = UDim2
+v116 = ((v144 or nil)).new
+local v145 = table.pack(v116(0.9, 0, 0.9, 0))
+v116 = v145[1]
+v115.Size = v116
+local v146 = UDim2
+v116 = ((v146 or nil)).new
+local v147 = table.pack(v116(0.5, 0, 0.5, 0))
+v116 = v147[1]
+v115.Position = v116
+local v148 = Vector2
+v116 = ((v148 or nil)).new
+local v149 = table.pack(v116(0.5, 0.5))
+v116 = v149[1]
+v115.AnchorPoint = v116
+v115.Image = 'rbxassetid://94420981449604'
+local v150 = Color3
+v116 = ((v150 or nil)).fromRGB
+local v151 = table.pack(v116(255, 255, 255))
+v116 = v151[1]
+v115.ImageColor3 = v116
+local v152 = Vector2
+v116 = ((v152 or nil)).new
+local v153 = table.pack(v116(0, 0))
+v116 = v153[1]
+v115.ImageRectOffset = v116
+local v154 = Vector2
+v116 = ((v154 or nil)).new
+local v155 = table.pack(v116(0, 0))
+v116 = v155[1]
+v115.ImageRectSize = v116
+v115.ImageTransparency = 0
+v115.HoverImage = ''
+v115.PressedImage = ''
+local v156 = Enum
+local v157 = ((v156 or nil)).ResamplerMode
+v116 = v157.Default
+v115.ResampleMode = v116
+local v158 = Enum
+local v159 = ((v158 or nil)).ScaleType
+v116 = v159.Stretch
+v115.ScaleType = v116
+local v160 = Rect
+v116 = ((v160 or nil)).new
+local v161 = table.pack(v116(0, 0, 0, 0))
+v116 = v161[1]
+v115.SliceCenter = v116
+v115.SliceScale = 1
+v115.AutoButtonColor = true
+v115.Modal = false
+v115.Selected = false
+local v162 = Enum
+local v163 = ((v162 or nil)).ButtonStyle
+v116 = v163.Custom
+v115.Style = v116
+v115.Active = true
+v115.Visible = true
+v115.BackgroundTransparency = 1
+local v164 = Color3
+v116 = ((v164 or nil)).fromRGB
+local v165 = table.pack(v116(255, 255, 255))
+v116 = v165[1]
+v115.BackgroundColor3 = v116
+local v166 = Color3
+v116 = ((v166 or nil)).fromRGB
+v119 = 0
+local v167 = table.pack(v116(0, 0, 0))
+v116 = v167[1]
+v115.BorderColor3 = v116
+local v168 = Enum
+local v169 = ((v168 or nil)).BorderMode
+v116 = v169.Outline
+v115.BorderMode = v116
+v115.BorderSizePixel = 0
+v115.ClipsDescendants = false
+v115.Rotation = 0
+v115.Selectable = true
+v115.SelectionImageObject = nil
+v115.SelectionOrder = 0
+local v170 = Enum
+local v171 = ((v170 or nil)).SizeConstraint
+v116 = v171.RelativeYY
+v115.SizeConstraint = v116
+v115.ZIndex = 1
+v115.Parent = v114
+local v172 = Instance
+v116 = ((v172 or nil)).new
+v117 = 'TextLabel'
+local v173 = table.pack(v116('TextLabel'))
+v116 = v173[1]
+v116.Parent = v115
+v118 = 'Control\n(OFF)'
+if (not (not v113)) then
+  v119 = ' (F)'
+else
+  v119 = ''
+end
+local v174 = table.pack(pcall(table.concat, {[13] = v118, [14] = v119}, '', 13, 14))
+if (not v174[1]) then
+  v117 = (v118 .. v119)
+else
+  v117 = v174[2]
+end
+v116.Text = v117
+local v175 = Color3
+v117 = ((v175 or nil)).fromRGB
+local v176 = table.pack(v117(255, 255, 255))
+v117 = v176[1]
+v116.TextColor3 = v117
+v116.TextSize = 14
+v116.TextStrokeTransparency = 1
+local v177 = Color3
+v117 = ((v177 or nil)).fromRGB
+local v178 = table.pack(v117(0, 0, 0))
+v117 = v178[1]
+v116.TextStrokeColor3 = v117
+v116.TextTransparency = 0
+local v179 = Enum
+local v180 = ((v179 or nil)).TextTruncate
+v117 = v180.None
+v116.TextTruncate = v117
+local v181 = Enum
+local v182 = ((v181 or nil)).TextXAlignment
+v117 = v182.Center
+v116.TextXAlignment = v117
+local v183 = Enum
+local v184 = ((v183 or nil)).TextYAlignment
+v117 = v184.Center
+v116.TextYAlignment = v117
+local v185 = UDim2
+v117 = ((v185 or nil)).new
+local v186 = table.pack(v117(0.5, 0, 0.5, 0))
+v117 = v186[1]
+v116.Position = v117
+local v187 = UDim2
+v117 = ((v187 or nil)).new
+local v188 = table.pack(v117(0.8, 0, 0.7, 0))
+v117 = v188[1]
+v116.Size = v117
+local v189 = Vector2
+v117 = ((v189 or nil)).new
+local v190 = table.pack(v117(0.5, 0.5))
+v117 = v190[1]
+v116.AnchorPoint = v117
+v116.BackgroundTransparency = 1
+local v191 = Color3
+v117 = ((v191 or nil)).fromRGB
+local v192 = table.pack(v117(0, 0, 0))
+v117 = v192[1]
+v116.BorderColor3 = v117
+v116.BorderSizePixel = 0
+v116.ClipsDescendants = false
+v116.Visible = true
+v116.ZIndex = 2
+v116.RichText = false
+local v193 = Enum
+local v194 = ((v193 or nil)).AutomaticSize
+v117 = v194.None
+v116.AutomaticSize = v117
+v116.TextScaled = true
+local v195 = Font
+v117 = ((v195 or nil)).new
+local v196 = Enum
+local v197 = ((v196 or nil)).FontWeight
+v119 = v197.ExtraBold
+local v198 = Enum
+local v199 = ((v198 or nil)).FontStyle
+v120 = v199.Normal
+local v200 = table.pack(v117('rbxasset://fonts/families/GothamSSm.json', v119, v120))
+v117 = v200[1]
+v116.FontFace = v117
+v118 = v110
+v117 = v110.WaitForChild
+local v201 = table.pack(v117(v118, 'PlayerGui'))
+v117 = v201[1]
+v118 = v117
+v117 = v117.WaitForChild
+local v202 = table.pack(v117(v118, 'InGameUI'))
+v117 = v202[1]
+local v203 = Instance
+v118 = ((v203 or nil)).new
+local v204 = table.pack(v118('Frame'))
+v118 = v204[1]
+local v205 = UDim2
+v119 = ((v205 or nil)).new
+local v206 = table.pack(v119(0.6, 0, 0.03, 0))
+v119 = v206[1]
+v118.Size = v119
+local v207 = UDim2
+v119 = ((v207 or nil)).new
+local v208 = table.pack(v119(0.5, 0, 0.62, 0))
+v119 = v208[1]
+v118.Position = v119
+local v209 = Vector2
+v119 = ((v209 or nil)).new
+local v210 = table.pack(v119(0.5, 0.5))
+v119 = v210[1]
+v118.AnchorPoint = v119
+v118.BackgroundTransparency = 1
+v118.Visible = false
+v118.ZIndex = 10
+v118.Parent = v117
+local v211 = Instance
+v119 = ((v211 or nil)).new
+local v212 = table.pack(v119('Frame'))
+v119 = v212[1]
+local v213 = UDim2
+v120 = ((v213 or nil)).new
+local v214 = table.pack(v120(1, 0, 1, 0))
+v120 = v214[1]
+v119.Size = v120
+local v215 = Color3
+v120 = ((v215 or nil)).fromRGB
+local v216 = table.pack(v120(220, 220, 220))
+v120 = v216[1]
+v119.BackgroundColor3 = v120
+v119.BorderSizePixel = 0
+v119.ZIndex = 10
+v119.Parent = v118
+local v217 = Instance
+v120 = ((v217 or nil)).new
+local v218 = table.pack(v120('Frame'))
+v120 = v218[1]
+v120.Name = 'SliderKnob'
+local v219 = UDim2
+v121 = ((v219 or nil)).new
+local v220 = table.pack(v121(0, 30, 0, 30))
+v121 = v220[1]
+v120.Size = v121
+local v221 = UDim2
+v121 = ((v221 or nil)).new
+local v222 = table.pack(v121(0.5, -15, 0.5, -15))
+v121 = v222[1]
+v120.Position = v121
+local v223 = Color3
+v121 = ((v223 or nil)).fromRGB
+local v224 = table.pack(v121(255, 255, 255))
+v121 = v224[1]
+v120.BackgroundColor3 = v121
+v120.BorderSizePixel = 0
+v120.ZIndex = 11
+v120.Parent = v119
+v120.Draggable = true
+v120.Active = true
+local v225 = Instance
+v121 = ((v225 or nil)).new
+local v226 = table.pack(v121('TextLabel'))
+v121 = v226[1]
+local v227 = UDim2
+v122 = ((v227 or nil)).new
+local v228 = table.pack(v122(0, 100, 0, 30))
+v122 = v228[1]
+v121.Size = v122
+local v229 = UDim2
+v122 = ((v229 or nil)).new
+local v230 = table.pack(v122(0.5, -50, 0, -40))
+v122 = v230[1]
+v121.Position = v122
+v121.BackgroundTransparency = 1
+local v231 = Color3
+v122 = ((v231 or nil)).fromRGB
+local v232 = table.pack(v122(255, 255, 255))
+v122 = v232[1]
+v121.TextColor3 = v122
+v121.TextScaled = true
+local v233 = Enum
+local v234 = ((v233 or nil)).Font
+v122 = v234.GothamBold
+v121.Font = v122
+v121.Text = ''
+v121.ZIndex = 11
+v121.Parent = v118
+local v235 = f1({v121}, v129)
+local v236 = f2({v119}, {v120}, v129, {v121})
+v124 = v120.Position
+v123 = v124.Y
+v125 = v120
+v124 = v120.GetPropertyChangedSignal
+local v237 = table.pack(v124(v125, 'Position'))
+v124 = v237[1]
+local v238 = f3(v128, {v119}, {v120}, {v123}, v129, {v121})
+v126 = v238
+v125 = v124
+v124 = v124.Connect
+v124(v125, v126)
+local v239 = f4(v128, {v116}, {v113}, {v118}, {v121}, v129, {v119}, {v120}, {v112}, {v111}, {v110})
+v124 = v239
+v125 = v115.MouseButton1Click
+v127 = v239
+v126 = v125
+v125 = v125.Connect
+v125(v126, v127)
+v125 = v108.InputBegan
+local v240 = f5({v124})
+v127 = v240
+v126 = v125
+v125 = v125.Connect
+v125(v126, v127)
+v125 = v109.RenderStepped
+local v241 = f6(v128, {v112}, {v111}, v129)
+v127 = v241
+v126 = v125
+v125 = v125.Connect
+v125(v126, v127)
+local v242 = v128[1]
+v128 = {v128[1]}
+local v243 = v129[1]
+v129 = {v129[1]}
