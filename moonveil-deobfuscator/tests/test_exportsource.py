@@ -155,7 +155,7 @@ class exporttests(unittest.TestCase):
             self.assertFalse((root / 'x.lua.deobf.txt').exists())
             self.assertFalse((root / 'x.lua.deobf.txt.tmp').exists())
 
-    def test_core_default_has_only_export_and_report(self):
+    def test_core_default_has_only_export(self):
         from moonveil.core import analyze
 
         def fake(src, out):
@@ -168,7 +168,7 @@ class exporttests(unittest.TestCase):
             out = root / 'out'
             with patch('moonveil.v2.recover', fake):
                 r = analyze(inp, out)
-            self.assertEqual({p.name for p in out.iterdir()}, {'sample.lua.deobf.txt', 'report.json'})
+            self.assertEqual({p.name for p in out.iterdir()}, {'sample.lua.deobf.txt'})
             self.assertEqual(r['artifacts'], ['sample.lua.deobf.txt'])
             self.assertFalse(r['analysis_retained'])
             self.assertFalse(r['recovery_complete'])

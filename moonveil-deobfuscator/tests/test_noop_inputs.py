@@ -42,20 +42,17 @@ class noopinputtests(unittest.TestCase):
             self.assertEqual(report['status'], 'no_executable_input')
             self.assertFalse(report['vm_devirtualized'])
             self.assertTrue(report['recovery_complete'])
-            self.assertEqual(len(list((root / 'result').iterdir())), 2)
+            self.assertEqual(len(list((root / 'result').iterdir())), 1)
 
-    def test_cli_counts_noop_separately(self):
+    def test_cli_noop_writes_only_one_file(self):
         with tempfile.TemporaryDirectory() as d:
             root = path_value(d)
             p = root / 'x.lua'
             p.write_text('-- only comment')
-            with patch('sys.argv', ['moonveil', str(p), '-o', str(root / 'result'), '--require-full']):
+            with patch('sys.argv', ['moonveil', str(p), '--require-full']):
                 code = main()
-            result = json.loads((root / 'result/summary.json').read_text())
             self.assertEqual(code, 0)
-            self.assertEqual(result['source_exports'], 0)
-            self.assertEqual(result['verified_noops'], 1)
-            self.assertEqual(result['handled_inputs'], 1)
-            self.assertTrue(result['all_inputs_fully_recovered'])
+            self.assertEqual({file.name for file in root.iterdir()}, {'x.lua', 'x.lua.deobf.txt'})
+            self.assertEqual((root / 'x.lua.deobf.txt').read_text(), banner)
 if __name__ == '__main__':
     unittest.main()

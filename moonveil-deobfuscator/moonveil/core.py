@@ -6,7 +6,7 @@ import re
 from pathlib import Path as path_value
 from luaparser import ast, astnodes as n_value
 from .pure import evaluator, env_type, table_type, closure_type, multi_type, unsupported, stopcall, return_type, first, truth
-version_value = '0.16.0'
+version_value = '0.17.0'
 from .syntax import parse as parse_luau, to_source as luau_source
 
 def children(n):
@@ -345,7 +345,7 @@ def analyze(path, output, max_bytes=3000000, *, keep_analysis=False):
     clear_export(path.name, output)
     from .v2artifacts import clean as clean_v2
     clean_v2(output)
-    for name in ('staged-candidate.lua', 'staged-cfg.json', 'staged-disassembly.txt', 'normalized.lua', 'recovered-candidate.lua', 'strings.json', 'vm-payload.bin', 'vm-proto.json', 'vm-handlers.txt', 'vm-ir.json', 'vm-disassembly.txt', 'vm-candidate.lua', 'key-stage-payload.bin', 'key-stage-proto.json', 'key-stage-ir.json', 'key-stage-disassembly.txt', 'inner-payload.bin', 'inner-proto.json', 'inner-ir.json', 'inner-disassembly.txt', 'inner-candidate.lua', 'v2-proto.json', 'v2-payload.bin', 'v2-machine.txt', 'v2-candidate.lua'):
+    for name in ('report.json', 'summary.json', 'staged-candidate.lua', 'staged-cfg.json', 'staged-disassembly.txt', 'normalized.lua', 'recovered-candidate.lua', 'strings.json', 'vm-payload.bin', 'vm-proto.json', 'vm-handlers.txt', 'vm-ir.json', 'vm-disassembly.txt', 'vm-candidate.lua', 'key-stage-payload.bin', 'key-stage-proto.json', 'key-stage-ir.json', 'key-stage-disassembly.txt', 'inner-payload.bin', 'inner-proto.json', 'inner-ir.json', 'inner-disassembly.txt', 'inner-candidate.lua', 'v2-proto.json', 'v2-payload.bin', 'v2-machine.txt', 'v2-candidate.lua'):
         (output / name).unlink(missing_ok=True)
     size = path.stat().st_size
     data = path.read_bytes() if size <= max_bytes else b''
@@ -357,20 +357,17 @@ def analyze(path, output, max_bytes=3000000, *, keep_analysis=False):
     report['detected_version'] = m[1] if m else None
     if size > max_bytes:
         report['error'] = 'input exceeds byte limit'
-        (output / 'report.json').write_text(json.dumps(report, indent=2))
         return report
     try:
         tree = parse_luau(source)
         report['syntax'] = {'continue_statements': getattr(tree, '_continue_count', 0), 'compound_assignments': getattr(tree, '_compound_count', 0), 'if_expressions': getattr(tree, '_ifexpr_count', 0), 'parsed': True}
     except exception as e:
         report['error'] = 'parser: ' + str(e)[:500]
-        (output / 'report.json').write_text(json.dumps(report, indent=2))
         return report
     from .exportsource import export_noop
     noop = export_noop(path.name, data, output)
     if noop is not None:
         report.update(status='no_executable_input', recovery_complete=True, deobfuscated_output=noop, artifacts=[noop['filename']], warnings=['Original input contains no executable code; output is intentionally banner-only.', 'Verified no-op handling is separate from readable-payload recovery and VM devirtualization.'])
-        (output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
         return report
     ev = evaluator(400000)
     obj = None
@@ -472,5 +469,4 @@ def analyze(path, output, max_bytes=3000000, *, keep_analysis=False):
         report['warnings'].append('No verified decoder transform was applied to this variant. Formatting alone is not recovery.')
     if report['status'] != 'entry_candidate':
         report['warnings'].append('Complete VM/control-flow reconstruction is not established for this input.')
-    (output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     return report
