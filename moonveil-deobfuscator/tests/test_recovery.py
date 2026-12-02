@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path as path_value
-from luaparser import ast
+from moonveil import syntax as ast
 from moonveil.core import normalize, lua_string, unfold, analyze
 from moonveil.pure import evaluator, env_type, unsupported, limit_type, first
 

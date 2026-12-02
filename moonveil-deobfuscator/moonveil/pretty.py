@@ -1,6 +1,6 @@
 from builtins import UnicodeError as unicodeerror, ValueError as valueerror
 import re
-from .vendor.moonveil_vm.lemit import prec, fmtnum, pyval
+from .luanumber import prec, fmtnum, pyval, unary_precedence
 from .luatext import decode
 keywords = {'and', 'break', 'do', 'else', 'elseif', 'end', 'false', 'for', 'function', 'if', 'in', 'local', 'nil', 'not', 'or', 'repeat', 'return', 'then', 'true', 'until', 'while', 'continue'}
 
@@ -18,6 +18,8 @@ def expr(e, level=0, parent=0):
     if t == 'name':
         return e[1]
     if t == 'paren':
+        if e[1][0] == 'ifexp':
+            return expr(e[1], level)
         return '(' + expr(e[1], level) + ')'
     if t == 'bin':
         op = e[1]
@@ -26,9 +28,9 @@ def expr(e, level=0, parent=0):
         text = expr(e[2], level, q + 1 if right else q) + ' ' + op + ' ' + expr(e[3], level, q if right else q + 1)
         return '(' + text + ')' if parent > q else text
     if t == 'un':
-        operand = expr(e[2], level, 8)
+        operand = expr(e[2], level, unary_precedence)
         text = e[1] + (' ' if e[1] == 'not' or (e[1] == '-' and operand.startswith('-')) else '') + operand
-        return '(' + text + ')' if parent > 8 else text
+        return '(' + text + ')' if parent > unary_precedence else text
     if t == 'function':
         return 'function(' + ', '.join(e[1] + (['...'] if e[2] else [])) + ')\n' + block(e[3], level + 1) + pad + 'end'
     if t == 'table':
@@ -83,6 +85,12 @@ def block(body, level=0):
                 text += ' = ' + ', '.join((expr(e, level) for e in s[2]))
         elif t == 'assign':
             text = ', '.join((expr(e, level) for e in s[1])) + ' = ' + ', '.join((expr(e, level) for e in s[2]))
+        elif t == 'update':
+            text = expr(s[1], level) + ' ' + s[2] + '= ' + expr(s[3], level)
+        elif t == 'label':
+            text = '::' + s[1] + '::'
+        elif t == 'goto':
+            text = 'goto ' + s[1]
         elif t == 'callstat':
             text = expr(s[1], level)
         elif t == 'localfunc':

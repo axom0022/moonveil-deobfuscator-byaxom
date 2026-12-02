@@ -4,7 +4,7 @@ from .vm import vmlimit, lua_table_to_json
 
 def propose(it, snap, tables, pc, overrides, entry_body=()):
     from .v2cfg import stepper_type, needchoice, scripterror, unsupported
-    from .vendor.moonveil_vm.luai import luatable
+    from .luaruntime import luatable
     step = stepper_type(it, snap, tables, code_overrides=overrides, constant_rewrites=True)
     step.entry_body = entry_body
     try:

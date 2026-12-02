@@ -2,7 +2,7 @@ import unittest
 from moonveil.syntax import parse, to_source
 from moonveil.legacy import recover, helperevaluator
 from moonveil.pure import unsupported, env_type, closure_type, first
-from luaparser import ast
+from moonveil import syntax as ast
 
 class legacytests(unittest.TestCase):
 

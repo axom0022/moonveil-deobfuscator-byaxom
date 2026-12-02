@@ -2,7 +2,7 @@ from builtins import Exception as exception, SystemExit as systemexit, UnicodeEr
 import hashlib, json, re
 from pathlib import Path as path_value
 from .sourcecleanup import cleanup, walk, names, resolver_type
-from .vendor.moonveil_vm.lparse import parse
+from .luair import parse
 from .luatext import decode
 from .pretty import block
 banner = '--[[\n\ndeobfuscated by Axomic moonveil deobfuscator\n\nour yt channel : https://youtube.com/@axos0022\n\nour discord server : https://discord.gg/Sps39CydcZ\n\n]]\n\n'
@@ -34,19 +34,11 @@ def validate_locals(tree):
                 raise valueerror('loop bindings do not satisfy v1 style')
 
 def check_source(text):
-    from tree_sitter import Language as language, Parser as parser_value
-    import tree_sitter_luau
-    root = parser_value(language(tree_sitter_luau.language())).parse(text.encode()).root_node
-    if root.has_error:
-        raise valueerror('export failed independent Lua syntax check')
-    comments = []
-    pending = [root]
-    while pending:
-        n = pending.pop()
-        if n.type == 'comment':
-            comments.append(n)
-        pending.extend(n.children)
-    if len(comments) != 1 or text.encode()[comments[0].start_byte:comments[0].end_byte].decode() != banner.rstrip():
+    from .luafront import lex, valid
+    if not valid(text):
+        raise valueerror('export failed project Lua syntax check')
+    comments = [item.text for item in lex(text, include_comments=True) if item.kind == 'comment']
+    if comments != [banner.rstrip()]:
         raise valueerror('export must contain exactly the requested banner comment')
 
 def render(source):
@@ -87,10 +79,11 @@ def export_noop(input_name, data, output):
         source = data.decode('utf-8', 'strict')
     except unicodeerror:
         return None
-    from tree_sitter import Language as language, Parser as parser_value
-    import tree_sitter_luau
-    root = parser_value(language(tree_sitter_luau.language())).parse(data).root_node
-    if root.has_error or any((n.type != 'comment' for n in root.named_children)):
+    from .luafront import lex
+    try:
+        if any(item.kind != 'eof' for item in lex(source)):
+            return None
+    except exception:
         return None
     try:
         tree = parse(source)
@@ -105,7 +98,7 @@ def export_noop(input_name, data, output):
     temporary = target.with_name(target.name + '.tmp')
     temporary.write_text(banner)
     temporary.replace(target)
-    return {'status': 'exported_noop', 'input': input_name, 'filename': target.name, 'sha256': hashlib.sha256(banner.encode()).hexdigest(), 'input_sha256': hashlib.sha256(data).hexdigest(), 'input_bytes': len(data), 'input_kind': 'comment_only' if source.strip() else 'empty', 'syntax_valid': True, 'single_banner_only': True, 'local_names_valid': True, 'recovery_complete': True, 'equivalence_proven': True, 'verification': 'Original bytes contain only valid comments/whitespace; independent parsers find no executable statements.', 'limitations': ['No obfuscated executable payload exists in this input. This is not VM devirtualization or an additional readable-payload candidate.']}
+    return {'status': 'exported_noop', 'input': input_name, 'filename': target.name, 'sha256': hashlib.sha256(banner.encode()).hexdigest(), 'input_sha256': hashlib.sha256(data).hexdigest(), 'input_bytes': len(data), 'input_kind': 'comment_only' if source.strip() else 'empty', 'syntax_valid': True, 'single_banner_only': True, 'local_names_valid': True, 'recovery_complete': True, 'equivalence_proven': True, 'verification': 'Original bytes contain only valid comments/whitespace; the project lexer and parser find no executable statements.', 'limitations': ['No obfuscated executable payload exists in this input. This is not VM devirtualization or an additional readable-payload candidate.']}
 
 def clear_export(input_name, output):
     target = path_value(output) / filename(input_name)

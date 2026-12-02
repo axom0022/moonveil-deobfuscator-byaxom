@@ -1,8 +1,8 @@
 from builtins import ArithmeticError as arithmeticerror, OverflowError as overflowerror, UnicodeError as unicodeerror, ValueError as valueerror
 from dataclasses import dataclass
 import keyword, re
-from .vendor.moonveil_vm.lemit import b_fn
-from .vendor.moonveil_vm.strdec import lua
+from .luaemit import b_fn
+from .luastring import lua
 from .luatext import decode
 missing = object()
 
@@ -54,7 +54,7 @@ def specialize(tree):
     stats = {'environment_reads_removed': 0, 'known_function_reads': 0, 'standard_branches_pruned': 0}
     if not tree or tree[0][0] != 'local' or tree[0][1] != ['_ENV']:
         return (tree, stats)
-    from .vendor.moonveil_vm.lparse import parse
+    from .luair import parse
     expected = parse('local _ENV = getfenv and getfenv() or _ENV')[0]
     if tree[0] != expected:
         return (tree, stats)
@@ -104,7 +104,7 @@ def specialize(tree):
                 return value_type('library', 'table')
             return u_value
         if t == 'num':
-            from .vendor.moonveil_vm.lemit import pyval
+            from .luaemit import pyval
             try:
                 return primitive(pyval(e[1]) if isinstance(e[1], str) else e[1])
             except (valueerror, overflowerror):

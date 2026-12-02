@@ -34,7 +34,7 @@ def repair_proto_layout(target, fields, keys):
     return keys
 
 def bounded_interpreter(steps=vm_steps, max_bytes=4000000):
-    from .vendor.moonveil_vm.luai import make_interp, luatable
+    from .luaruntime import make_interp, luatable
     it = make_interp()
     counter = {'remaining': steps}
 
@@ -57,7 +57,7 @@ def bounded_interpreter(steps=vm_steps, max_bytes=4000000):
     table = it.g_value.get(b'table')
     from .packing import unpack as bounded_unpack
     from .pure import unsupported
-    from .vendor.moonveil_vm.luai import luaerror
+    from .luaruntime import luaerror
 
     def unpack(fmt, data, pos=1):
         try:
@@ -97,7 +97,7 @@ def bounded_interpreter(steps=vm_steps, max_bytes=4000000):
     return (it, counter)
 
 def lua_table_to_json(value, limit=1000000):
-    from .vendor.moonveil_vm.luai import luatable
+    from .luaruntime import luatable
     remaining = [limit]
     active = set()
 
@@ -155,13 +155,14 @@ def recover(source, output):
     try:
         if previous < 4000:
             sys.setrecursionlimit(4000)
-        from .vendor.moonveil_vm import stages, detect, vmhandlers, layout, classifier, vmdecode, lift, structure
-        from .vendor.moonveil_vm.lemit import b_fn
-        from .vendor.moonveil_vm.luai import scope_type, luatable
-        from tree_sitter import Language as language, Parser as parser_value
-        import tree_sitter_luau
+        from .vmcode import compile as compile_source
+        from . import vmfront as stages, vmtrace as vmhandlers, vmlayout as layout, vmimage as vmdecode, vmclassify as classifier
+        from .luaemit import b_fn
+        from .luaruntime import scope_type, luatable
+        from .luafront import valid
         info['status'] = 'blocked'
         tree, string_decoder, b64 = stages.front(source)
+        from . import vmrecognize as detect
         des = detect.find_deserializer(tree)
         info.update(string_decoder=string_decoder, base64_decoder=b64, deserializer=des)
         if not des:
@@ -244,12 +245,10 @@ def recover(source, output):
         if bad or unknown or operand_errors:
             info['blocked_by'] = 'unresolved instruction semantics, jump targets, or operand bounds'
             return info
-        lift.stats_value.update(functions=0, gotos=0, instructions=0)
-        lift.cache_value.clear()
-        lifted = lift.lift(root)
-        candidate, labels = structure.fix(lifted)
-        info.update(unstructured_labels=labels, lifter_stats=dict(lift.stats_value))
-        syntax = not parser_value(language(tree_sitter_luau.language())).parse(candidate.encode()).root_node.has_error
+        candidate, statistics = compile_source(root)
+        labels = 0
+        info.update(unstructured_labels=labels, lifter_stats=statistics)
+        syntax = valid(candidate)
         info['candidate_syntax_valid'] = syntax
         if not syntax:
             info['blocked_by'] = 'lifted output is not syntactically valid Luau'

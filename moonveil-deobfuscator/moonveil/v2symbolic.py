@@ -12,8 +12,8 @@ class symbol:
     returns: int | None = None
 
 def compile_entry(it, entry, code_tables):
-    from .vendor.moonveil_vm.luai import scope_type, luatable, luafunction, truthy
-    from .vendor.moonveil_vm.strdec import lua
+    from .luaruntime import scope_type, luatable, luafunction, truthy
+    from .luastring import lua
     events = []
     reads = {id(t): [] for t in code_tables}
     by_id = {id(t): t for t in code_tables}
@@ -140,7 +140,7 @@ def compile_entry(it, entry, code_tables):
                 it.block(st[2], scope_type(scope))
             return
         if st[0] == 'while':
-            from .vendor.moonveil_vm.luai import breakex, continueex
+            from .luaruntime import breakex, continueex
             while True:
                 value = it.ev(st[1], scope)
                 if isinstance(value, symbol):
@@ -155,7 +155,7 @@ def compile_entry(it, entry, code_tables):
                     break
             return
         if st[0] == 'repeat':
-            from .vendor.moonveil_vm.luai import breakex, continueex
+            from .luaruntime import breakex, continueex
             while True:
                 body_scope = scope_type(scope)
                 try:

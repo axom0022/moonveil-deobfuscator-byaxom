@@ -3,12 +3,12 @@ from pathlib import Path as path_value
 import json, sys, hashlib
 from moonveil.stagedvm import construct
 from moonveil.cffsource import recover as structure
-from moonveil.vendor.moonveil_vm.luai import luatable, scope_type, returnex, luafunction
-from moonveil.vendor.moonveil_vm.lparse import parse
+from moonveil.luaruntime import luatable, scope_type, returnex, luafunction
+from moonveil.luair import parse
 from moonveil.vm import bounded_interpreter
 from moonveil.v2helpers import install
 from moonveil.luatext import decode
-from moonveil.vendor.moonveil_vm.strdec import lua
+from moonveil.luastring import lua
 
 class host_type(luatable):
 

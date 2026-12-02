@@ -3,9 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path as path_value
 from moonveil.vm import repair_proto_layout, bounded_interpreter, lzss, vmlimit, recover
-from moonveil.vendor.moonveil_vm import vmdecode, classifier, strdec
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type
+from moonveil import vmclassify as classifier
+from moonveil import vmimage as vmdecode
+from moonveil import luastring as strdec
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type
 
 class vmtests(unittest.TestCase):
 
@@ -41,7 +43,7 @@ class vmtests(unittest.TestCase):
             self.assertEqual(profile['op_map'][42][0], 'UNKNOWN')
             self.assertFalse(profile['prefix_inferred'])
 
-    def test_vendor_byte_escapes_unambiguous(self):
+    def test_byte_escapes_unambiguous(self):
         raw = bytes([0, 49, 1, 50, 51, 255, 52])
         self.assertEqual(strdec.unlua(strdec.lua(raw)), raw)
 

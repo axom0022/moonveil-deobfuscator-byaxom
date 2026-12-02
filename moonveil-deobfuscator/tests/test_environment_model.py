@@ -159,7 +159,7 @@ class modelcaptureguardtests(unittest.TestCase):
     def exercise(self, mode):
         from unittest.mock import patch
         from types import SimpleNamespace as simplenamespace
-        from moonveil.vendor.moonveil_vm.luai import luafunction, scope_type
+        from moonveil.luaruntime import luafunction, scope_type
         it, c = bounded_interpreter()
         oldglobals = dict(it.g_value.h)
         keycode = table()

@@ -2,8 +2,8 @@ import unittest
 from moonveil.vm import bounded_interpreter
 from moonveil.v2cfg import snapshot, stepper_type, unsupported
 from moonveil.v2normalize import propose
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, luatable
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, luatable
 vm = "function()\n local regs={};local pc=1\n while true do\n  local ins=code[pc]\n  if ins.op==1 then code[3].value='plain';ins.op=2;pc=3\n  elseif ins.op==2 then pc=3\n  elseif ins.op==3 then regs[1]=ins.value;return\n  else return end\n end\nend"
 
 def setup(source=vm, aux_empty=True):

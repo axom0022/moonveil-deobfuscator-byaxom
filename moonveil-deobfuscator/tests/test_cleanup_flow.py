@@ -1,8 +1,8 @@
 import unittest
 from moonveil.sourcecleanup import cleanup
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.lemit import e_fn
-from moonveil.vendor.moonveil_vm.strdec import unlua
+from moonveil.luair import parse
+from moonveil.luaemit import e_fn
+from moonveil.luastring import unlua
 from test_sourcecleanup import evaluate
 
 class flowcleanuptests(unittest.TestCase):
@@ -73,11 +73,11 @@ class flowcleanuptests(unittest.TestCase):
 
     def test_emitter_preserves_power_associativity(self):
         for source in ('return (2^3)^2', 'return 2^(3^2)'):
-            from moonveil.vendor.moonveil_vm.lemit import b_fn
+            from moonveil.luaemit import b_fn
             self.assertEqual(evaluate(source), evaluate(b_fn(parse(source))))
 
     def test_emitter_nested_unary_minus(self):
-        from moonveil.vendor.moonveil_vm.lemit import b_fn
+        from moonveil.luaemit import b_fn
         source = 'local a=2; return - -a'
         self.assertEqual(evaluate(source), evaluate(b_fn(parse(source))))
 

@@ -1,6 +1,20 @@
 from builtins import UnicodeDecodeError as unicodedecodeerror, UnicodeError as unicodeerror, ValueError as valueerror
 import re, unicodedata
-from .vendor.moonveil_vm.strdec import lua as escaped
+def escaped(data):
+    if not isinstance(data, bytes):
+        raise valueerror('Lua byte literal requires bytes')
+    pieces = ["'"]
+    named = {10: '\\n', 13: '\\r', 9: '\\t', 39: "\\'", 92: '\\\\'}
+    for byte in data:
+        if byte in named:
+            pieces.append(named[byte])
+        elif 32 <= byte <= 126:
+            pieces.append(chr(byte))
+        else:
+            pieces.append('\\' + str(byte).zfill(3))
+    pieces.append("'")
+    return ''.join(pieces)
+
 
 def decode(token):
     if token.startswith('['):

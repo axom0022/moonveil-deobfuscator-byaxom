@@ -9,8 +9,8 @@ from moonveil.v2source import emit
 from moonveil.stagedvm import construct, code_tables, recover
 from moonveil.sourcecleanup import cleanup
 from moonveil.exportsource import render
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, luatable, luafunction, returnex
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, luatable, luafunction, returnex
 
 def setup(source):
     it, _ = bounded_interpreter()

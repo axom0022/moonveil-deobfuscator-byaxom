@@ -1,5 +1,5 @@
 import math
-from .vendor.moonveil_vm.luai import luatable
+from .luaruntime import luatable
 from .v2cfg import unsupported
 
 def table(**fields):

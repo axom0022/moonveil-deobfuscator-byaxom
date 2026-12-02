@@ -1,10 +1,10 @@
 from dataclasses import dataclass
 from copy import deepcopy
-import re
+import re, struct
 from .v2cfg import stepper_type, registers_type, expr_type, unsupported, snapshot, literal
-from .vendor.moonveil_vm.luai import luatable, luafunction
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.lemit import b_fn, e_fn
+from .luaruntime import luatable, luafunction, scope_type
+from .luair import parse
+from .luaemit import b_fn, e_fn
 
 def vector(function):
     matches = []
@@ -51,26 +51,37 @@ class argument_type:
 def frames_equal(left, right, skip_left, skip_right, seen=None):
     if id(left) in skip_left or id(right) in skip_right:
         return id(left) in skip_left and id(right) in skip_right and (skip_left[id(left)] == skip_right[id(right)])
-    if left is right:
-        return True
     if type(left) is not type(right):
         return False
+    if type(left) in (luatable, luafunction, scope_type, list):
+        seen = ({}, {}) if seen is None else seen
+        forward, reverse = seen
+        a, b = id(left), id(right)
+        if a in forward or b in reverse:
+            return forward.get(a) == b and reverse.get(b) == a
+        forward[a] = b
+        reverse[b] = a
+    if left is right:
+        return True
+    if type(left) is float:
+        return struct.pack('>d', left) == struct.pack('>d', right)
     if type(left) in (bytes, bool, int, float, type(None)):
         return left == right
     if type(left) is luatable:
-        seen = set() if seen is None else seen
-        pair = (id(left), id(right))
-        if pair in seen:
-            return True
-        seen.add(pair)
         return set(left.h) == set(right.h) and frames_equal(left.mt, right.mt, skip_left, skip_right, seen) and all((frames_equal(left.h[k], right.h[k], skip_left, skip_right, seen) for k in left.h))
+    if type(left) is list:
+        return len(left) == len(right) and all(frames_equal(a, b, skip_left, skip_right, seen) for a, b in zip(left, right))
+    if type(left) is scope_type:
+        return set(left.v) == set(right.v) and frames_equal(left.p, right.p, skip_left, skip_right, seen) and all(frames_equal(left.v[k], right.v[k], skip_left, skip_right, seen) for k in left.v)
+    if type(left) is luafunction:
+        return left.body is right.body and left.ps == right.ps and left.va == right.va and left.interp is right.interp and frames_equal(left.sc, right.sc, skip_left, skip_right, seen)
     return False
 
 def signature(it, function, tables, baseline):
     samples = []
     for size in (65, 66):
         snap = snapshot(it, function, tables, arguments=[argument_type(n) for n in range(1, size + 1)])
-        if snap['code'] is not baseline['code'] or snap['function'] is not baseline['function']:
+        if snap['code'] is not baseline['code'] or snap['function'].body is not baseline['function'].body or snap['function'].ps != baseline['function'].ps or snap['function'].va != baseline['function'].va:
             raise unsupported('argument-dependent instruction image or dispatcher closure')
         regs = snap['registers']
         mapping = {}
@@ -101,6 +112,8 @@ def signature(it, function, tables, baseline):
         raise unsupported('argument-dependent fixed frame')
     if any((not frames_equal(a['scope'].v[k], b['scope'].v[k], {id(a['registers']): 'registers', id(va): 'varargs'}, {id(b['registers']): 'registers', id(vb): 'varargs'}) for k in a['scope'].v)):
         raise unsupported('argument-dependent initializer state outside the vararg frame')
+    if not frames_equal(a['function'], b['function'], {id(a['registers']): 'registers', id(va): 'varargs'}, {id(b['registers']): 'registers', id(vb): 'varargs'}):
+        raise unsupported('argument-dependent dispatcher capture state')
     keys = [k for k, v in a['scope'].v.items() if v is va]
     if len(keys) != 1 or set(baseline['scope'].v) != set(a['scope'].v):
         raise unsupported('zero-argument frame layout mismatch')
@@ -115,6 +128,8 @@ def signature(it, function, tables, baseline):
         raise unsupported('zero/nonzero argument-dependent initializer state')
     if baseline['registers'].h:
         raise unsupported('nonempty zero-argument register initializer')
+    if not frames_equal(baseline['function'], a['function'], {id(baseline['registers']): 'registers', id(empty): 'varargs'}, {id(a['registers']): 'registers', id(va): 'varargs'}):
+        raise unsupported('zero/nonzero-argument dispatcher capture mismatch')
     return {str(k): v for k, v in ma.items()}
 
 def flow_nodes(flow):
@@ -259,8 +274,9 @@ def recover(it, entry, tables):
     first = recover_cfg(it, entry, tables, stepper_factory=stepper)
     if first['discovery_errors']:
         raise unsupported('capture discovery errors')
-    if any((p.get('normalization') for p in first['prototypes'])):
-        raise unsupported('capture lifting with mutable instruction normalization')
+    if any(not r.get('dominance_verified') for p in first['prototypes'] for r in p.get('normalization', [])):
+        raise unsupported('capture lifting requires verified normalization dominance')
+    normalized = {p['_code_identity']: p.get('normalization', []) for p in first['prototypes']}
     if len(context['layouts']) != 1:
         raise unsupported('capture-cell layout is not unique')
     context['layout'] = next(iter(context['layouts']))
@@ -283,6 +299,8 @@ def recover(it, entry, tables):
         raise unsupported('capture-aware prototype set changed')
     for proto in result['prototypes']:
         key = proto.pop('_code_identity')
+        if proto.get('normalization', []) != normalized[key] or any(not r.get('dominance_verified') for r in proto.get('normalization', [])):
+            raise unsupported('capture-aware normalization is not reproducible')
         proto['capture_count'] = context['capture_counts'][key]
         proto['capture_registers'] = sorted(context['slots'][key])
         proto['parameter_registers'] = parameters[key]

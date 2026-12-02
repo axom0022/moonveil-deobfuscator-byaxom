@@ -1,8 +1,8 @@
 from builtins import BaseException as baseexception, Exception as exception, StopIteration as stopiteration, ValueError as valueerror
 import copy, hashlib, itertools, json, re
 from pathlib import Path as path_value
-from .vendor.moonveil_vm.luai import luatable, luafunction
-from .vendor.moonveil_vm.lparse import parse
+from .luaruntime import luatable, luafunction
+from .luair import parse
 from .luatext import decode
 from .v2cfg import stepper_type, snapshot, recover_cfg, render_cfg, unsupported, safe_globals
 from .vm import lua_table_to_json

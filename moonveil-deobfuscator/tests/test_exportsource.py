@@ -5,9 +5,9 @@ from unittest.mock import patch
 from moonveil.exportsource import banner, render, filename, export_recovered, check_source, validate_locals
 from moonveil.pretty import block
 from moonveil.sourcecleanup import walk
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex
-from moonveil.vendor.moonveil_vm.strdec import lua
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, returnex
+from moonveil.luastring import lua
 from moonveil.luatext import decode
 from moonveil.vm import bounded_interpreter
 

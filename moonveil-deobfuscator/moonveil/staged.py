@@ -82,11 +82,11 @@ def environment_key(root):
     return None
 
 def capture(tree, it, scope, b64, des, alias, outer, fields, keys, profile, output):
-    from .vendor.moonveil_vm import vmdecode, lift, structure
-    from .vendor.moonveil_vm.luai import luatable, returnex
+    from .vmcode import compile as compile_source
+    from . import vmimage as vmdecode
+    from .luaruntime import luatable, returnex
     from .vm import lua_table_to_json, vmlimit
-    from tree_sitter import Language as language, Parser as parser_value
-    import tree_sitter_luau
+    from .luafront import valid
     output = path_value(output)
     result = {'status': 'not_applicable', 'recovery_complete': False, 'artifacts': [], 'native_runtime_used': False, 'payload_executed': False, 'environment_assumptions': ['game and Enum are absent while deriving the key prefix.', 'Remaining debug-based environment checks are assumed to pass; this is not proven.', 'A structurally valid decrypted image does not prove recovered-source equivalence.']}
     allowed = {'GETUPVAL', 'LOADK', 'MOVE', 'CALL', 'NEWTABLE', 'GETVARARGS', 'RETURN'}
@@ -171,10 +171,9 @@ def capture(tree, it, scope, b64, des, alias, outer, fields, keys, profile, outp
         if bad or unknown or errors or root.get('nups'):
             result['blocked_by'] = 'inner image has unresolved semantics, operands, jumps or captures'
             return result
-        lift.stats_value.update(functions=0, gotos=0, instructions=0)
-        lift.cache_value.clear()
-        code, labels = structure.fix(lift.lift(root))
-        syntax = not parser_value(language(tree_sitter_luau.language())).parse(code.encode()).root_node.has_error
+        code, _ = compile_source(root)
+        labels = 0
+        syntax = valid(code)
         result.update(candidate_syntax_valid=syntax, unstructured_labels=labels)
         if syntax and (not labels):
             filename = 'inner-candidate.lua'

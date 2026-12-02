@@ -1,7 +1,7 @@
 from builtins import Exception as exception, TypeError as typeerror, ValueError as valueerror
 from dataclasses import dataclass
 import math
-from luaparser import astnodes as n_value
+from . import luaast as n_value
 
 class unsupported(exception):
     pass
@@ -83,7 +83,7 @@ def key(x):
 
 def constant_bytes(node):
     raw = node.raw
-    if node.delimiter == n_value.StringDelimiter.DOUBLE_SQUARE:
+    if node.delimiter == n_value.stringdelimiter.double_square:
         raw = raw.replace('\r\n', '\n').replace('\r', '\n')
         if raw.startswith('\n'):
             raw = raw[1:]
@@ -171,99 +171,99 @@ class evaluator:
             branch = n.args[1] if truth(first(self.expr(n.args[0], env))) else n.args[2]
             return first(self.expr(branch, env))
         t = type(n).__name__
-        if t == 'Number':
+        if t == 'number':
             return n.n
-        if t == 'String':
+        if t == 'string':
             return constant_bytes(n)
-        if t == 'TrueExpr':
+        if t == 'trueexpr':
             return True
-        if t == 'FalseExpr':
+        if t == 'falseexpr':
             return False
-        if t == 'Nil':
+        if t == 'nil':
             return None
-        if t == 'Name':
+        if t == 'name':
             return env.get(n.id)
-        if t in ('Dots', 'Varargs'):
+        if t in ('dots', 'varargs'):
             return multi_type(env.get('...'))
-        if t == 'Index':
-            idx = n.idx.id if n.notation == n_value.IndexNotation.DOT else first(self.expr(n.idx, env))
+        if t == 'index':
+            idx = n.idx.id if n.notation == n_value.indexnotation.dot else first(self.expr(n.idx, env))
             return self.index(first(self.expr(n.value, env)), idx)
-        if t in ('AnonymousFunction', 'Function', 'LocalFunction'):
+        if t in ('anonymousfunction', 'function', 'localfunction'):
             return closure_type(n, env)
-        if t == 'Table':
+        if t == 'table':
             tab = table_type()
             i = 1
             for f in n.fields:
                 if f.key is None:
                     k = i
                     i += 1
-                elif isinstance(f.key, n_value.Name) and (not f.between_brackets):
+                elif isinstance(f.key, n_value.name) and (not f.between_brackets):
                     k = f.key.id
                 else:
                     k = key(first(self.expr(f.key, env)))
                 tab[k] = first(self.expr(f.value, env))
             return tab
-        if t == 'AndLoOp':
+        if t == 'andloop':
             a = first(self.expr(n.left, env))
             return first(self.expr(n.right, env)) if truth(a) else a
-        if t == 'OrLoOp':
+        if t == 'orloop':
             a = first(self.expr(n.left, env))
             return a if truth(a) else first(self.expr(n.right, env))
-        if t in ('UMinusOp', 'ULNotOp', 'ULengthOP', 'UBNotOp'):
+        if t in ('uminusop', 'ulnotop', 'ulengthop', 'ubnotop'):
             a = first(self.expr(n.operand, env))
-            if t == 'UMinusOp':
+            if t == 'uminusop':
                 return -a
-            if t == 'ULNotOp':
+            if t == 'ulnotop':
                 return not truth(a)
-            if t == 'UBNotOp':
+            if t == 'ubnotop':
                 return ~int(a)
             return a.length() if isinstance(a, table_type) else len(a)
         if hasattr(n, 'left') and hasattr(n, 'right'):
             a, b = (first(self.expr(n.left, env)), first(self.expr(n.right, env)))
-            if t == 'AddOp':
+            if t == 'addop':
                 return a + b
-            if t == 'SubOp':
+            if t == 'subop':
                 return a - b
-            if t == 'MultOp':
+            if t == 'multop':
                 return a * b
-            if t == 'FloatDivOp':
+            if t == 'floatdivop':
                 return a / b
-            if t == 'FloorDivOp':
+            if t == 'floordivop':
                 return a // b
-            if t == 'ModOp':
+            if t == 'modop':
                 return a % b
-            if t == 'ExpoOp':
+            if t == 'expoop':
                 if abs(b) > 1024:
                     raise limit_type('exponent too large')
                 return a ** b
-            if t == 'EqToOp':
+            if t == 'eqtoop':
                 return a == b
-            if t == 'NotEqToOp':
+            if t == 'noteqtoop':
                 return a != b
-            if t == 'LessThanOp':
+            if t == 'lessthanop':
                 return a < b
-            if t == 'LessOrEqThanOp':
+            if t == 'lessoreqthanop':
                 return a <= b
-            if t == 'GreaterThanOp':
+            if t == 'greaterthanop':
                 return a > b
-            if t == 'GreaterOrEqThanOp':
+            if t == 'greateroreqthanop':
                 return a >= b
-            if t == 'Concat':
+            if t == 'concat':
                 v = string(a) + string(b)
                 if len(v) > 4000000:
                     raise limit_type('string limit')
                 return v
-            if t == 'BAndOp':
+            if t == 'bandop':
                 return int(a) & int(b)
-            if t == 'BOrOp':
+            if t == 'borop':
                 return int(a) | int(b)
-            if t == 'BXorOp':
+            if t == 'bxorop':
                 return int(a) ^ int(b)
-        if t == 'Call':
+        if t == 'call':
             if self.no_calls:
                 raise stopcall('stopped before helper invocation')
             return self.call(first(self.expr(n.func, env)), self.exprs(n.args, env))
-        if t == 'Invoke':
+        if t == 'invoke':
             if self.no_calls:
                 raise stopcall('stopped before helper invocation')
             obj = first(self.expr(n.source, env))
@@ -272,11 +272,11 @@ class evaluator:
         raise unsupported('unsupported expression ' + t)
 
     def assign(self, n, v, env, local=False):
-        if isinstance(n, n_value.Name):
+        if isinstance(n, n_value.name):
             env.put(n.id, v, local)
-        elif isinstance(n, n_value.Index):
+        elif isinstance(n, n_value.index):
             obj = first(self.expr(n.value, env))
-            idx = n.idx.id if n.notation == n_value.IndexNotation.DOT else key(first(self.expr(n.idx, env)))
+            idx = n.idx.id if n.notation == n_value.indexnotation.dot else key(first(self.expr(n.idx, env)))
             if not isinstance(obj, table_type):
                 raise unsupported('write outside constant table')
             obj[idx] = v
@@ -295,13 +295,13 @@ class evaluator:
         if getattr(n, '_compound_op', None):
             target = n.targets[0]
             op = n._compound_op
-            if isinstance(target, n_value.Name):
+            if isinstance(target, n_value.name):
                 old = env.get(target.id)
                 obj = None
                 idx = target.id
-            elif isinstance(target, n_value.Index):
+            elif isinstance(target, n_value.index):
                 obj = first(self.expr(target.value, env))
-                idx = target.idx.id if target.notation == n_value.IndexNotation.DOT else key(first(self.expr(target.idx, env)))
+                idx = target.idx.id if target.notation == n_value.indexnotation.dot else key(first(self.expr(target.idx, env)))
                 if not isinstance(obj, table_type):
                     raise unsupported('compound write outside constant table')
                 old = obj.get(idx)
@@ -334,19 +334,19 @@ class evaluator:
                 env.put(idx, value)
             else:
                 obj[idx] = value
-        elif t in ('Assign', 'LocalAssign'):
+        elif t in ('assign', 'localassign'):
             vals = self.exprs(n.values, env)
             for i, k in enumerate(n.targets):
-                self.assign(k, vals[i] if i < len(vals) else None, env, t == 'LocalAssign')
-        elif t in ('If', 'ElseIf'):
+                self.assign(k, vals[i] if i < len(vals) else None, env, t == 'localassign')
+        elif t in ('ifnode', 'elseif'):
             if truth(first(self.expr(n.test, env))):
                 self.block(n.body, env)
             elif n.orelse:
-                if isinstance(n.orelse, n_value.Block):
+                if isinstance(n.orelse, n_value.block):
                     self.block(n.orelse, env)
                 else:
                     self.stmt(n.orelse, env)
-        elif t == 'While':
+        elif t == 'whileloop':
             while truth(first(self.expr(n.test, env))):
                 self.tick()
                 try:
@@ -355,7 +355,7 @@ class evaluator:
                     break
                 except continue_type:
                     pass
-        elif t == 'Repeat':
+        elif t == 'repeatloop':
             while True:
                 self.tick()
                 try:
@@ -366,7 +366,7 @@ class evaluator:
                     pass
                 if truth(first(self.expr(n.test, env))):
                     break
-        elif t == 'Fornum':
+        elif t == 'fornum':
             a, b = (first(self.expr(n.start, env)), first(self.expr(n.stop, env)))
             step = n.step if isinstance(n.step, (int, float)) else first(self.expr(n.step, env)) if n.step else 1
             if step == 0:
@@ -382,19 +382,19 @@ class evaluator:
                 except continue_type:
                     pass
                 i += step
-        elif t == 'Return':
+        elif t == 'returnnode':
             raise return_type(self.exprs(n.values, env))
-        elif t == 'Break':
+        elif t == 'breaknode':
             raise break_type()
-        elif t in ('Call', 'Invoke'):
+        elif t in ('call', 'invoke'):
             self.expr(n, env)
-        elif t in ('LocalFunction', 'Function'):
-            if not isinstance(n.name, n_value.Name):
+        elif t in ('localfunction', 'function'):
+            if not isinstance(n.name, n_value.name):
                 raise unsupported('complex function definition')
-            env.put(n.name.id, closure_type(n, env), t == 'LocalFunction')
-        elif t == 'Do':
+            env.put(n.name.id, closure_type(n, env), t == 'localfunction')
+        elif t == 'donode':
             self.block(n.body, env)
-        elif t == 'SemiColon':
+        elif t == 'semicolon':
             pass
         else:
             raise unsupported('unsupported statement ' + t)
@@ -412,7 +412,7 @@ class evaluator:
         env = env_type(fn.env)
         i = 0
         for arg in fn.node.args:
-            if isinstance(arg, (n_value.Varargs, n_value.Dots)):
+            if isinstance(arg, (n_value.varargs, n_value.dots)):
                 env.data['...'] = args[i:]
                 break
             env.data[arg.id] = args[i] if i < len(args) else None

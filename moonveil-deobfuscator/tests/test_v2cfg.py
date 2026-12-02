@@ -7,8 +7,8 @@ from moonveil.v2keys import literal_returns
 from moonveil.v2const import optimize
 from moonveil.v2structure import structure, structureerror
 from moonveil.v2source import emit
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, luatable, returnex, truthy
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, luatable, returnex, truthy
 vm = 'function()\n local regs={}\n local pc=1\n while true do\n  local ins=code[pc]\n  if ins.op==1 then\n   if regs[1] then pc=3 else pc=2 end\n  elseif ins.op==2 then\n   regs[1]=false;regs[2]=7;pc=pc+1\n  elseif ins.op==3 then\n   local old=regs[1]\n   regs[1]=old+1\n   if old+1<regs[2] then pc=1 else pc=2 end\n  elseif ins.op==4 then\n   local t={};regs[1]=t;regs[2]=t;t[1]=5;pc=2\n  elseif ins.op==5 then\n   print("not executed");pc=2\n  elseif ins.op==6 then\n   ins.op=2\n  elseif ins.op==7 then\n   code[2].op=2;ins.op=10;pc=2\n  elseif ins.op==8 then\n   code[2].op=regs[1];pc=2\n  elseif ins.op==9 then\n   regs[1]=1;code[2].op=2;pc=2\n  elseif ins.op==10 then pc=pc+1\n  elseif ins.op==11 then code[2].op=2;pc=2\n  elseif ins.op==12 then code[3].op=2;ins.op=10;pc=2\n  elseif ins.op==13 then code[2].op=2;ins.op=2;pc=2\n  else return end\n end\nend'
 
 def fixture(op):

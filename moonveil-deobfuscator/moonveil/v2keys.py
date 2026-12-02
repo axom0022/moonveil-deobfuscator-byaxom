@@ -1,8 +1,8 @@
 from builtins import Exception as exception, OverflowError as overflowerror, TypeError as typeerror, ValueError as valueerror, ZeroDivisionError as zerodivisionerror
 from collections import deque
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.strdec import unlua
-from .vendor.moonveil_vm.luai import truthy
+from .luair import parse
+from .luastring import unlua
+from .luaruntime import truthy
 
 class unknown_type:
     pass

@@ -1,8 +1,8 @@
 from builtins import ArithmeticError as arithmeticerror, Exception as exception, OverflowError as overflowerror, SystemExit as systemexit, ValueError as valueerror
 import math, re
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.lemit import b_fn, pyval
-from .vendor.moonveil_vm.strdec import lua
+from .luair import parse
+from .luaemit import b_fn, pyval
+from .luastring import lua
 from .luatext import decode as unlua
 
 def walk(n):
@@ -450,10 +450,9 @@ def cleanup(source, *, standard_globals=None):
     from .luatext import readable
     tree, stats['readable_string_literals'] = readable(rename(tree))
     text = b_fn(tree)
-    from tree_sitter import Language as language, Parser as parser_value
-    import tree_sitter_luau
-    if parser_value(language(tree_sitter_luau.language())).parse(text.encode()).root_node.has_error:
-        raise valueerror('cleaned Lua failed independent syntax check')
+    from .luafront import valid
+    if not valid(text):
+        raise valueerror('cleaned Lua failed project syntax check')
     header = []
     for line in source.splitlines():
         if line.startswith('--') and (not re.match('--\\[=*\\[', line)):

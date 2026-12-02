@@ -1,6 +1,6 @@
 from builtins import OverflowError as overflowerror, ValueError as valueerror
 from .childreadable import names, changed, walk
-from .vendor.moonveil_vm.lemit import pyval
+from .luaemit import pyval
 
 def un(e):
     while isinstance(e, tuple) and e and (e[0] == 'paren'):

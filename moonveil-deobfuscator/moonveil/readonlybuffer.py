@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 import math, struct
-from .vendor.moonveil_vm.luai import luatable, luaerror
+from .luaruntime import luatable, luaerror
 
 @dataclass(frozen=True, eq=False)
 class buffer:

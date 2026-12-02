@@ -6,8 +6,8 @@ from moonveil.vm import bounded_interpreter
 from moonveil.v2 import dereference, code_tables, recover
 from moonveil.v2helpers import install
 from moonveil.v2symbolic import compile_entry, symbol
-from moonveil.vendor.moonveil_vm.luai import luatable, scope_type
-from moonveil.vendor.moonveil_vm.lparse import parse
+from moonveil.luaruntime import luatable, scope_type
+from moonveil.luair import parse
 from moonveil.fastdecode import bits_value, byte_value
 
 class v2helpertests(unittest.TestCase):

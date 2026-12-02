@@ -3,8 +3,8 @@ import re
 from .vm import vmlimit
 
 def install(it):
-    from .vendor.moonveil_vm.luai import luafunction, luatable
-    from .vendor.moonveil_vm.lemit import e_fn
+    from .luaruntime import luafunction, luatable
+    from .luaemit import e_fn
     from .pure import env_type, table_type, builtin_type, closure_type, unsupported
     from .fastdecode import gsub as fast_gsub
     from .syntax import parse

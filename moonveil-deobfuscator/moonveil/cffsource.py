@@ -1,8 +1,8 @@
 from builtins import ArithmeticError as arithmeticerror, TypeError as typeerror, UnicodeError as unicodeerror, ValueError as valueerror
 from collections import Counter as counter_value
 from .sourcecleanup import resolver_type, walk, names, scalar, cleanup
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.lemit import b_fn, e_fn
+from .luair import parse
+from .luaemit import b_fn, e_fn
 from .v2structure import structure, structureerror
 
 class refused(valueerror):
@@ -24,7 +24,7 @@ def recover(source):
         t = e[0]
         try:
             if t == 'num':
-                from .vendor.moonveil_vm.lemit import pyval
+                from .luaemit import pyval
                 v = float(pyval(e[1]) if isinstance(e[1], str) else e[1])
             elif t == 'paren':
                 return numeric(e[1])

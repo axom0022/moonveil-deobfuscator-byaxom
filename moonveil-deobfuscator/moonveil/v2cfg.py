@@ -3,9 +3,9 @@ from dataclasses import dataclass
 from collections import Counter as counter_value
 import re
 from .vm import vmlimit
-from .vendor.moonveil_vm.luai import scope_type, luatable, luafunction, returnex, breakex, continueex, truthy
-from .vendor.moonveil_vm.strdec import lua
-from .vendor.moonveil_vm.lemit import e_fn, b_fn
+from .luaruntime import scope_type, luatable, luafunction, returnex, breakex, continueex, truthy
+from .luastring import lua
+from .luaemit import e_fn, b_fn
 safe_globals = {'string', 'table', 'bit32', 'math', 'buffer', 'coroutine', 'type', 'select', 'setmetatable', 'getmetatable', 'pairs', 'ipairs', 'error', 'assert', 'tonumber', 'tostring', 'pcall', 'next', 'unpack', 'getfenv'}
 
 class unsupported(exception):
@@ -93,8 +93,12 @@ def literal(v):
     if isinstance(v, bytes):
         return lua(v)
     if isinstance(v, (int, float)):
-        if v != v or v in (float('inf'), float('-inf')):
-            raise unsupported('nonfinite constant')
+        if v != v:
+            raise unsupported('nonfinite constant with unspecified NaN representation')
+        if v == float('inf'):
+            return '(1/0)'
+        if v == float('-inf'):
+            return '(-1/0)'
         return str(v)
     if isinstance(v, registers_type):
         return v.name
@@ -180,7 +184,7 @@ def snapshot(it, entry, tables, *, arguments=()):
                     if not isinstance(obj, luatable) or obj.mt is not None:
                         raise unsupported('non-plain indexed dispatcher frame')
                     if keyexpr[0] == 'num':
-                        from .vendor.moonveil_vm.lemit import pyval
+                        from .luaemit import pyval
                         key = pyval(keyexpr[1]) if isinstance(keyexpr[1], str) else keyexpr[1]
                     elif keyexpr[0] == 'str':
                         from .luatext import decode
@@ -606,6 +610,17 @@ class stepper_type:
         return result
 
     def is_recursive_unpack(self, fn):
+        if not isinstance(fn, luafunction) or fn.va or len(fn.ps) != 3:
+            return False
+        cache = getattr(self, 'unpack_proofs', None)
+        if cache is None:
+            cache = self.unpack_proofs = {}
+        if id(fn) not in cache:
+            from .helperproof import range_unpack
+            cache[id(fn)] = (fn, self.canonical_unpack(fn) or range_unpack(self.it, fn))
+        return cache[id(fn)][1]
+
+    def canonical_unpack(self, fn):
         if not isinstance(fn, luafunction) or len(fn.ps) != 3 or len(fn.body) != 2:
             return False
         a, b, c = [('name', n) for n in fn.ps]
@@ -915,7 +930,7 @@ class stepper_type:
         def frame_value(expr):
             if expr[0] == 'name':
                 return sc.v[expr[1]]
-            from .vendor.moonveil_vm.lemit import pyval
+            from .luaemit import pyval
             from .luatext import decode
             obj = frame_value(expr[1])
             k = expr[2]
@@ -924,7 +939,7 @@ class stepper_type:
         if pc_expr[0] == 'name':
             sc.v[pc_expr[1]] = pc
         else:
-            from .vendor.moonveil_vm.lemit import pyval
+            from .luaemit import pyval
             from .luatext import decode
             key = pc_expr[2]
             key = (pyval(key[1]) if isinstance(key[1], str) else key[1]) if key[0] == 'num' else decode(key[1])

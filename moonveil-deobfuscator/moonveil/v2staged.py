@@ -11,7 +11,7 @@ extended_total = 100000000
 
 def capture(it, entry, tables, cfg, output, counter, *, max_attempts=20):
     from .v2 import capture_values, code_tables
-    from .vendor.moonveil_vm.luai import luatable
+    from .luaruntime import luatable
     output = path_value(output)
     result = {'status': 'not_applicable', 'recovery_complete': False, 'attempts': [], 'images': [], 'artifacts': [], 'host_api_calls_executed': 0, 'limitations': ['Literal key enumeration explores possible CFG returns, not actual environment semantics.', 'A nonempty structural decode is a key hypothesis, not proof of the intended environment or payload.', 'No constructed application entry or emitted source is executed by this stage.', 'Constructor attempts have separate short/extended budgets; probes and child CFG analyses are reported separately.']}
     keyset = set()

@@ -1,6 +1,6 @@
 import struct
 import unittest
-from luaparser import ast
+from moonveil import syntax as ast
 from moonveil.syntax import parse, to_source
 from moonveil.pure import evaluator, env_type, return_type, unsupported
 from moonveil.packing import unpack

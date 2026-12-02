@@ -4,22 +4,22 @@ import hashlib
 import json
 import re
 from pathlib import Path as path_value
-from luaparser import ast, astnodes as n_value
+from . import syntax as ast, luaast as n_value
 from .pure import evaluator, env_type, table_type, closure_type, multi_type, unsupported, stopcall, return_type, first, truth
-version_value = '0.17.0'
+version_value = '0.18.0'
 from .syntax import parse as parse_luau, to_source as luau_source
 
 def children(n):
-    if not isinstance(n, n_value.Node):
+    if not isinstance(n, n_value.node):
         return
     for k, v in vars(n).items():
         if k.startswith('_') or k == 'comments':
             continue
-        if isinstance(v, n_value.Node):
+        if isinstance(v, n_value.node):
             yield (k, None, v)
         elif isinstance(v, list):
             for i, x in enumerate(v):
-                if isinstance(x, n_value.Node):
+                if isinstance(x, n_value.node):
                     yield (k, i, x)
 
 def walk(n):
@@ -75,12 +75,12 @@ def normalize(s):
 
 def lua_string(data):
     raw = ''.join((chr(b) if 32 <= b < 127 and b not in (34, 92) else '\\"' if b == 34 else '\\\\' if b == 92 else '\\%03d' % b for b in data))
-    return n_value.String(s=data, raw=raw, delimiter=n_value.StringDelimiter.DOUBLE_QUOTE)
+    return n_value.string(s=data, raw=raw, delimiter=n_value.stringdelimiter.double_quote)
 
 def literal(n):
-    if isinstance(n, (n_value.String, n_value.Number, n_value.TrueExpr, n_value.FalseExpr, n_value.Nil)):
+    if isinstance(n, (n_value.string, n_value.number, n_value.trueexpr, n_value.falseexpr, n_value.nil)):
         return True
-    return type(n).__name__ == 'UMinusOp' and isinstance(n.operand, n_value.Number)
+    return type(n).__name__ == 'uminusop' and isinstance(n.operand, n_value.number)
 
 def serial(data):
     try:
@@ -91,10 +91,10 @@ def serial(data):
     return {'text': text, 'base64': base64.b64encode(data).decode(), 'length': len(data)}
 
 def object_model(tree, ev):
-    if len(tree.body.body) != 1 or not isinstance(tree.body.body[0], n_value.Return):
+    if len(tree.body.body) != 1 or not isinstance(tree.body.body[0], n_value.returnnode):
         raise unsupported('not a recognized table wrapper')
     vals = tree.body.body[0].values
-    if len(vals) != 1 or not isinstance(vals[0], n_value.Invoke) or (not isinstance(vals[0].source, n_value.Table)):
+    if len(vals) != 1 or not isinstance(vals[0], n_value.invoke) or (not isinstance(vals[0].source, n_value.table)):
         raise unsupported('not a recognized table wrapper')
     inv = vals[0]
     obj = table_type()
@@ -103,7 +103,7 @@ def object_model(tree, ev):
         if f.key is None:
             k = i
             i += 1
-        elif isinstance(f.key, n_value.Name):
+        elif isinstance(f.key, n_value.name):
             k = f.key.id
         else:
             k = first(ev.expr(f.key, ev.root))
@@ -111,7 +111,7 @@ def object_model(tree, ev):
             obj[k] = first(ev.expr(f.value, ev.root))
         except (unsupported, typeerror, valueerror, arithmeticerror):
             obj[k] = None
-    if inv.args and isinstance(inv.args[0], n_value.Table):
+    if inv.args and isinstance(inv.args[0], n_value.table):
         fn = obj.get(inv.func.id)
         if not isinstance(fn, closure_type):
             raise unsupported('missing permutation helper')
@@ -123,7 +123,7 @@ def object_model(tree, ev):
             pass
         finally:
             ev.no_calls = False
-        names = [f.value.s.decode() for f in inv.args[0].fields if isinstance(f.value, n_value.String)]
+        names = [f.value.s.decode() for f in inv.args[0].fields if isinstance(f.value, n_value.string)]
         if not names or not all((name in obj for name in names)):
             raise unsupported('incomplete field permutation')
     return (obj, inv)
@@ -131,10 +131,10 @@ def object_model(tree, ev):
 def initialize_decoders(obj, tree, ev):
     keys = []
     for n in walk(tree):
-        if not isinstance(n, n_value.Assign):
+        if not isinstance(n, n_value.assign):
             continue
         for target, value in zip(n.targets, n.values):
-            if not (isinstance(target, n_value.Index) and target.notation == n_value.IndexNotation.DOT and isinstance(target.value, n_value.Name) and isinstance(value, n_value.Invoke) and isinstance(value.source, n_value.Name)):
+            if not (isinstance(target, n_value.index) and target.notation == n_value.indexnotation.dot and isinstance(target.value, n_value.name) and isinstance(value, n_value.invoke) and isinstance(value.source, n_value.name)):
                 continue
             if target.value.id == value.source.id and target.idx.id == value.func.id and (not value.args):
                 if target.idx.id not in keys:
@@ -163,17 +163,17 @@ def decode_calls(tree, obj, ev, max_calls=3000):
     attempts = 0
     roots = set()
     for node in tree.body.body:
-        if isinstance(node, n_value.Return):
+        if isinstance(node, n_value.returnnode):
             for value in node.values:
-                if isinstance(value, n_value.Invoke) and isinstance(value.source, n_value.Table):
-                    roots.update((id(f.value) for f in value.source.fields if isinstance(f.value, n_value.AnonymousFunction)))
+                if isinstance(value, n_value.invoke) and isinstance(value.source, n_value.table):
+                    roots.update((id(f.value) for f in value.source.fields if isinstance(f.value, n_value.anonymousfunction)))
 
     def rewrite(n, context=None):
         nonlocal attempts
-        if isinstance(n, n_value.AnonymousFunction):
+        if isinstance(n, n_value.anonymousfunction):
             if id(n) in roots:
-                context = n.args[0].id if n.args and isinstance(n.args[0], n_value.Name) else None
-            elif any((isinstance(a, n_value.Name) and a.id == context for a in n.args)):
+                context = n.args[0].id if n.args and isinstance(n.args[0], n_value.name) else None
+            elif any((isinstance(a, n_value.name) and a.id == context for a in n.args)):
                 context = None
         for k, i, c in list(children(n)):
             v = rewrite(c, context)
@@ -183,10 +183,10 @@ def decode_calls(tree, obj, ev, max_calls=3000):
                 getattr(n, k)[i] = v
         method = None
         receiver = None
-        if isinstance(n, n_value.Call) and isinstance(n.func, n_value.Index) and isinstance(n.func.value, n_value.Name) and (n.func.notation == n_value.IndexNotation.DOT):
+        if isinstance(n, n_value.call) and isinstance(n.func, n_value.index) and isinstance(n.func.value, n_value.name) and (n.func.notation == n_value.indexnotation.dot):
             method = n.func.idx.id
             receiver = n.func.value.id
-        elif isinstance(n, n_value.Invoke) and isinstance(n.source, n_value.Name):
+        elif isinstance(n, n_value.invoke) and isinstance(n.source, n_value.name):
             method = n.func.id
             receiver = n.source.id
         if method and receiver == context and (context is not None) and n.args and all((literal(a) for a in n.args)) and (method in obj) and (attempts < max_calls):
@@ -201,20 +201,20 @@ def decode_calls(tree, obj, ev, max_calls=3000):
                     results.append({'method': method, 'expression': ast.to_lua_source(n)[:500], **serial(value)})
                     return lua_string(value)
                 if isinstance(value, (int, float)) and (not isinstance(value, bool)) and (abs(value) < 2 ** 53):
-                    return n_value.Number(n=value)
+                    return n_value.number(n=value)
             except (unsupported, typeerror, valueerror, arithmeticerror, keyerror, attributeerror, recursionerror) as e:
                 msg = type(e).__name__ + ': ' + str(e)[:160]
                 failures[msg] = failures.get(msg, 0) + 1
             finally:
                 ev.remaining = saved
-        if type(n).__name__ == 'OrLoOp' and isinstance(n.left, n_value.Index) and isinstance(n.right, (n_value.String, n_value.Number)):
+        if type(n).__name__ == 'orloop' and isinstance(n.left, n_value.index) and isinstance(n.right, (n_value.string, n_value.number)):
             receivers = {context} if context is not None else set()
             for receiver in receivers:
                 env = env_type(ev.root)
                 env.data[receiver] = obj
                 try:
                     v = first(ev.expr(n.left, env))
-                    if v == (n.right.s if isinstance(n.right, n_value.String) else n.right.n):
+                    if v == (n.right.s if isinstance(n.right, n_value.string) else n.right.n):
                         return n.right
                 except (unsupported, typeerror, valueerror, arithmeticerror, attributeerror):
                     pass
@@ -225,11 +225,11 @@ def unfold(fn, max_steps=500):
     if any((getattr(n, '_luau_continue', False) or getattr(n, '_compound_op', None) for n in walk(fn))):
         return None
     stmts = fn.body.body
-    loop_at = next((i for i, x in enumerate(stmts) if isinstance(x, (n_value.Repeat, n_value.While))), None)
+    loop_at = next((i for i, x in enumerate(stmts) if isinstance(x, (n_value.repeatloop, n_value.whileloop))), None)
     if loop_at is None or loop_at == 0:
         return None
     init = stmts[loop_at - 1]
-    if not (isinstance(init, n_value.Assign) and len(init.targets) == len(init.values) == 1 and isinstance(init.targets[0], n_value.Name) and literal(init.values[0])):
+    if not (isinstance(init, n_value.assign) and len(init.targets) == len(init.values) == 1 and isinstance(init.targets[0], n_value.name) and literal(init.values[0])):
         return None
     state = init.targets[0].id
     ev = evaluator(20000)
@@ -239,35 +239,35 @@ def unfold(fn, max_steps=500):
     ended = False
 
     def val(n):
-        if any((isinstance(x, n_value.Name) and x.id != state for x in walk(n))):
+        if any((isinstance(x, n_value.name) and x.id != state for x in walk(n))):
             raise unsupported('data-dependent dispatcher')
-        if any((isinstance(x, (n_value.Call, n_value.Invoke, n_value.Index)) for x in walk(n))):
+        if any((isinstance(x, (n_value.call, n_value.invoke, n_value.index)) for x in walk(n))):
             raise unsupported('nonconstant dispatcher')
         return first(ev.expr(n, env))
 
     def emit(block):
         nonlocal ended
         for st in block.body:
-            if isinstance(st, (n_value.If, n_value.ElseIf)):
+            if isinstance(st, (n_value.ifnode, n_value.elseif)):
                 b = st
                 while b is not None:
-                    if isinstance(b, n_value.Block):
+                    if isinstance(b, n_value.block):
                         emit(b)
                         break
                     if truth(val(b.test)):
                         emit(b.body)
                         break
                     b = b.orelse
-            elif isinstance(st, n_value.Assign) and any((isinstance(t, n_value.Name) and t.id == state for t in st.targets)):
+            elif isinstance(st, n_value.assign) and any((isinstance(t, n_value.name) and t.id == state for t in st.targets)):
                 if len(st.targets) != len(st.values):
                     raise unsupported('multiple returns in state assignment')
                 keep = []
                 new = None
                 for target, value in zip(st.targets, st.values):
-                    if isinstance(target, n_value.Name) and target.id == state:
+                    if isinstance(target, n_value.name) and target.id == state:
                         new = val(value)
                     else:
-                        if any((isinstance(x, n_value.Name) and x.id == state for x in walk(value))):
+                        if any((isinstance(x, n_value.name) and x.id == state for x in walk(value))):
                             raise unsupported('state-dependent data')
                         keep.append((target, value))
                 env.data[state] = new
@@ -276,14 +276,14 @@ def unfold(fn, max_steps=500):
                     newst.targets = [copy.deepcopy(t) for t, v in keep]
                     newst.values = [copy.deepcopy(v) for t, v in keep]
                     out.append(newst)
-            elif isinstance(st, n_value.Return):
+            elif isinstance(st, n_value.returnnode):
                 out.append(copy.deepcopy(st))
                 ended = True
                 return
             else:
-                if any((isinstance(x, n_value.Name) and x.id == state for x in walk(st))):
+                if any((isinstance(x, n_value.name) and x.id == state for x in walk(st))):
                     raise unsupported('state escapes')
-                if isinstance(st, (n_value.While, n_value.Repeat, n_value.Fornum, n_value.Forin, n_value.Break)):
+                if isinstance(st, (n_value.whileloop, n_value.repeatloop, n_value.fornum, n_value.forin, n_value.breaknode)):
                     raise unsupported('nested loop')
                 out.append(copy.deepcopy(st))
             if ended:
@@ -311,28 +311,28 @@ def unfold(fn, max_steps=500):
 
 def entry_candidate(obj, inv, tree):
     entry_name = None
-    if inv.args and len(inv.args) > 1 and isinstance(inv.args[1], n_value.String):
+    if inv.args and len(inv.args) > 1 and isinstance(inv.args[1], n_value.string):
         starter = obj.get(inv.args[1].s.decode())
         if isinstance(starter, closure_type):
             for n in starter.node.body.body:
-                if isinstance(n, n_value.Return) and len(n.values) == 1:
+                if isinstance(n, n_value.returnnode) and len(n.values) == 1:
                     call = n.values[0]
-                    if isinstance(call, n_value.Call) and isinstance(call.func, n_value.Invoke) and (not call.func.args):
+                    if isinstance(call, n_value.call) and isinstance(call.func, n_value.invoke) and (not call.func.args):
                         entry_name = call.func.func.id
     if not entry_name:
         return None
     entry = obj.get(entry_name)
     if not isinstance(entry, closure_type):
         return None
-    returns = [n for n in entry.node.body.body if isinstance(n, n_value.Return)]
-    if len(returns) != 1 or len(returns[0].values) != 1 or (not isinstance(returns[0].values[0], n_value.AnonymousFunction)):
+    returns = [n for n in entry.node.body.body if isinstance(n, n_value.returnnode)]
+    if len(returns) != 1 or len(returns[0].values) != 1 or (not isinstance(returns[0].values[0], n_value.anonymousfunction)):
         return None
     fn = unfold(returns[0].values[0])
     if fn is None:
         return None
-    if entry.node.args and isinstance(entry.node.args[0], n_value.Name):
+    if entry.node.args and isinstance(entry.node.args[0], n_value.name):
         receiver = entry.node.args[0].id
-        if any((isinstance(n, n_value.Name) and n.id == receiver for n in walk(fn))):
+        if any((isinstance(n, n_value.name) and n.id == receiver for n in walk(fn))):
             return None
     source = ast.to_lua_source(fn)
     return '-- Recovered entry candidate. Review before execution; not equivalence-proven.\nreturn (' + source + ')(...)\n'

@@ -1,6 +1,6 @@
 from builtins import Exception as exception, TypeError as typeerror, ValueError as valueerror
 from collections import deque
-from .vendor.moonveil_vm.lparse import parse
+from .luair import parse
 from .luatext import decode
 
 def infer(instructions):

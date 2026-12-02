@@ -1,6 +1,6 @@
 import base64
 import unittest
-from luaparser import ast
+from moonveil import syntax as ast
 from moonveil.fastdecode import bits_value, byte_value, gsub
 from moonveil.pure import evaluator, env_type, closure_type
 

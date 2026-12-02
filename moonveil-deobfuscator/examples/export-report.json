@@ -1,9 +1,9 @@
 {
-  "tool_version": "0.16.0",
+  "tool_version": "0.18.0",
   "inputs": 14,
   "readable_payload_candidates": 14,
   "equivalence_proven": false,
-  "scope_note": "The two blocked inputs were removed from the retained workspace, not fixed.",
+  "scope_note": "Retained fourteen readable candidates. The independently rewritten VM compiler changes the two v1.4.5 outputs. Candidate export and syntax checks do not establish equivalence or all-version support.",
   "files": [
     {
       "input": "2.0.12-beta/2b82cbb0937dffba.lua",
@@ -81,13 +81,20 @@
       "input": "v1.4.5/0083bfaa6011c3ba.lua",
       "input_sha256": "b698874e933182488a3c83637c54fed4adb26a395c27b67566aaa368f75e10e9",
       "output": "v1.4.5/0083bfaa6011c3ba.lua.deobf.txt",
-      "source_sha256": "5ea075d4a8b05e31e520ec83c01e7b94d1a4c8ef56717a3dd77e4895132b1ed1"
+      "source_sha256": "10e9cfb25f9ec8d9d4818e1a1e1fc1eca976df401dfce768ec601dc60381f7d1"
     },
     {
       "input": "v1.4.5/00c13de03e2a95cb.lua",
       "input_sha256": "1e8ff623bda7516edb9f0e11da3a189f12e5132a173ed68f696af21866cac187",
       "output": "v1.4.5/00c13de03e2a95cb.lua.deobf.txt",
-      "source_sha256": "ece9fcfa63a2188def3678d668ae81964f319d8164ca8a76ce26c2a0e49a5048"
+      "source_sha256": "ef15d68bc23063c81755cb4ceab3d9ef293b5317847ef0eea8d65c77ed34c5bd"
     }
-  ]
+  ],
+  "selected_scope": {
+    "inputs": 31,
+    "retained_readable_candidates": 14,
+    "comment_only_noop": 1,
+    "unresolved": 16,
+    "full_all_version_support": false
+  }
 }

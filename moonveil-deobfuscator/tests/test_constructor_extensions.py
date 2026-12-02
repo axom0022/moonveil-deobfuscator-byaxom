@@ -7,8 +7,8 @@ from moonveil.helperdecode import install as install_decoders, _xor, _string
 from moonveil.readonlybuffer import install as install_buffer
 from moonveil.stagedvm import code_tables, recover
 from moonveil.v2cfg import snapshot, stepper_type, unsupported
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex, luatable, luaerror
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, returnex, luatable, luaerror
 from test_staged_replay import setup, base_value
 
 def helper(it, source, scope=None):

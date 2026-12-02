@@ -2,8 +2,8 @@ import re, tempfile, unittest
 from pathlib import Path as path_value
 from moonveil.sourcecleanup import cleanup, clean_directory
 from moonveil.vm import bounded_interpreter
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, returnex
 
 def evaluate(source):
     it, _ = bounded_interpreter(steps=200000)

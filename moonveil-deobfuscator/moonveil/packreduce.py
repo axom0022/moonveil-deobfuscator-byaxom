@@ -1,8 +1,8 @@
 from builtins import UnicodeError as unicodeerror
 from collections import Counter as counter_value
 from .sourcecleanup import resolver_type, walk, names, scalar, cleanup
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.lemit import b_fn
+from .luair import parse
+from .luaemit import b_fn
 from .luatext import decode
 
 def clean(source):

@@ -1,5 +1,5 @@
 from builtins import ArithmeticError as arithmeticerror, AttributeError as attributeerror, KeyError as keyerror, RecursionError as recursionerror, TypeError as typeerror, ValueError as valueerror
-from luaparser import ast, astnodes as n_value
+from . import syntax as ast, luaast as n_value
 from .pure import evaluator, env_type, closure_type, builtin_type, unsupported, return_type, table_type, first
 errors_value = (unsupported, typeerror, valueerror, arithmeticerror, keyerror, attributeerror, recursionerror)
 
@@ -21,7 +21,7 @@ class helperevaluator(evaluator):
             if ident not in self.sizes:
 
                 def own_size(node):
-                    if isinstance(node, (n_value.AnonymousFunction, n_value.LocalFunction, n_value.Function)):
+                    if isinstance(node, (n_value.anonymousfunction, n_value.localfunction, n_value.function)):
                         return 1
                     return 1 + sum((own_size(c) for _, _, c in children(node)))
                 self.sizes[ident] = own_size(fn.node.body)
@@ -34,16 +34,16 @@ def lexical_names(node):
     names = set()
 
     def scan(n):
-        if isinstance(n, (n_value.AnonymousFunction, n_value.Function, n_value.LocalFunction)):
-            if isinstance(n, n_value.LocalFunction) and isinstance(n.name, n_value.Name):
+        if isinstance(n, (n_value.anonymousfunction, n_value.function, n_value.localfunction)):
+            if isinstance(n, n_value.localfunction) and isinstance(n.name, n_value.name):
                 names.add(n.name.id)
             return
-        if isinstance(n, n_value.LocalAssign):
-            names.update((t.id for t in n.targets if isinstance(t, n_value.Name)))
-        if isinstance(n, n_value.Fornum):
+        if isinstance(n, n_value.localassign):
+            names.update((t.id for t in n.targets if isinstance(t, n_value.name)))
+        if isinstance(n, n_value.fornum):
             names.add(n.target.id)
-        if isinstance(n, n_value.Forin):
-            names.update((t.id for t in n.targets if isinstance(t, n_value.Name)))
+        if isinstance(n, n_value.forin):
+            names.update((t.id for t in n.targets if isinstance(t, n_value.name)))
         for _, _, c in children(n):
             scan(c)
     scan(node)
@@ -56,7 +56,7 @@ def recover(tree):
     discovery_stop = None
     initial_count = 0
     for statement in tree.body.body:
-        if isinstance(statement, n_value.Return):
+        if isinstance(statement, n_value.returnnode):
             discovery_stop = 'stopped before top-level return'
             break
         try:
@@ -74,8 +74,8 @@ def recover(tree):
 
     def rewrite(n, shadow=frozenset()):
         nonlocal attempts
-        if isinstance(n, (n_value.AnonymousFunction, n_value.LocalFunction, n_value.Function)):
-            own = {a.id for a in n.args if isinstance(a, n_value.Name)} | lexical_names(n.body)
+        if isinstance(n, (n_value.anonymousfunction, n_value.localfunction, n_value.function)):
+            own = {a.id for a in n.args if isinstance(a, n_value.name)} | lexical_names(n.body)
             shadow = shadow | own
         for k, i, c in list(children(n)):
             v = rewrite(c, shadow)
@@ -83,11 +83,11 @@ def recover(tree):
                 setattr(n, k, v)
             else:
                 getattr(n, k)[i] = v
-        if not isinstance(n, n_value.Call) or not n.args or (not all((literal(a) for a in n.args))) or (not any((isinstance(a, n_value.String) for a in n.args))):
+        if not isinstance(n, n_value.call) or not n.args or (not all((literal(a) for a in n.args))) or (not any((isinstance(a, n_value.string) for a in n.args))):
             return n
         if attempts >= 2000:
             return n
-        if isinstance(n.func, n_value.Name):
+        if isinstance(n.func, n_value.name):
             if n.func.id in shadow:
                 return n
             try:
@@ -95,7 +95,7 @@ def recover(tree):
             except unsupported:
                 return n
             label = n.func.id
-        elif isinstance(n.func, n_value.AnonymousFunction):
+        elif isinstance(n.func, n_value.anonymousfunction):
             fn = closure_type(n.func, env)
             label = 'inline_decoder'
         else:

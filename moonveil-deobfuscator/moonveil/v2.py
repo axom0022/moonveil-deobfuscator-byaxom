@@ -8,7 +8,7 @@ from .v2symbolic import compile_entry
 v2_steps = 35000000
 
 def dereference(cell):
-    from .vendor.moonveil_vm.luai import luatable
+    from .luaruntime import luatable
     if not isinstance(cell, luatable):
         raise valueerror('not a capture cell')
     candidates = []
@@ -30,7 +30,7 @@ def dereference(cell):
     return next(iter(unique.values()))
 
 def capture_values(entry):
-    from .vendor.moonveil_vm.luai import luatable
+    from .luaruntime import luatable
     vectors = []
     for value in entry.sc.v.values():
         if not isinstance(value, luatable) or not value.h:
@@ -47,7 +47,7 @@ def capture_values(entry):
     return vectors[0]
 
 def code_tables(value, seen=None, depth=0):
-    from .vendor.moonveil_vm.luai import luatable
+    from .luaruntime import luatable
     if not isinstance(value, luatable):
         return []
     seen = set() if seen is None else seen
@@ -67,12 +67,11 @@ def code_tables(value, seen=None, depth=0):
     return found
 
 def recover(source, output, *, _inspect=None):
-    from .vendor.moonveil_vm import detect
-    from .vendor.moonveil_vm.lparse import parse
-    from .vendor.moonveil_vm.luai import scope_type, luafunction, luatable
-    from .vendor.moonveil_vm.lemit import b_fn
-    from tree_sitter import Language as language, Parser as parser_value
-    import tree_sitter_luau
+    from .luafront import unparen
+    from .luair import parse
+    from .luaruntime import scope_type, luafunction, luatable
+    from .luaemit import b_fn
+    from .luafront import valid
     output = path_value(output)
     output.mkdir(parents=True, exist_ok=True)
     from .v2artifacts import clean
@@ -88,7 +87,7 @@ def recover(source, output, *, _inspect=None):
         if len(tree) != 1 or tree[0][0] != 'return' or len(tree[0][1]) != 1:
             raise valueerror('not a single-return object wrapper')
         call = tree[0][1][0]
-        if call[0] != 'mcall' or detect.unparen(call[1])[0] != 'table':
+        if call[0] != 'mcall' or unparen(call[1])[0] != 'table':
             raise valueerror('not a literal-table method wrapper')
         it, counter = bounded_interpreter(steps=v2_steps)
         install(it)
@@ -125,10 +124,10 @@ def recover(source, output, *, _inspect=None):
             if statement[0] == 'return':
                 if len(statement[1]) != 1:
                     raise valueerror('multiple startup returns')
-                expression = detect.unparen(statement[1][0])
-                if expression[0] != 'call' or detect.unparen(expression[1])[0] != 'mcall':
+                expression = unparen(statement[1][0])
+                if expression[0] != 'call' or unparen(expression[1])[0] != 'mcall':
                     raise valueerror('unrecognized entry invocation')
-                entry_expression = detect.unparen(expression[1])
+                entry_expression = unparen(expression[1])
                 break
             if statement[0] not in ('assign', 'local', 'localfunc'):
                 raise valueerror('non-initializer startup statement')
@@ -182,7 +181,7 @@ def recover(source, output, *, _inspect=None):
         report['symbolic'] = symbolic
         candidate = symbolic.pop('source', None)
         if candidate is not None:
-            valid = not parser_value(language(tree_sitter_luau.language())).parse(candidate.encode()).root_node.has_error
+            valid = valid(candidate)
             symbolic['candidate_syntax_valid'] = valid
             if valid:
                 header = '-- EXPERIMENTAL 2.x STRAIGHT-LINE CANDIDATE; NOT EQUIVALENCE-PROVEN.\n-- External operations were symbolically recorded, never called.\n'

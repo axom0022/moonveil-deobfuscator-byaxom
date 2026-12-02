@@ -2,11 +2,11 @@ import unittest
 from moonveil.cffsource import recover, candidate, refused
 from moonveil.handlerdispatch import expand
 from moonveil.sourcecleanup import resolver_type
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.lemit import b_fn
+from moonveil.luair import parse
+from moonveil.luaemit import b_fn
 from moonveil.vm import bounded_interpreter
 from moonveil.v2helpers import install
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex
+from moonveil.luaruntime import scope_type, returnex
 
 def evaluate(source):
     it, c = bounded_interpreter(steps=200000)

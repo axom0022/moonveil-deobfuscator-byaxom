@@ -1,6 +1,6 @@
 from builtins import ArithmeticError as arithmeticerror, KeyError as keyerror, RecursionError as recursionerror, TypeError as typeerror, ValueError as valueerror
-from .vendor.moonveil_vm.luai import luafunction
-from .vendor.moonveil_vm.lemit import b_fn
+from .luaruntime import luafunction
+from .luaemit import b_fn
 from .sourcecleanup import resolver_type, names
 _xor = 'local function f1(p1,p2)\n  local v1,v2,v3,v4,v5\n  v3,v1 = 1,0\n  while true do\n    if p1 > 0 and p2 > 0 then\n      v4,v2 = p1 % 2,p2 % 2\n      if v4 ~= v2 then\n        v1 = v1 + v3\n      else\n      end\n      p1,p2,v3 = (p1 - v4) / 2,(p2 - v2) / 2,v3 * 2\n      continue\n    else\n      break\n    end\n  end\n  if p1 < p2 then\n    p1 = p2\n  else\n  end\n  while true do\n    if p1 > 0 then\n      v5 = p1 % 2\n      if v5 > 0 then\n        v1 = v1 + v3\n      else\n      end\n      p1,v3 = (p1 - v5) / 2,v3 * 2\n      continue\n    else\n      break\n    end\n  end\n  return v1\nend\nreturn f1\n'
 _string = "local function f1(p1,p2)\n  local v1,v2,v3,v4,v5\n  v2,v3 = _G.string.char,_G.string.byte\n  v5 = ''\n  v4,v1 = 0,#p1 - 1\n  if v1 ~= v1 then\n  else\n    while true do\n      if (v4 > v1) or false then\n        break\n      else\n        local v6 = v4\n        v5 = v5 .. v2(xor(v3(p1,v6 + 1),v3(p2,v6 % #p2 + 1)))\n        v4 = v4 + 1\n        if v4 ~= v4 then\n          break\n        else\n          continue\n        end\n      end\n    end\n  end\n  return v5\nend\nreturn f1\n"
@@ -24,7 +24,7 @@ def install(it, *, max_bytes=4000000, max_shapes=128):
     string = it.g_value.get(b'string')
     char = string.get(b'char')
     byte = string.get(b'byte')
-    from .vendor.moonveil_vm.luai import s_char, s_byte
+    from .luaruntime import s_char, s_byte
     trusted_string = char is s_char and byte is s_byte
     stats = {'xor_calls': 0, 'string_xor_calls': 0, 'recognized_xor_shapes': 0, 'recognized_string_shapes': 0, 'shape_attempts': 0}
 

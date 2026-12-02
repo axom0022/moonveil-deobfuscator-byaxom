@@ -1,7 +1,6 @@
 import re
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.lemit import b_fn, e_fn
-from .vendor.moonveil_vm import structure
+from .luair import parse
+from .luaemit import b_fn, e_fn
 from .v2cfg import unsupported
 
 def emit(cfg):
@@ -151,8 +150,7 @@ def emit(cfg):
     remaining = 0
     from .v2cleanup import clean
     text, cleanups = clean(text)
-    from tree_sitter import Language as language, Parser as parser_value
-    import tree_sitter_luau
-    if parser_value(language(tree_sitter_luau.language())).parse(text.encode()).root_node.has_error:
+    from .luafront import valid
+    if not valid(text):
         raise unsupported('structured source syntax check failed')
     return {'source': text, 'status': 'cfg_source_candidate', 'recovery_complete': False, 'instructions': len(pcs), 'syntax_valid': True, 'unstructured_labels': remaining, 'scalar_propagation': optimization, 'local_cleanups': cleanups, 'limitations': ['Environment binding and native builtins follow Lua/Luau assumptions.', 'Per-instruction frame inference and source structuring remain unverified.']}

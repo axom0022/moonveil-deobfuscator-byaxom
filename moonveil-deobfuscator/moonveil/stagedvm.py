@@ -3,9 +3,9 @@ import json, sys
 from pathlib import Path as path_value
 from .vm import bounded_interpreter, vmlimit
 from .v2cfg import unsupported, recover_cfg, render_cfg
-from .vendor.moonveil_vm.luai import scope_type, luatable, luafunction
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.detect import unparen
+from .luaruntime import scope_type, luatable, luafunction
+from .luair import parse
+from .luafront import unparen
 
 def code_tables(value, seen=None, depth=0):
     if not isinstance(value, luatable):

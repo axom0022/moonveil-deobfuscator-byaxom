@@ -7,7 +7,7 @@ from moonveil.operand_profile import refine
 from moonveil.ircheck import validate
 from moonveil.staged import environment_key
 from moonveil.vm import bounded_interpreter
-from moonveil.vendor.moonveil_vm.vmdecode import remap_targets, validate as jumps
+from moonveil.vmimage import remap_targets, validate as jumps
 from moonveil.packing import pack, unpack
 from moonveil.pure import unsupported
 namecall = 'flag = false\npc = pc + 1\ndst,src,key = ins[31],ins[99],ins[100]\nobject = regs[src]\nregs[dst + 1] = object\nregs[dst] = object[key]\npc = pc + 1\nnext\n'

@@ -1,5 +1,5 @@
 import unittest
-from moonveil.vendor.moonveil_vm.luai import luatable
+from moonveil.luaruntime import luatable
 from moonveil.stagedvm import code_tables
 from moonveil.v2cfg import snapshot, stepper_type, unsupported
 from test_staged_replay import setup
@@ -125,7 +125,7 @@ class protectedcallreplaytests(unittest.TestCase):
 
     def test_pcall_error_value_preserved(self):
         from test_v2cfg import replay
-        from moonveil.vendor.moonveil_vm.luai import luaerror
+        from moonveil.luaruntime import luaerror
         source = 'function() local regs={};local pc=1;while true do local ins=code[pc];local ok,a=pcall(regs[0]);regs[1]=ok;regs[2]=a;pc=2 end end'
         it, sc, code, fn = setup(source)
         step = stepper_type(it, snapshot(it, fn, [code]), [code])

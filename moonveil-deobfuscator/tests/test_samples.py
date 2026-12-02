@@ -3,9 +3,9 @@ import os
 import tempfile
 import unittest
 from pathlib import Path as path_value
-from luaparser import ast
+from moonveil import syntax as ast
 from moonveil.core import analyze, walk
-from luaparser import astnodes as n_value
+from moonveil import luaast as n_value
 root_value = os.environ.get('MOONVEIL_SAMPLES')
 
 @unittest.skipUnless(root_value, 'set MOONVEIL_SAMPLES to run public-sample integration tests')
@@ -23,7 +23,7 @@ class sampletests(unittest.TestCase):
             self.assertEqual(report['decoder_failures'], {})
             source = (out / 'recovered-candidate.lua').read_text()
             parsed = ast.parse(source)
-            strings = [n.s for n in walk(parsed) if isinstance(n, n_value.String)]
+            strings = [n.s for n in walk(parsed) if isinstance(n, n_value.string)]
             self.assertEqual(list(dict.fromkeys(strings)), [b'hi this is CFF with full settings', b'~ brought to you by discord.gg/25ms ~'])
             self.assertEqual(report['source_cleanup']['recovered-candidate.lua']['status'], 'cleaned')
             self.assertNotIn('repeat', source)

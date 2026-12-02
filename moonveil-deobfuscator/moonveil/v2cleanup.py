@@ -1,6 +1,6 @@
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.lemit import b_fn
-from .vendor.moonveil_vm.strdec import unlua
+from .luair import parse
+from .luaemit import b_fn
+from .luastring import unlua
 
 def walk(n):
     if isinstance(n, (list, tuple)):

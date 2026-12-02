@@ -5,8 +5,8 @@ from moonveil.v2 import recover
 from moonveil.v2model import recover_cfg
 from moonveil.exportsource import render
 from moonveil.vm import bounded_interpreter
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex
-from moonveil.vendor.moonveil_vm.lparse import parse
+from moonveil.luaruntime import scope_type, returnex
+from moonveil.luair import parse
 
 @unittest.skipUnless(os.environ.get('MOONVEIL_ALL_SAMPLES'), 'optional selected-input fixture')
 class environmentpublictests(unittest.TestCase):

@@ -2,8 +2,8 @@ from builtins import AssertionError as assertionerror
 import copy, json, unittest
 from moonveil.closurecfg import emit, signature, vector, registry, cell_type, closurestepper
 from moonveil.v2cfg import snapshot, stepper_type, expr_type, registers_type, unsupported
-from moonveil.vendor.moonveil_vm.luai import scope_type, luatable, returnex
-from moonveil.vendor.moonveil_vm.lparse import parse
+from moonveil.luaruntime import scope_type, luatable, returnex
+from moonveil.luair import parse
 from moonveil.exportsource import check_source
 from moonveil.vm import bounded_interpreter
 from test_staged_replay import setup

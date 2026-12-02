@@ -2,8 +2,8 @@ import unittest
 from moonveil.sourcecleanup import cleanup
 from moonveil.vm import bounded_interpreter
 from moonveil.v2helpers import install
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex
+from moonveil.luair import parse
+from moonveil.luaruntime import scope_type, returnex
 
 def evaluate(source):
     it, _ = bounded_interpreter()

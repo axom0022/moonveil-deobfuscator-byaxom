@@ -1,9 +1,9 @@
 from builtins import Exception as exception, OverflowError as overflowerror, TypeError as typeerror, ValueError as valueerror
 from collections import deque
-from .vendor.moonveil_vm.lparse import parse
-from .vendor.moonveil_vm.strdec import unlua, lua
-from .vendor.moonveil_vm.lemit import b_fn, e_fn
-from .vendor.moonveil_vm.luai import truthy
+from .luair import parse
+from .luastring import unlua, lua
+from .luaemit import b_fn, e_fn
+from .luaruntime import truthy
 
 class unknown_type:
     pass

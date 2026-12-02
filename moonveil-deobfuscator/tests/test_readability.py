@@ -3,10 +3,10 @@ import unittest, os
 from pathlib import Path as path_value
 from moonveil.luatext import decode, quote
 from moonveil.sourcecleanup import cleanup
-from moonveil.vendor.moonveil_vm.lparse import parse
-from moonveil.vendor.moonveil_vm.lemit import b_fn
-from moonveil.vendor.moonveil_vm.strdec import lua
-from moonveil.vendor.moonveil_vm.luai import scope_type, returnex
+from moonveil.luair import parse
+from moonveil.luaemit import b_fn
+from moonveil.luastring import lua
+from moonveil.luaruntime import scope_type, returnex
 from moonveil.vm import bounded_interpreter
 header_value = '-- KEY-HYPOTHESIS SOURCE CANDIDATE; NOT EQUIVALENCE-PROVEN.\n'
 env_value = 'local _ENV = getfenv and getfenv() or _ENV; '
